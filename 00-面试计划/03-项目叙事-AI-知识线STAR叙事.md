@@ -184,8 +184,8 @@
 | 要查什么 | 去哪 |
 |---|---|
 | 主稿（完整 AI 叙事 + 口径） | `00-面试计划/03-项目叙事-AI.md` |
-| MinerU 四层增强 + 六方案 + 八工具选型 | `02-AI智能体/02-平台工程/minerU复杂PDF识别优化方案与选型分析.md` |
-| RAG 16 卡点与排查 SOP | `02-AI智能体/02-平台工程/Dify-RAG关键点详解.md` |
-| RAG 25 题（Q01 视频 / Q03 扫描 / Q04 双栏表格图片 / Q06 解析评估） | `02-AI智能体/00-知识库/00-RAG面试实战手册.md` |
-| 参与边界声明 | `02-AI智能体/05-项目底稿/ai-project-overview.md` |
-| 六路底座选型（Dify vs 自研） | `02-现货贸易/03-架构决策/模块流程说明/08-Dify与自研业务中台-技术选型复盘.md` |
+| MinerU 四层增强 + 六方案 + 八工具选型 | `../../personal-ai-engineering/ai-rag-dify/00_doc/02-平台工程/minerU复杂PDF识别优化方案与选型分析.md` |
+| RAG 16 卡点与排查 SOP | `../../personal-ai-engineering/ai-rag-dify/00_doc/02-平台工程/Dify-RAG关键点详解.md` |
+| RAG 25 题（Q01 视频 / Q03 扫描 / Q04 双栏表格图片 / Q06 解析评估） | `../../personal-ai-engineering/ai-rag-dify/00_doc/00-知识库/00-RAG面试实战手册.md` |
+| 参与边界声明 | 原 05-项目底稿/ai-project-overview.md（已随目录移除，可查 git 历史） |
+| 六路底座选型（Dify vs 自研） | `02-AI智能体/03-业务设计/08-Dify与自研业务中台-技术选型复盘.md` |

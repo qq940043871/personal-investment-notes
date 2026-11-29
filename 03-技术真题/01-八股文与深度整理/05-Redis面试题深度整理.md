@@ -330,6 +330,8 @@ Sentinel（哨兵）提供：
 
 ## 07 集群 Cluster
 
+> **本项目口径**：**未落地 Redis Cluster**。实际是单机 / 主从 Redis（+ Redisson），dataShare SDK 侧是 Jedis 分片池（客户端分片）；槽位、MOVED / ASK、hash tag 按「通用方案储备」答，别说成"我们上了 Cluster"。详见 `06-Redis八股文追问链.md` §0.3。
+
 ### 7.1 Cluster 的槽位（slot）机制【高频】
 - 数据分片：整个 key 空间划分为 **16384 个槽**，`slot = CRC16(key) % 16384`。
 - 每个节点负责一段槽区间（`CLUSTER ADDSLOTS`），**读写只路由到对应节点**。
