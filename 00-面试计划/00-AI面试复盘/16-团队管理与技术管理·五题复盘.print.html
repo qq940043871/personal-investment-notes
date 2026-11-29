@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 · 团队管理 / 技术管理：五题复盘</title>
+<style>
+:root{
+  --ink:#1b1f24; --muted:#5d6673; --line:#dde3ea; --soft:#f5f8fc;
+  --accent:#1f5c9e; --bad:#a8452f; --good:#17795c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding:34px 30px 60px; background:#fff; color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;
+  font-size:13.5px; line-height:1.78; max-width:820px; margin:0 auto;
+}
+h1{font-size:22px; line-height:1.4; margin:0 0 6px; font-weight:600; letter-spacing:.3px}
+.sub{color:var(--muted); font-size:12.5px; margin:0 0 4px}
+.meta{border-left:3px solid var(--accent); padding:10px 14px; background:var(--soft); font-size:12.5px; color:#3c4653; margin:16px 0 26px; border-radius:0 6px 6px 0}
+.meta b{color:var(--ink)}
+h2{font-size:16px; margin:34px 0 12px; padding-bottom:6px; border-bottom:1.5px solid var(--ink); font-weight:600}
+h3{font-size:14.5px; margin:24px 0 10px; font-weight:600}
+h3 .no{display:inline-block; background:var(--ink); color:#fff; font-size:11.5px; padding:1px 7px; border-radius:3px; margin-right:8px; vertical-align:2px; letter-spacing:.5px}
+p{margin:8px 0}
+table{width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:12.5px}
+th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:600; font-size:12px; color:#38424f}
+td.k{width:112px; color:var(--muted); background:#fafcfe; white-space:nowrap}
+.tag{display:inline-block; font-size:11.5px; padding:1px 7px; border-radius:10px; border:1px solid var(--line); color:var(--muted); margin-right:6px; background:#fff}
+.tag.bad{color:var(--bad); border-color:#e6c9c1; background:#fdf6f4}
+.tag.good{color:var(--good); border-color:#c3e0d5; background:#f4fbf8}
+.label{display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.4px; padding:1px 8px; border-radius:3px}
+.label.q{color:#fff; background:var(--bad)}
+.label.a{color:#fff; background:var(--good)}
+.label.n{color:#fff; background:var(--accent)}
+.say{white-space:pre-wrap; font-family:inherit; font-size:13px; line-height:1.85; color:#243543;
+  border-left:3px solid var(--good); background:#f7fcfa; padding:12px 15px; margin:8px 0 6px; border-radius:0 6px 6px 0}
+.say b{color:var(--ink); background:linear-gradient(transparent 62%, #ffe9a8 62%); font-weight:600}
+.note{font-size:12px; color:var(--muted); margin:4px 0 0}
+.gold{border:1px solid #e4d9b8; background:#fdfbf3; padding:11px 14px; border-radius:6px; font-size:13px; margin:12px 0}
+.gold b{color:#7a5c12}
+ul,ol{margin:8px 0 8px; padding-left:22px}
+li{margin:4px 0}
+.card{page-break-inside:avoid; break-inside:avoid}
+.tear{page-break-before:always; break-before:page}
+.flash{border:1.5px solid var(--ink); border-radius:8px; padding:16px 18px; margin:14px 0}
+.flash h4{margin:0 0 8px; font-size:13px; letter-spacing:.5px; color:var(--accent)}
+.flash ol,.flash ul{margin:6px 0}
+hr{border:none; border-top:1px solid var(--line); margin:26px 0}
+@media print{
+  body{padding:0; font-size:12.4px; max-width:none}
+  h2{page-break-after:avoid; break-after:avoid}
+  h3{page-break-after:avoid; break-after:avoid}
+  table,.say,.gold,.flash{page-break-inside:avoid; break-inside:avoid}
+  a{color:inherit; text-decoration:none}
+}
+@page{size:A4; margin:14mm 13mm}
+</style>
+</head>
+<body>
+
+<h1>16 · 团队管理 / 技术管理：五题复盘</h1>
+<p class="sub">AI 模拟面试 · 问题五 — 问题九 · 2026-11-29</p>
+
+<div class="meta">
+<b>性质</b>：一次面试内连续五问的复盘件。｜<b>来源</b>：语音转写稿（存在同音错误，如 skill → SQL、skills → Squares，本文已按业务口径复原并重写话术）。<br>
+<b>自评弱点</b>：团队管理（协同 + 组织资产分享）、技术管理。｜<b>用法</b>：面试前 3 分钟只看第 5 节速查卡；逐题打磨看第 2 节。
+</div>
+
+<h2>0 · 一句话总口径（先背这三行）</h2>
+<div class="flash">
+<ol>
+<li>我做的管理只有两件事：<b>让协作有机制，让经验有载体</b>。</li>
+<li>机制三件套：<b>目标怎么对齐、接口谁定契约、冲突怎么升级</b>。</li>
+<li>载体四层：<b>规范 — 模板 — 工具 — 门禁</b>，越往下越难绕过，才越算资产。</li>
+</ol>
+</div>
+<div class="gold">收口金句（面试官最容易记住的一句）：<b>一份没人必须遵守的文档不叫资产，叫网盘里的情绪价值。</b></div>
+
+<h2>1 · 三个病根（五题共同失分点）</h2>
+<table>
+<tr><th style="width:26px">#</th><th style="width:150px">病根</th><th>原文表现</th><th style="width:130px">面试官读到什么</th><th style="width:200px">修法</th></tr>
+<tr><td>1</td><td><b>答的不是被问的那件事</b></td><td>问“AI 工具怎么从个人技巧变可复制流程”，答的是代码评审 + 多轮测试的工程质量流程</td><td>没听懂题；或把别人的功劳讲成自己的</td><td>先复述题干关键词再答；答完自检“我回答了‘推动’这个动作吗”</td></tr>
+<tr><td>2</td><td><b>只有流程名，没有决策点</b></td><td>“保留现场 → 业务分析 → 复盘”这类人人都能说的三段式</td><td>听完记不住你，因为没有你的判断</td><td>每个流程后跟一句：<b>谁、多快、凭什么拍板、我改了什么</b></td></tr>
+<tr><td>3</td><td><b>零数字</b></td><td>五题全定性，无一处量级</td><td>等于没有管理，只是参与者</td><td>每题至少一个数，实在没有给区间加口径</td></tr>
+</table>
+<p class="note">附加口径问题：语音里 skill 反复被说成 / 转写成 SQL，面试官可能真的以为你在讲数据库。中英混说慢半拍，说完补一句中文解释。</p>
+
+<h2>2 · 逐题复盘</h2>
+
+<h3><span class="no">问题五</span>支付异常时如何止损与回灌，怎么保证资金安全</h3>
+<p><span class="tag">考察点</span>故障处置的<b>决策权与时效</b>（不是流程名）／资金安全的边界取舍／有没有资损结果／技术手段是否叫得出名字。</p>
+<p><span class="label q">原文问题</span></p>
+<table>
+<tr><td class="k">黑话无上下文</td><td>“流水”“入金存疑先涨”是内部口径，面试官没有这个上下文，等于自言自语</td></tr>
+<tr><td class="k">有步骤没时限</td><td>四步讲了，但没说几分钟内必须完成、谁有权拍板、要不要审批</td></tr>
+<tr><td class="k">没点技术手段名</td><td>幂等、状态机、对账、差错池、补偿——一个都没说出来，全靠“业务分析”四个字兜</td></tr>
+<tr><td class="k">没结果</td><td>恢复用了多久、损失多少、有没有资损，全部缺失</td></tr>
+</table>
+<p><span class="label a">改写话术</span> <span class="note">约 90 秒</span></p>
+<div class="say">结论先给：我们的原则是<b>宁可让用户多等 30 秒，也不让平台先垫一分钱</b>。动作分三段——
+
+<b>0–5 分钟止血。</b>值班同学不需要审批，失败率或单笔差错金额过了阈值，就能直接停通道、挂起待处理队列，事后补报告。这条是我定的，因为等审批的五分钟里钱可能已经出去了。
+
+<b>5 分钟到 2 小时：定位与回滚。</b>支付这块回滚的不是代码，是<b>状态</b>——靠幂等键和状态机，把卡在中间态的订单推向终态，而不是逆向操作。逆向操作会制造第二笔错账。
+
+<b>T+1：对账与复盘。</b>三方对账（我们 / 渠道 / 银行流水）出的差错单进差错池，人工核销，再回写复盘。资金侧的口径是<b>入金先记增、出金先记减</b>，把风险留在平台侧可观测的账上，而不是让用户先看到钱没了。
+
+收口：这套跑下来，最近 X 次故障平均恢复时间从 ___ 压到 ___，<b>没有出现过资损</b>。</div>
+<p><span class="label n">备用数字</span> <span class="note">按真实填，不确定就给区间加口径</span></p>
+<table>
+<tr><th style="width:110px">槽位</th><th style="width:180px">口径</th><th>提示</th></tr>
+<tr><td>MTTR</td><td>从告警到通道恢复</td><td>“40 分钟级压到 15 分钟级”这类量级即可</td></tr>
+<tr><td>止血阈值</td><td>失败率 % / 单笔金额</td><td>说明“阈值是我定的，按历史差错分布定的，不是拍脑袋”</td></tr>
+<tr><td>资损</td><td>元</td><td>0 是最好答案，但要能说清“为什么是 0”</td></tr>
+<tr><td>差错单量</td><td>单 / 月</td><td>证明对账真在跑，不是写在制度里</td></tr>
+</table>
+
+<h3><span class="no">问题六</span>如何推动 AI 编码工具从个人技巧变成可复制流程</h3>
+<p><span class="tag">考察点</span>从“我会用”到“组织会用”的<b>转化机制</b>与<b>度量</b>。<b>五题里失分最重的一题。</b></p>
+<p><span class="label q">原文问题</span></p>
+<table>
+<tr><td class="k">跑题</td><td>答成了代码评审、多轮测试、定期复盘——这是<b>工程质量流程</b>，不是<b>能力复制机制</b></td></tr>
+<tr><td class="k">主语错</td><td>全程“我们团队有……”，题干问的是“<b>你如何推动</b>”</td></tr>
+<tr><td class="k">无度量</td><td>推没推动靠什么判断？一个数都没有</td></tr>
+<tr><td class="k">无阻力</td><td>没讲“有人不用怎么办”——没有阻力，说明你只是发了通知，不是推动</td></tr>
+</table>
+<p><span class="label a">改写话术</span> <span class="note">约 100 秒</span></p>
+<div class="say">我分三步推，核心是<b>别用 PPT 推，用结果推</b>。
+
+<b>第一步，先证明有用。</b>我自己拿 AI 把一个真实需求从设计跑到上线，过程留痕，拿结果说话。团队不信方法论，只信“这玩意真能上线”。
+
+<b>第二步，把“我的用法”变成“大家的入口”。</b>统一工具、统一 skill 库、统一门禁。关键是门禁——AI 产出的代码不比人写的宽松，同一套评审 checklist、同一个覆盖率和静态检查卡点。<b>团队敢用，是因为知道有人在守门。</b>
+
+<b>第三步，把产出变成资产。</b>每个验证有效的用法必须沉淀成一个 skill 或一份 when-to-use 文档，<b>进了库才算这件事做完</b>，否则只是某个人的肌肉记忆。
+
+我盯三个数：<b>采纳率、AI 参与代码的返工率、新人独立交付第一个需求的周期</b>。第三个我最看重，因为它说明能力真的搬到了别人身上。</div>
+<p><span class="label n">追问预案</span></p>
+<table>
+<tr><th style="width:130px">追问</th><th>答法</th></tr>
+<tr><td>有人就是不用怎么办？</td><td>不摊派，先让他做一次对照实验：同类需求，一次用一次不用，比工时和返工率。数据在他自己手里，比我说服他有效</td></tr>
+<tr><td>采纳率怎么算？</td><td>按“AI 参与且通过评审的 PR 占比”算，不看工具调用次数——调用次数能刷，合并量刷不了</td></tr>
+<tr><td>出过事故吗？</td><td>出过，X 次。所以门禁是硬的：AI 代码同样过评审、同样跑覆盖率，<b>唯一区别是不许跳过任何一道</b></td></tr>
+</table>
+<p><span class="label n">备用数字</span> <span class="note">skill 数量 ／ 采纳率 % ／ 返工率对比 ／ 新人首需求周期（天）／ 使用人数占比</span></p>
+
+<h3><span class="no">问题七</span>有没有统一的提示词库或最佳实践文档</h3>
+<p><span class="tag">考察点</span>有没有<b>沉淀体系</b>、分类维度是否清晰、有没有<b>准入标准</b>、有没有<b>消费端</b>（能不能被找到、被强制用）。</p>
+<p><span class="label q">原文问题</span></p>
+<table>
+<tr><td class="k">分类维度混了</td><td>一层是场景（原型 / 功能开发 / 问题排查），一层是技术栈（Java MVC / Vue），两个维度平铺，听着打结</td></tr>
+<tr><td class="k">“统一”没说统一什么</td><td>是统一命名？统一版本？统一准入？还是统一强制使用？一句没说</td></tr>
+<tr><td class="k">只报数不报标准</td><td>“封装了三个 skill”——三个怎么挑的？谁验证的？效果如何？</td></tr>
+<tr><td class="k">术语歧义</td><td>skill 被转写成 SQL，听感上像在讲数据库</td></tr>
+</table>
+<p><span class="label a">改写话术</span> <span class="note">约 80 秒</span></p>
+<div class="say">我们没有单独的提示词库，但有一套<b>统一的 skill 库</b>，比提示词库更进一步——提示词给的是建议，skill 给的是入口。
+
+分类是<b>二维</b>的：横轴是场景（原型、功能开发、问题排查），纵轴是技术栈（Java MVC、前端 Vue）。这样新人查的是“我这活属于哪一格”，而不是背清单。
+
+一个 skill 想入库要过三条：<b>有人在真实需求里跑通过、有 baseline 效果数据、写清 when-to-use 和 when-NOT-to-use</b>。第三条最重要——不写清什么时候别用，等于给团队埋雷。
+
+消费端只留一个入口：新人不需要知道库里有几十个 skill，只需要知道<b>“我这活该用哪个”</b>。</div>
+
+<h3><span class="no">问题八</span>skill 如何做版本迭代，新人怎么快速复用</h3>
+<p><span class="tag">考察点</span>资产<b>治理</b>能力——版本策略、分发方式、Owner 机制，以及<b>你知不知道自己的单点风险</b>。</p>
+<p><span class="label q">原文问题</span></p>
+<table>
+<tr><td class="k">骨架其实不错</td><td>Git 托管 + PR 提交 + 我和核心成员 review 入库，这套是对的（这是五题里唯一答在点上的结构）</td></tr>
+<tr><td class="k">缺版本策略</td><td>只有“Git 管理”，没有 tag、changelog、废弃策略——半年后库会变成考古现场</td></tr>
+<tr><td class="k">单点风险没说破</td><td>“专门的人员在维护”，面试官立刻会想“这人走了呢”，而你没有接这句话</td></tr>
+</table>
+<p><span class="label a">改写话术</span> <span class="note">约 80 秒</span></p>
+<div class="say">分三层：<b>版本、分发、治理</b>。
+
+<b>版本</b>：Git 托管，走 tag + changelog，重大改动升 minor，破坏性改动升 major 并在 changelog 里写迁移方式。老 skill 不删，标 deprecated 并指向上位替代——<b>删掉比留着更危险，因为有人在用</b>。
+
+<b>分发</b>：内网仓库统一放，一条脚本装到位，不让每个人手工拷目录。分发不统一，版本就一定有分叉。
+
+<b>治理</b>：设 Owner，任何改动走 PR，我和核心成员 review。同时我要主动说一句风险——<b>目前维护集中在我们两三个人身上，这是我知道的单点</b>，所以在做的不是扩大维护组，而是降低门槛：任何跑通过的人都能提 PR，入库看标准不看职级。
+
+再加一条：每季度清一次僵尸 skill，三个月零调用且无 Owner 的下线。</div>
+
+<h3><span class="no">问题九</span>新人如何快速了解并上手这些 skill，有没有培训或文档</h3>
+<p><span class="tag">考察点</span><b>培养体系是否存在</b>。“以战代练”能不能自洽，还是听起来像“我们没管”。</p>
+<p><span class="label q">原文问题</span></p>
+<table>
+<tr><td class="k">第一句就把自己埋了</td><td>“这个其实并没有特别的培训”——面试官听到的是“我们没有培养体系”</td></tr>
+<tr><td class="k">收尾有情绪</td><td>“讲一万遍不如你试，思辨”——道理没错，语气像在驳人，面试里是负分</td></tr>
+<tr><td class="k">没讲兜底</td><td>全是自助，没有“卡住了找谁”，等于把新人扔进水里还说水很浅</td></tr>
+</table>
+<p><span class="label a">改写话术</span> <span class="note">约 80 秒</span></p>
+<div class="say">我们没开课，因为开课没用。实际是一条<b>以战代练</b>的路径：
+
+<b>Day 0</b>：环境一条脚本跑通，不用看文档。
+<b>Day 1</b>：只装三个必用 skill，配一个 30 分钟能做完的真实小任务。做完就算上手，<b>不做 Demo 演示，直接上手干活</b>。
+<b>Day 7</b>：交一个自己写的 skill 进库，走 PR。写不出来说明还没真懂——这是验收，不是作业。
+
+文档只维护一份索引，每个 skill 三行：什么时候用、什么时候别用、一个例子。剩下的靠 <b>Owner 值班答疑</b>兜底，新人卡住有人接，而不是“你自己试试”。
+
+收口：这么跑下来，新人独立交付第一个需求的周期大概是 ___。</div>
+
+<h2>3 · 团队管理答题骨架（协同 + 组织资产）</h2>
+<p>被追问“你怎么管人 / 怎么带团队”时，只答两件事：<b>机制</b>和<b>载体</b>。别答人品，别答氛围。</p>
+
+<h3>3.1 协同：三件机制，不讲感情</h3>
+<table>
+<tr><th style="width:100px">机制</th><th>具体做法</th><th style="width:246px">一句话口径</th></tr>
+<tr><td><b>目标对齐</b></td><td>双周一个短周期，谁定、怎么纠偏写清楚，不做季度大词</td><td>“我对齐的是<b>这周先做什么</b>，不是愿景”</td></tr>
+<tr><td><b>接口契约</b></td><td>谁产出谁定契约，跨团队用 SLO 说话，不用嘴说</td><td>“契约写下来，吵架就变成对数”</td></tr>
+<tr><td><b>冲突升级</b></td><td>先看数据；数据不够就升级到能拍板的人，不在群里耗三天</td><td>“群里吵超过半天我就拉人拍板——<b>拖是最贵的决策</b>”</td></tr>
+</table>
+
+<h3>3.2 组织资产：四层，越往下越难绕过</h3>
+<table>
+<tr><th style="width:34px">层</th><th style="width:86px">内容</th><th>判断标准</th></tr>
+<tr><td>L1</td><td>规范</td><td>把判断标准写下来——新人照着能做出同样的判断吗</td></tr>
+<tr><td>L2</td><td>模板</td><td>复制一次就少想一遍——有没有人真的在用（看引用量）</td></tr>
+<tr><td>L3</td><td>工具</td><td>skill / 脚本 / 脚手架——装了就生效，还是要读三页说明</td></tr>
+<tr><td>L4</td><td>门禁</td><td>不合规就进不去——<b>能不能被绕过，能绕过就不算资产</b></td></tr>
+</table>
+<div class="gold"><b>核心洞察（面试里最值钱的一句）</b>：资产的价值不在“存了多少”，在<b>“绕不过去”</b>。所以讲资产一定要落到具象的载体上——一个 CI 卡点、一个必装的入口、一个 PR 模板，比“我们沉淀了很多文档”强一百倍。</div>
+
+<h3>3.3 技术管理：三句元规则</h3>
+<ol>
+<li><b>主语换人</b>：把“我们团队有”改成“我推动把……变成……”。</li>
+<li><b>每题一个数</b>：没有真实数据就说区间加口径，比纯定性高一档。</li>
+<li><b>先说结论</b>：开口三秒内必须出信息，别用“啊，这个……其实我们是……”开局。</li>
+</ol>
+
+<h2>4 · 表达层修正（与 13 号卡配套）</h2>
+<table>
+<tr><th style="width:220px">原表达</th><th style="width:180px">问题</th><th>改成</th></tr>
+<tr><td>“啊，止损。流水目前，其实我们是……”</td><td>开场三秒零信息，还带内部黑话</td><td>“结论先给：宁可让用户多等 30 秒，也不让平台垫钱”</td></tr>
+<tr><td>“这个其实并没有特别的培训”</td><td>否定式开局，等于自曝没体系</td><td>“我们没开课，因为开课没用，走的是一条以战代练的路径”</td></tr>
+<tr><td>“讲一万遍不如你试，思辨”</td><td>有情绪、像驳人</td><td>“文档只写三行，剩下的靠 Owner 值班兜底”</td></tr>
+<tr><td>“SQL 版本管理”</td><td>skill / SQL 同音，术语歧义</td><td>放慢 + 补中文：“skill，就是封装好的固定干活流程”</td></tr>
+<tr><td>“我们封装了三个 skills”</td><td>只报数不报标准</td><td>“要过三条才入库：跑通过、有数据、写清什么时候别用”</td></tr>
+</table>
+
+<h2 class="tear">5 · 面试前 3 分钟速查卡</h2>
+<div class="flash">
+<h4>开场三行 · 任何管理题都从这里起手</h4>
+<ul>
+<li>我做的管理只有两件事：<b>让协作有机制，让经验有载体</b>。</li>
+<li>机制三件套：目标怎么对齐、接口谁定契约、冲突怎么升级。</li>
+<li>载体四层：规范 / 模板 / 工具 / 门禁，越往下越难绕过。</li>
+</ul>
+</div>
+<div class="flash">
+<h4>五个必带数字 · 提前写死，别临场编</h4>
+<ul>
+<li>故障恢复：___ 分钟 → ___ 分钟</li>
+<li>skill 数量：___ 个，月活 ___</li>
+<li>采纳率 / 返工率：___% / ___%</li>
+<li>新人首需求周期：___ 天</li>
+<li>资损：___ 元（目标答案 0，并能说清为什么是 0）</li>
+</ul>
+</div>
+<div class="flash">
+<h4>三个禁用说法</h4>
+<ul>
+<li>“我们团队有……” → “我推动……”</li>
+<li>“没有特别的培训 / 没有专门做” → “我们没开课，因为……”</li>
+<li>“讲一万遍不如你试” → “文档三行 + Owner 兜底”</li>
+</ul>
+</div>
+<div class="gold">
+<b>收口金句（挑一句用）</b><br>
+· 一份没人必须遵守的文档不叫资产，叫网盘里的情绪价值。<br>
+· 能不封，就不需要解——管理同理，能靠机制拦住的，不用靠人盯。<br>
+· 群里吵超过半天我就拉人拍板，拖是最贵的决策。
+</div>
+
+<hr>
+<p class="note"><b>依据指针</b>｜团队与流程：<code>04-技术管理/06-技术管理常遇问题与应答.md</code>、<code>07-规范传达与团队赋能.md</code>、<code>08-技术经理能力模型.md</code>｜表达骨架：<code>00-面试计划/13-万能答题骨架与表达速查.md</code>、<code>14-七类题型骨架答案示例.md</code>｜业务口径：<code>02-现货贸易/01-业务/</code>、<code>02-现货贸易/02-技术/01-总览/</code>｜排查 SOP：<code>00-面试计划/07-JVM与线上排查.md</code></p>
+
+</body>
+</html>
