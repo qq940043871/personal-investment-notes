@@ -2597,7 +2597,7 @@
 
       <div class="section-header" style="margin-top:0">
         <div class="section-title"><span class="section-title-bar"></span>复盘清单</div>
-        <div class="section-more tap" onclick="openFriendly('00-面试计划/00-AI面试复盘/14-C与Java异构与一致性问题-标准答案.md')">
+        <div class="section-more tap" onclick="openFriendly('00-面试计划/00-AI面试复盘/16-团队管理与技术管理·五题复盘.md')">
           最新一份
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
@@ -3839,6 +3839,8 @@ var SPOT_CORE = [
 var MGMT_CORE = [
   { title: '技术管理索引', desc: '一句话口径 + 90 秒速答 + 五张牌导航（团队 / 流程 / 稳定性 / 技术债）',
     icon: 'file', color: 'cyan', badge: '入口', path: '04-技术管理/00-技术管理索引.md' },
+  { title: '团队管理与技术管理 · 五题复盘', desc: '管理类面试实战复盘：三病根 + 五题改写话术 + 协同三机制 / 资产四层（源自 00-面试计划/00-AI面试复盘/16）',
+    icon: 'target', color: 'warm', badge: '复盘', path: '00-面试计划/00-AI面试复盘/16-团队管理与技术管理·五题复盘.md' },
   { title: '技术整改十一项与落地', desc: '背景问题 → 方案 → 效果：把「每次定制改代码」变成「配置与契约」',
     icon: 'tool', color: 'purple', badge: '整改', path: '04-技术管理/01-技术整改十一项与落地.html' },
   { title: '技术管理补充件', desc: '产品特有管理难点 / 工程效能工具链（CI/CD、Code Review）/ 整改十一项细节',
@@ -4201,8 +4203,16 @@ function renderPlanPage() {
 
 /* ===== 面试复盘页数据（源自 00-面试计划/00-AI面试复盘） ===== */
 var REVIEW_DOCS = [
+  { no: '16', title: '团队管理与技术管理：五题复盘', tag: '管理', tagClass: 'prep',
+    date: '2026-11-29', latest: true,
+    desc: '三病根（答非所问 / 只有流程名没有决策点 / 零数字）+ 五题改写话术 + 协同三机制与资产四层 L1→L4 门禁。',
+    path: '00-面试计划/00-AI面试复盘/16-团队管理与技术管理·五题复盘.md' },
+  { no: '15', title: 'DS 数据交换中心：C 与 Java 异构协调机制', tag: '异构', tagClass: 'bank',
+    date: '2026-11-29',
+    desc: '以「协调」为骨架：协议 / 时序 / 流量 / 一致性四层协调，是 14 号答案的机制底稿。',
+    path: '00-面试计划/00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md' },
   { no: '14', title: 'C 与 Java 异构 + 服务一致性（标准答案）', tag: '标准答案', tagClass: 'bank',
-    date: '2026-11-28', latest: true,
+    date: '2026-11-28',
     desc: '异构是「怎么对上话」，一致性是「对上话之后怎么不失真」：DS 防腐层 + 契约治理 + 待发送表。',
     path: '00-面试计划/00-AI面试复盘/14-C与Java异构与一致性问题-标准答案.md' },
   { no: '01', title: '网关十道关：性能损耗与系统安全的平衡', tag: '网关', tagClass: 'bank',
