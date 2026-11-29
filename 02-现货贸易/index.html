@@ -176,38 +176,33 @@
                             <span>架构技术 · 导读</span>
                         </a>
                     </div>
-
-                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">业务 · 客户</div>
+                    <div class="nav-item">
+                        <a href="#" onclick="loadPage('01-平台全景图.html')"
+                            class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
+                            <i class="fas fa-layer-group mr-3"></i>
+                            <span>图 · 平台五层架构全景</span>
+                        </a>
+                    </div>
+                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">业务</div>
 
                     <div class="nav-item">
-                        <a href="#" onclick="toggleMainMenu('biz-value')"
+                        <a href="#" onclick="toggleMainMenu('biz')"
                             class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
                             <div class="flex items-center">
-                                <i class="fas fa-chart-line mr-3"></i>
-                                <span>业务与价值</span>
+                                <i class="fas fa-briefcase mr-3"></i>
+                                <span>业务与客户（01-业务）</span>
                             </div>
-                            <i class="fas fa-chevron-right transition-transform duration-200" id="biz-value-chevron"></i>
+                            <i class="fas fa-chevron-right transition-transform duration-200" id="biz-chevron"></i>
                         </a>
-                        <div class="submenu ml-8" id="biz-value-submenu">
+                        <div class="submenu ml-8" id="biz-submenu">
                             <a href="#" onclick="loadPage('01-业务/01-平台定位与价值总纲.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">平台定位与价值总纲</a>
                             <a href="#" onclick="loadPage('01-业务/02-业务全链路场景手册.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">业务全链路场景手册</a>
                             <a href="#" onclick="loadPage('01-业务/17-业务痛点与系统解决方案-架构详解.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">业务痛点与系统解决方案</a>
-                        </div>
-                    </div>
-
-                    <div class="nav-item">
-                        <a href="#" onclick="toggleMainMenu('customer-case')"
-                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
-                            <div class="flex items-center">
-                                <i class="fas fa-users mr-3"></i>
-                                <span>客户与案例</span>
-                            </div>
-                            <i class="fas fa-chevron-right transition-transform duration-200" id="customer-case-chevron"></i>
-                        </a>
-                        <div class="submenu ml-8" id="customer-case-submenu">
+                            <a href="#" onclick="loadPage('01-业务/18-微服务清单与九大业务域.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">微服务清单与九大业务域</a>
                             <a href="#" onclick="loadPage('01-业务/06-客户案例与行业对标手册.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">客户案例与行业对标手册</a>
                             <a href="#" onclick="loadPage('01-业务/13-客户深度复盘与面试亮点.md')"
@@ -218,53 +213,44 @@
                     <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">架构 · 专题</div>
 
                     <div class="nav-item">
-                        <a href="#" onclick="toggleMainMenu('arch-decision')"
+                        <a href="#" onclick="toggleMainMenu('overview')"
                             class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
                             <div class="flex items-center">
                                 <i class="fas fa-diagram-project mr-3"></i>
-                                <span>架构决策（主手册 00–16）</span>
+                                <span>总览（02-技术/01-总览）</span>
                             </div>
-                            <i class="fas fa-chevron-right transition-transform duration-200" id="arch-decision-chevron"></i>
+                            <i class="fas fa-chevron-right transition-transform duration-200" id="overview-chevron"></i>
                         </a>
-                        <div class="submenu ml-8" id="arch-decision-submenu">
+                        <div class="submenu ml-8" id="overview-submenu">
                             <a href="#" onclick="loadPage('02-技术/01-总览/01-名词解释与术语速查.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">00 · 名词解释与术语速查</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">名词解释与术语速查</a>
+                            <a href="#" onclick="loadPage('02-技术/01-总览/01-Saga编排器详细介绍.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">Saga 编排器详细介绍</a>
+                            <a href="#" onclick="loadPage('02-技术/01-总览/01-在线客服系统-设计文档.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">在线客服系统设计</a>
                             <a href="#" onclick="loadPage('02-技术/01-总览/02-平台化治理与多租户架构手册.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">03A · 平台化治理与多租户</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/01-Saga编排器详细介绍.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">05 · Saga 编排器</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">06 · 竞价状态不一致解决方案</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">平台化治理与多租户架构</a>
                             <a href="#" onclick="loadPage('02-技术/01-总览/03-合同中心处理逻辑与交收结算引擎.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">09 · 合同中心与交收结算引擎</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">合同中心与交收结算引擎</a>
                             <a href="#" onclick="loadPage('02-技术/01-总览/03-图-合同交收主链路管道图.html')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 合同交收主链路管道</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item">
+                        <a href="#" onclick="toggleMainMenu('gateway')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-server mr-3"></i>
+                                <span>网关与档案（02-技术/03-网关）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200" id="gateway-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8" id="gateway-submenu">
                             <a href="#" onclick="loadPage('02-技术/03-网关/01-midservice网关职责与治理设计.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">11 · midservice 网关职责与治理</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/03-跨系统调用一致性方案.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">12 · 跨系统调用一致性方案</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/03-图-本地表双通道机制图.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 本地表双通道机制</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/03-图-待发送表状态机.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 待发送表状态机</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/03-图-确认收货主链路时序图.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 确认收货主链路时序</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">13 · C 核心单线程内存一致性</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/04-图-协调平面与数据平面对照图.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 协调平面与数据平面</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/04-图-C核心热备一致性机制图.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · C 核心热备一致性</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/05-DS数据交换中心-C-Java异构桥接设计.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">15 · DS 数据中心 C↔Java 桥接</a>
-                            <a href="#" onclick="loadPage('02-技术/01-总览/04-平台五层架构全景图.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">16 · 平台五层架构全景图</a>
-                            <a href="#" onclick="loadPage('02-技术/02-底座/01-在线客服系统-设计文档.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">独立档案 · 在线客服系统</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">midservice 网关职责与治理</a>
                             <a href="#" onclick="loadPage('02-技术/03-网关/02-视频网关-设计文档.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">独立档案 · 视频监控平台</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/06-data-exchange.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">页 · DS 数据中心（防腐层）</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">视频监控平台 · 设计文档</a>
                         </div>
                     </div>
 
@@ -272,8 +258,8 @@
                         <a href="#" onclick="toggleMainMenu('midservice')"
                             class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
                             <div class="flex items-center">
-                                <i class="fas fa-server mr-3"></i>
-                                <span>网关与容量（midservice）</span>
+                                <i class="fas fa-gauge-high mr-3"></i>
+                                <span>网关容量（midservice）</span>
                             </div>
                             <i class="fas fa-chevron-right transition-transform duration-200" id="midservice-chevron"></i>
                         </a>
@@ -282,26 +268,45 @@
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">容量攻坚全案（5 万 QPS / 1000 TPS）</a>
                             <a href="#" onclick="loadPage('02-技术/03-网关/midservice/02-全链路容量压测计划.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">全链路容量压测计划</a>
-                            <a href="#" onclick="loadPage('02-技术/03-网关/midservice/03-网关百万并发与协议隔离设计.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">百万并发与协议隔离</a>
-                            <a href="#" onclick="loadPage('02-技术/03-网关/midservice/10-安全防护与熔断限流汇总.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">安全防护与熔断限流</a>
                             <a href="#" onclick="loadPage('02-技术/03-网关/midservice/04-读接口缓存判断方法.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">读接口缓存判断方法</a>
-                            <a href="#" onclick="loadPage('02-技术/03-网关/midservice/06-协议调用量探针机制设计.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">协议调用量探针机制</a>
-                            <a href="#" onclick="loadPage('02-技术/03-网关/midservice/05-连接池参数配置建议.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">连接池参数配置建议</a>
                             <a href="#" onclick="loadPage('02-技术/03-网关/midservice/05-图-连接池配置流程图.html')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 连接池配置流程</a>
                             <a href="#" onclick="loadPage('02-技术/03-网关/midservice/07-慢查询慢服务故障传导分析.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">慢查询 / 慢服务传导</a>
-                            <a href="#" onclick="loadPage('02-技术/03-网关/midservice/08-竞价详情页轮询改造-WebSocket事件驱动方案.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">竞价页轮询改 WebSocket</a>
-                            <a href="#" onclick="loadPage('02-技术/03-网关/midservice/08-图-竞价推送-三合一.html')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 竞价推送三合一（推拉分离/稳定性/重连）</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">慢查询 / 慢服务故障传导</a>
+                            <a href="#" onclick="loadPage('02-技术/03-网关/midservice/10-安全防护与熔断限流汇总.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">安全防护与熔断限流汇总</a>
                             <a href="#" onclick="loadPage('02-技术/03-网关/midservice/09-HandlerController-网关功能详解.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">HandlerController 网关功能</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">HandlerController 网关功能详解</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item">
+                        <a href="#" onclick="toggleMainMenu('consistency')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-circle-nodes mr-3"></i>
+                                <span>一致性与异构（02-技术/04）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200" id="consistency-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8" id="consistency-submenu">
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">竞价状态不一致 · 解决方案</a>
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/02-竞价状态不一致问题现象分析.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">竞价状态不一致 · 现象分析（WebSocket 改造）</a>
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.html')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 竞价推送三合一（推拉分离 / 稳定性 / 重连）</a>
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">Java 服务跨系统调用一致性方案</a>
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.html')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · 一致性三合一（时序 / 状态机 / 双通道）</a>
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">C 核心单线程内存一致性设计</a>
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.html')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · C 核心热备一致性（组件依赖）</a>
+                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/04-C核心热备实现原理图-设计中.html')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">图 · ZK + Kafka ↔ C 核心热备（左右对照）</a>
                         </div>
                     </div>
 
@@ -315,14 +320,10 @@
                             <i class="fas fa-chevron-right transition-transform duration-200" id="datashare-chevron"></i>
                         </a>
                         <div class="submenu ml-8" id="datashare-submenu">
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/dataShare/01-dataShare-并发能力与缺陷清单.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">并发能力与缺陷清单</a>
                             <a href="#" onclick="loadPage('02-技术/04-异构与一致性/dataShare/02-dataShare-分布式服务能力与瓶颈分析.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">服务端能力与瓶颈深度分析</a>
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">分布式服务能力与瓶颈分析</a>
                             <a href="#" onclick="loadPage('02-技术/04-异构与一致性/dataShare/03-dataShare-SDK网关能力解析.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">SDK 网关能力解析</a>
-                            <a href="#" onclick="loadPage('02-技术/04-异构与一致性/dataShare/04-dataShare-worker线程池改造方案.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">worker 线程池改造方案</a>
                         </div>
                     </div>
 
@@ -331,13 +332,15 @@
                             class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
                             <div class="flex items-center">
                                 <i class="fas fa-bug mr-3"></i>
-                                <span>生产问题排查</span>
+                                <span>生产问题排查（03-问题排查）</span>
                             </div>
                             <i class="fas fa-chevron-right transition-transform duration-200" id="prod-debug-chevron"></i>
                         </a>
                         <div class="submenu ml-8" id="prod-debug-submenu">
                             <a href="#" onclick="loadPage('03-问题排查/14-Java架构师实战排障手册.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">Java 排障主手册</a>
+                            <a href="#" onclick="loadPage('03-问题排查/02A-异构架构策略与真实系统叙事手册.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">异构架构策略与真实系统叙事手册</a>
                             <a href="#" onclick="loadPage('03-问题排查/11-网关扩容打穿DB-性能开发规范.md')"
                                 class="block px-4 py-2 text-gray-600 hover:text-primary">网关扩容打穿 DB · 性能规范</a>
                             <a href="#" onclick="loadPage('03-问题排查/12-Tomcat接口超时排查速查表.md')"
@@ -358,6 +361,22 @@
                                 class="block px-4 py-2 text-gray-500 hover:text-primary">jvm_diag.sh · 现场取证脚本</a>
                         </div>
                     </div>
+
+                    <div class="nav-item">
+                        <a href="#" onclick="toggleMainMenu('external')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-arrow-up-right-from-square mr-3"></i>
+                                <span>已迁出（外部目录）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200" id="external-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8" id="external-submenu">
+                            <a href="#" onclick="loadPage('../00-面试计划/00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md')"
+                                class="block px-4 py-2 text-gray-600 hover:text-primary">DS 数据中心 C↔Java 异构协调 → 00-面试计划</a>
+                        </div>
+                    </div>
+
                 </nav>
             </aside>
 

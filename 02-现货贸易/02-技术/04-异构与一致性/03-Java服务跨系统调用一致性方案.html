@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Java 服务调用一致性 · 三图合一</title>
+<!--
+  ============================================================================
+  Java 服务调用一致性方案 · 三图合一
+    图 1  确认收货主链路时序图   ← 03-图-确认收货主链路时序图.html  (seq-diagram 骨架)
+    图 2  待发送第三方表状态机   ← 03-图-待发送表状态机.html        (state-machine 骨架)
+    图 3  本地表双通道机制图     ← 03-图-本地表双通道机制图.html    (component-deps 骨架)
+
+  合并规则：
+    1. 三份原始文件的组件、DEPS / TRANS / 消息表原样保留，不改业务语义与坐标算法；
+    2. 公共样式（.sheet / .hd / .notes / .elabel / 配色类）只定义一次；
+    3. 各图专属样式用 .dg-seq / .dg-state / .dg-comp 前缀隔离，避免同名类互相覆盖；
+    4. 各图脚本只在自己的根节点内 querySelector，避免跨图误取节点。
+  ============================================================================
+-->
+<style>
+:root{
+  --ink:#1F2937; --ink2:#4B5563; --ink3:#8A93A0;
+  --line:#E3E7EE; --paper:#FFFFFF; --canvas:#F1F4F9;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--canvas);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); padding:22px 26px 26px; -webkit-font-smoothing:antialiased;
+}
+.sheet{
+  width:1740px; margin:0 auto; background:var(--paper);
+  border-radius:16px; padding:30px 30px 22px;
+  box-shadow:0 10px 34px rgba(23,42,77,.10), 0 2px 8px rgba(23,42,77,.05);
+}
+.sheet + .sheet{margin-top:22px;}
+
+/* ---------- 总览条 ---------- */
+.top{
+  width:1740px; margin:0 auto 20px; background:var(--paper);
+  border-radius:16px; padding:20px 26px 18px;
+  border-left:6px solid #2C6FBE;
+  box-shadow:0 10px 34px rgba(23,42,77,.08), 0 2px 8px rgba(23,42,77,.05);
+}
+.top h1{font-size:25px; margin:0 0 8px; letter-spacing:.4px; font-weight:800;}
+.top .nav{font-size:12.5px; color:var(--ink2); font-weight:700; margin:0 0 9px;}
+.top .nav a{color:#2C6FBE; text-decoration:none; margin-right:16px;}
+.top .nav a:hover{text-decoration:underline;}
+.top .core{font-size:12px; color:var(--ink2); line-height:1.75; margin:0;}
+.top .core b{color:#2C6FBE;}
+
+/* ---------- 公共头部 ---------- */
+.hd{border-bottom:1.6px solid var(--line); padding-bottom:15px; margin-bottom:22px;}
+.hd h1{font-size:25px; margin:0 0 8px; letter-spacing:.4px; font-weight:800;}
+.hd .sub{font-size:13px; color:var(--ink2); margin:0; line-height:1.6;}
+.hd .sub b{color:#2C6FBE; font-weight:800;}
+.hd .legend{display:flex; flex-wrap:wrap; gap:9px 20px; margin-top:14px;}
+.lg{display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--ink2); font-weight:600;}
+.lg .sw{width:26px; height:0; border-top-width:2px; border-top-style:solid;}
+.lg .sw.dash{border-top-style:dashed;}
+.lg .sw.dot{border-top-style:dotted;}
+
+/* ---------- 公共边标签 ---------- */
+.elabel{
+  font-size:10.5px; font-weight:800; fill:#4B5563; font-family:inherit;
+  paint-order:stroke; stroke:#FFFFFF; stroke-width:3.5px; stroke-linejoin:round;
+}
+
+/* ---------- 公共配色类 ---------- */
+.c-blue  {--c:#2C6FBE; --cbg:#F3F8FE;}
+.c-teal  {--c:#2E9E8F; --cbg:#F1FAF8;}
+.c-purple{--c:#7C5CBF; --cbg:#F8F5FE;}
+.c-amber {--c:#C98A1F; --cbg:#FEFAF0;}
+.c-coral {--c:#D16B65; --cbg:#FEF7F6;}
+.c-gold  {--c:#C2803A; --cbg:#FDF8F0;}
+.c-sky   {--c:#4AA3D8; --cbg:#F2F9FD;}
+.c-red   {--c:#C0504D; --cbg:#FDF3F2;}
+.c-grey  {--c:#8A93A0; --cbg:#F7F8FA;}
+
+/* ---------- 公共页脚注 ---------- */
+.notes{border-top:1.6px solid var(--line); margin-top:20px; padding-top:14px;}
+.notes p{font-size:11.5px; color:var(--ink2); margin:0 0 7px; line-height:1.72;}
+.notes p:last-child{margin-bottom:0;}
+.notes p b{color:#2C6FBE;}
+.notes .no{
+  display:inline-block; width:15px; height:15px; line-height:15px; text-align:center;
+  border-radius:50%; background:#EAF1FB; color:#2C6FBE; font-size:10px; font-weight:800;
+  margin-right:6px; vertical-align:1px;
+}
+
+/* ==========================================================================
+   图 1 · 时序图专用样式（.dg-seq 作用域）
+   ========================================================================== */
+.dg-seq .acts{display:grid; gap:18px; position:relative; z-index:5;}
+.dg-seq .actor{
+  border:1.6px solid var(--c,#C9D2DE); background:var(--cbg,#FBFCFE);
+  border-radius:11px; padding:10px 8px; text-align:center;
+}
+.dg-seq .actor .an{font-size:12.5px; font-weight:800; color:var(--c,#374151); letter-spacing:.2px;}
+.dg-seq .actor .at{font-size:10.5px; color:var(--ink3); margin-top:3px; font-weight:700;}
+
+.dg-seq .seq{position:relative;}
+.dg-seq .track{position:relative; display:grid; grid-auto-rows:40px; padding:18px 0 6px;}
+.dg-seq .life{
+  position:absolute; top:0; bottom:0; width:0;
+  border-left:1.6px dashed #D6DDE8; transform:translateX(-50%); z-index:0;
+}
+.dg-seq .msg{position:relative; z-index:4; grid-column:1 / -1;}
+.dg-seq .bar{
+  position:absolute; top:50%; height:0;
+  border-top:2px solid var(--ec,#4A88CE); color:var(--ec,#4A88CE);
+}
+.dg-seq .bar::after{
+  content:''; position:absolute; right:-1px; top:0; transform:translateY(-50%);
+  border-left:9px solid currentColor;
+  border-top:5.5px solid transparent; border-bottom:5.5px solid transparent;
+}
+.dg-seq .bar::before{
+  content:''; position:absolute; left:0; top:0; width:2px; height:9px;
+  transform:translateY(-50%); background:currentColor; border-radius:1px;
+}
+.dg-seq .msg.m-ret .bar,
+.dg-seq .msg.m-async .bar,
+.dg-seq .msg.m-fail .bar{border-top-style:dashed;}
+.dg-seq .msg.m-ret .bar::after{
+  right:auto; left:-1px;
+  border-left:0; border-right:9px solid currentColor;
+}
+.dg-seq .msg.m-ret .bar::before{left:auto; right:0;}
+
+.dg-seq .mlbl{
+  position:absolute; left:50%; top:-12px; transform:translateX(-50%);
+  font-size:11px; font-weight:700; color:var(--ink2); letter-spacing:.2px;
+  background:var(--paper); padding:0 8px; white-space:nowrap;
+}
+.dg-seq .m-sync {--ec:#2C6FBE;}
+.dg-seq .m-ret  {--ec:#8A93A0;}
+.dg-seq .m-async{--ec:#2E9E8F;}
+.dg-seq .m-fail {--ec:#C0504D;}
+
+/* ==========================================================================
+   图 2 · 状态机专用样式（.dg-state 作用域）
+   ========================================================================== */
+.dg-state .canvas{position:relative; padding:26px 6px 44px;}
+.dg-state svg.edges{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:1;}
+
+/* 列间距 92px：状态卡的转移标签写在两卡之间，间距小于标签宽度时会被卡片压掉（实测 20px 时标签被吃） */
+.dg-state .grid{position:relative; z-index:3; display:grid; grid-template-columns:repeat(6,1fr); gap:56px 92px;}
+.dg-state .st{
+  border:1.6px solid var(--c,#C9D2DE); background:var(--cbg,#FBFCFE);
+  border-radius:10px; padding:11px 10px; text-align:center;
+  min-height:56px; display:flex; flex-direction:column; justify-content:center;
+}
+.dg-state .st .sn{font-size:12.5px; font-weight:800; color:var(--c,#374151); letter-spacing:.2px;}
+.dg-state .st .sd{font-size:10px; color:var(--ink3); margin-top:3px; font-weight:700;}
+.dg-state .st.st-init{
+  width:48px; height:48px; min-height:0; padding:0; border-radius:50%;
+  justify-self:center; align-self:center;
+  background:#1F2937; border-color:#1F2937;
+}
+.dg-state .st.st-init .sn{color:#fff; font-size:16px; line-height:1;}
+.dg-state .st.st-final{border-width:1.6px; box-shadow:inset 0 0 0 3px var(--cbg), inset 0 0 0 4.6px var(--c);}
+.dg-state .cell-empty{visibility:hidden;}
+
+/* ==========================================================================
+   图 3 · 组件依赖图专用样式（.dg-comp 作用域）
+   ========================================================================== */
+.dg-comp .canvas{position:relative; display:flex; flex-direction:column; gap:26px;}
+.dg-comp svg.edges{
+  position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none; overflow:visible; z-index:2;
+}
+.dg-comp .zone{
+  position:relative;
+  border:1.6px dashed var(--gc,#9AA3AF); background:var(--gbg,#F7F8FA);
+  border-radius:14px; padding:14px 16px 28px;
+}
+.dg-comp .zone > h2{
+  display:flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:800; color:var(--gc,#6B7280);
+  margin:0 0 12px; letter-spacing:.4px;
+}
+.dg-comp .zone > h2::before{content:''; width:9px; height:9px; border-radius:3px; background:var(--gc,#9AA3AF);}
+.dg-comp .zone > h2 small{font-size:10.5px; font-weight:700; color:var(--ink3); letter-spacing:0;}
+
+/* 组件间距必须够宽：同行相邻两卡之间的连线只有 gap - 5px 长。gap 12px 时实测只有 7px —— 比箭头还短。
+   本图取 56px：既保证连线可见，也给「同一事务」这类边标签留出书写位。 */
+.dg-comp .row{display:flex; gap:56px;}
+.dg-comp .row + .row{margin-top:56px;}
+.dg-comp .comp{
+  position:relative; z-index:3; flex:1 1 0; min-width:0;
+  border:1.6px solid var(--c,#C9D2DE); background:var(--cbg,#FBFCFE);
+  border-radius:10px; padding:10px 11px 11px;
+}
+.dg-comp .comp h4{font-size:12.5px; font-weight:800; color:var(--c,#374151); margin:0; letter-spacing:.2px;}
+.dg-comp .comp .ct{font-size:10.5px; color:var(--ink3); margin-top:4px; font-weight:700;}
+.dg-comp .comp .cd{font-size:11px; color:var(--ink2); margin-top:6px; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Java 服务调用一致性 · 三图合一</h1>
+  <p class="nav">
+    <a href="#seq">① 主链路时序</a>
+    <a href="#state">② 待发送表状态机</a>
+    <a href="#comp">③ 本地表双通道</a>
+  </p>
+  <p class="core">
+    三条不变量贯穿三图：<b>本地事务只写本地表</b>（合同状态 + 待发送表）→ <b>远程调用一律放到事务提交之后，且必带幂等键</b> → <b>失败阶梯重试，超限熔断为待人工</b>；每次派发<b>先取全局唯一批次号</b>，整批共享该号，回写与回收只认自己的批次。
+  </p>
+</div>
+
+<!-- =========================================================================
+     图 1 · 确认收货主链路时序图
+     ========================================================================= -->
+<section class="sheet dg-seq" id="seq">
+  <div class="hd">
+    <h1>合同中心「确认收货」· 跨系统调用时序图</h1>
+    <p class="sub">
+      本地事务 + 异步派发 + 阶梯重试 · <b>7</b> 个参与者 · <b>12</b> 条消息 · 每次派发<b>先取唯一批次号</b> · 重试上限 <b>N</b> 次
+    </p>
+    <div class="legend">
+      <span class="lg"><span class="sw" style="border-color:#2C6FBE"></span>同步请求</span>
+      <span class="lg"><span class="sw dash" style="border-color:#8A93A0"></span>事务边界 / 应答</span>
+      <span class="lg"><span class="sw dash" style="border-color:#2E9E8F"></span>异步派发 / 回写</span>
+      <span class="lg"><span class="sw dash" style="border-color:#C0504D"></span>失败 · 重试 · 熔断</span>
+    </div>
+  </div>
+
+  <div class="seq">
+    <div class="acts">
+      <div class="actor c-sky"><div class="an">界面端</div><div class="at">合同中心页面</div></div>
+      <div class="actor c-purple"><div class="an">合同中心</div><div class="at">业务应用</div></div>
+      <div class="actor c-blue"><div class="an">本地库 MySQL</div><div class="at">合同表 + 待发送表</div></div>
+      <div class="actor c-teal"><div class="an">异步派发线程</div><div class="at">取批次号 · 认领 · 重试</div></div>
+      <div class="actor c-amber"><div class="an">资金模块</div><div class="at">下游系统</div></div>
+      <div class="actor c-coral"><div class="an">仓单模块</div><div class="at">下游系统</div></div>
+      <div class="actor c-grey"><div class="an">运营</div><div class="at">站内信 / 工单</div></div>
+    </div>
+
+    <div class="track">
+      <div class="msg m-sync"  data-a="1" data-b="2"><div class="bar"><span class="mlbl">① 确认收货请求</span></div></div>
+      <div class="msg m-sync"  data-a="2" data-b="3"><div class="bar"><span class="mlbl">② 同事务写「待发送表」</span></div></div>
+      <div class="msg m-ret"   data-a="3" data-b="2"><div class="bar"><span class="mlbl">③ 本地事务提交</span></div></div>
+      <div class="msg m-ret"   data-a="2" data-b="1"><div class="bar"><span class="mlbl">④ 受理成功（异步中）</span></div></div>
+      <div class="msg m-sync"  data-a="4" data-b="3"><div class="bar"><span class="mlbl">⑤ 申请唯一派发批次号</span></div></div>
+      <div class="msg m-sync"  data-a="4" data-b="3"><div class="bar"><span class="mlbl">⑥ 按批次号批量认领（同批同号）</span></div></div>
+      <div class="msg m-sync"  data-a="4" data-b="5"><div class="bar"><span class="mlbl">⑦ 派发资金（幂等）</span></div></div>
+      <div class="msg m-sync"  data-a="4" data-b="6"><div class="bar"><span class="mlbl">⑧ 派发仓单（幂等）</span></div></div>
+      <div class="msg m-async" data-a="4" data-b="3"><div class="bar"><span class="mlbl">⑨ 双成功：回写批次 + 推进状态</span></div></div>
+      <div class="msg m-fail"  data-a="4" data-b="3"><div class="bar"><span class="mlbl">⑩ 失败：阶梯重试 ≤ N 次</span></div></div>
+      <div class="msg m-fail"  data-a="4" data-b="7"><div class="bar"><span class="mlbl">⑪ 超 N 次 → 人工介入</span></div></div>
+      <div class="msg m-sync"  data-a="1" data-b="2"><div class="bar"><span class="mlbl">⑫ 界面重试 → 重新入队</span></div></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p><span class="no">①</span><b>本地事务的边界只到「合同状态 + 待发送表」</b>——两个下游一律不进事务。事务提交成功即对外返回「受理成功」，用户不必等资金与仓单；跨系统的最终一致性交给异步段。</p>
+    <p><span class="no">②</span><b>失败不抛回用户</b>：异步线程按阶梯退避（1s→2s→4s…）重派，累计超过 N 次即熔断为「待人工」，同时推送运营；重试之所以安全，是因为两个下游都按业务幂等键做去重。</p>
+    <p><span class="no">③</span><b>界面重试是兜底，不是主路径</b>：它只把记录重置回「待发送」重新入队，不产生第二笔业务；与运营线下处理后手动触发的语义完全一致。</p>
+    <p><span class="no">④</span><b>⑤⑥ 两步是「统一批次」的关键</b>：线程先申请一个<b>全局唯一批次号</b>，再用一条带该批次号的 UPDATE 原子认领整批记录（<code>… SET status='sending', batch_no=? WHERE status='pending' AND next_time&lt;=now LIMIT ?</code>）——这一批就共享同一个号。后续每次回写（⑨⑩）都<b>只认自己的批次号</b>，因此多实例并行时不会互相覆盖；实例宕机也能按批次号整批回收，而不是靠时间猜。</p>
+  </div>
+</section>
+
+<!-- =========================================================================
+     图 2 · 待发送第三方表状态机
+     ========================================================================= -->
+<section class="sheet dg-state" id="state">
+  <div class="hd">
+    <h1>「待发送第三方表」记录 · 状态机图</h1>
+    <p class="sub">
+      <b>7</b> 个状态 · <b>8</b> 条转移 · <b>2</b> 个终态 · 阶梯退避上限 <b>N</b> 次，超限即熔断为待人工
+    </p>
+    <div class="legend">
+      <span class="lg"><span class="sw" style="border-color:#2C6FBE"></span>正常流转</span>
+      <span class="lg"><span class="sw" style="border-color:#C0504D"></span>异常分支</span>
+      <span class="lg"><span class="sw dash" style="border-color:#8A93A0"></span>回退 / 闭环</span>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg class="edges">
+      <defs>
+        <marker id="ar-ok"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2C6FBE"/></marker>
+        <marker id="ar-err"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0504D"/></marker>
+        <marker id="ar-end"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A93A0"/></marker>
+      </defs>
+      <g class="paths"></g>
+    </svg>
+
+    <div class="grid">
+      <div class="st st-init" data-cid="init"><div class="sn">●</div></div>
+      <div class="st c-grey"  data-cid="pending"><div class="sn">待发送</div><div class="sd">本地事务内写入</div></div>
+      <div class="st c-sky"   data-cid="sending"><div class="sn">发送中</div><div class="sd">同批同号 · 派发中</div></div>
+      <div class="st c-teal st-final" data-cid="succ"><div class="sn">发送成功</div><div class="sd">资金 · 仓单均成功 · 终态</div></div>
+      <div class="cell-empty"></div>
+      <div class="cell-empty"></div>
+
+      <div class="cell-empty"></div>
+      <div class="cell-empty"></div>
+      <div class="cell-empty"></div>
+      <div class="st c-amber" data-cid="retry"><div class="sn">待重试</div><div class="sd">退避 1s→2s→4s… ≤N</div></div>
+      <div class="st c-gold"  data-cid="dead"><div class="sn">待人工</div><div class="sd">超 N 次 · 停止自动派发</div></div>
+      <div class="st c-grey st-final" data-cid="closed"><div class="sn">已闭环</div><div class="sd">人工处理完成 · 终态</div></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p><span class="no">①</span><b>幂等是重试的前提</b>——每次派发都携带同一个业务幂等键，下游按「已处理即返回成功」应答；否则阶梯重试会把资金重复入账、仓单重复过户。</p>
+    <p><span class="no">②</span><b>没有「僵死」状态</b>：线程宕机后，「发送中」的记录由扫描器按「认领超时」回收并重派，等价于走一次 → 待重试，因此不必单独建模。</p>
+    <p><span class="no">③</span><b>「待人工」不是终态</b>：界面端或运营手动重试会把它重置回「待发送」重新入队；只有「发送成功」与「已闭环」不可逆。</p>
+    <p><span class="no">④</span><b>「待发送 → 发送中」这一步要带批次号</b>：线程先取一个<b>全局唯一批次号</b>，再用一条 UPDATE 把整批记录同时置为「发送中」并写入同一个批次号——这一批即<b>统一批次</b>。之后无论回写成功、记重试次数还是回收僵死记录，都以批次号为范围，<b>各实例互不越界</b>，这是将来集群部署的前提。</p>
+  </div>
+</section>
+
+<!-- =========================================================================
+     图 3 · 本地表双通道机制图
+     ========================================================================= -->
+<section class="sheet dg-comp" id="comp">
+  <div class="hd">
+    <h1>本地表 + 异步 · 两条通道共用一个范式</h1>
+    <p class="sub">
+      出站「待发送表」与入站「订阅落库表」是同构的：<b>3</b> 个分区 · <b>10</b> 个组件 · <b>10</b> 条依赖 · 先落库、后异步，出站按<b>批次号</b>统一认领
+    </p>
+    <div class="legend">
+      <span class="lg"><span class="sw" style="border-color:#2C6FBE"></span>同步调用</span>
+      <span class="lg"><span class="sw dash" style="border-color:#2E9E8F"></span>异步 / 事件</span>
+      <span class="lg"><span class="sw dot" style="border-color:#8A93A0"></span>扫描 / 数据依赖</span>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg class="edges">
+      <defs>
+        <marker id="ar-sync"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2C6FBE"/></marker>
+        <marker id="ar-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E8F"/></marker>
+        <marker id="ar-dep"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A93A0"/></marker>
+      </defs>
+      <g class="paths"></g>
+    </svg>
+
+    <div class="zone" style="--gc:#7C5CBF;--gbg:#F8F5FE">
+      <h2>触发源 <small>两类入口 —— 人操作 / 消息到达</small></h2>
+      <div class="row">
+        <div class="comp c-sky" data-cid="ui"><h4>界面端 · 合同中心</h4><div class="ct">确认收货 / 手动重试</div><div class="cd">只发起业务请求，不直接联系下游</div></div>
+        <div style="flex:1 1 0"></div>
+        <div class="comp c-purple" data-cid="mq"><h4>消息中间件</h4><div class="ct">订阅 Topic</div><div class="cd">到货通知 / 支付结果 / 状态变更</div></div>
+      </div>
+    </div>
+
+    <div class="zone" style="--gc:#2C6FBE;--gbg:#F3F8FE">
+      <h2>合同中心 · 本地表 + 异步 <small>同一范式：先落本地库，再异步处理</small></h2>
+      <div class="row">
+        <div class="comp c-blue" data-cid="biz"><h4>业务事务</h4><div class="ct">合同状态 / 数量</div><div class="cd">与本地表同一个数据库事务</div></div>
+        <div class="comp c-teal" data-cid="outbox"><h4>待发送第三方表</h4><div class="ct">出站消息表</div><div class="cd">目标系统 · 状态 · <b>派发批次号</b> · 幂等键</div></div>
+        <div class="comp c-teal" data-cid="inbox"><h4>订阅落库表</h4><div class="ct">入站消息表</div><div class="cd">消息 ID 唯一索引，天然去重</div></div>
+      </div>
+      <div class="row">
+        <div style="flex:1 1 0"></div>
+        <div class="comp c-amber" data-cid="disp"><h4>异步派发线程</h4><div class="ct">出站通道</div><div class="cd">取批次号 · 批量认领 · 阶梯重试</div></div>
+        <div class="comp c-amber" data-cid="cons"><h4>异步消费线程</h4><div class="ct">入站通道</div><div class="cd">扫描 · 幂等处理 · 失败同样阶梯重试</div></div>
+      </div>
+    </div>
+
+    <div class="zone" style="--gc:#6B7280;--gbg:#F5F6F8">
+      <h2>下游与兜底 <small>跨系统边界只出现在这一层</small></h2>
+      <div class="row">
+        <div class="comp c-coral" data-cid="fund"><h4>资金模块</h4><div class="ct">下游系统</div><div class="cd">按幂等键去重</div></div>
+        <div class="comp c-coral" data-cid="wr"><h4>仓单模块</h4><div class="ct">下游系统</div><div class="cd">按幂等键去重</div></div>
+        <div class="comp c-grey" data-cid="ops"><h4>运营人工</h4><div class="ct">站内信 / 工单</div><div class="cd">超 N 次告警，处理后手动重试</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p><span class="no">①</span><b>两条通道，一个范式</b>：出站是「业务事务内写待发送表 → 异步派发」，入站是「消息到达先写落库表 → 异步消费」；都是<b>用一次本地事务换掉一次跨系统调用</b>，把分布式问题收敛成单库问题。</p>
+    <p><span class="no">②</span><b>跨系统边界只有三处</b>：派发线程到资金、到仓单，以及超限后的运营告警。其余连线都在本地库内，因此不存在「两个下游必须同时成功」的事务要求。</p>
+    <p><span class="no">③</span>入站通道的落地顺序正好相反：<b>先落库再处理</b>，因此消息重复投递被表上的唯一索引挡掉，处理失败也只影响这张表，不影响 MQ 的位点。</p>
+    <p><span class="no">④</span><b>出站派发按「批次号」组织</b>：派发线程每次扫描前先取一个全局唯一批次号，用一条 UPDATE 把整批记录同时认领（写 status + batch_no），这一批即<b>统一批次</b>；回写与回收都以批次号为范围。这样多个实例并行派发时各管各的批次，<b>不会重复发送、也不会互相覆盖</b>——是后续集群部署的地基。</p>
+  </div>
+</section>
+
+<script>
+/* ==========================================================================
+   图 1 · 时序图脚本（只在 #seq 内查询）
+   ========================================================================== */
+(function () {
+  var root = document.getElementById('seq');
+  if (!root) return;
+  var actors = Array.prototype.slice.call(root.querySelectorAll('.actor'));
+  var n = actors.length;
+  var acts = root.querySelector('.acts');
+  var track = root.querySelector('.track');
+  var cols = 'repeat(' + n + ',1fr)';
+  acts.style.gridTemplateColumns = cols;
+  track.style.gridTemplateColumns = cols;
+
+  var tr = track.getBoundingClientRect();
+  var centers = actors.map(function (a) {
+    var ar = a.getBoundingClientRect();
+    return ar.left + ar.width / 2 - tr.left;
+  });
+
+  actors.forEach(function (a, i) {
+    var l = document.createElement('div');
+    l.className = 'life';
+    l.style.left = centers[i] + 'px';
+    track.appendChild(l);
+  });
+
+  var msgs = Array.prototype.slice.call(root.querySelectorAll('.msg'));
+  msgs.forEach(function (m) {
+    var a = parseInt(m.dataset.a, 10);
+    var b = parseInt(m.dataset.b, 10);
+    if (!a || !b || b === a || centers[a - 1] == null || centers[b - 1] == null) {
+      m.style.display = 'none'; return;
+    }
+    var x1 = centers[a - 1], x2 = centers[b - 1];
+    var bar = m.querySelector('.bar');
+    bar.style.left = Math.min(x1, x2) + 'px';
+    bar.style.width = Math.abs(x2 - x1) + 'px';
+    if (a > b) m.classList.add('m-ret');
+  });
+
+  window.__DIAGRAM_STATS__ = window.__DIAGRAM_STATS__ || {};
+  window.__DIAGRAM_STATS__.sequence = {
+    type: 'sequence',
+    nodes: n,
+    edges: msgs.filter(function (m) { return m.style.display !== 'none'; }).length,
+    drawn: msgs.filter(function (m) { return m.style.display !== 'none'; }).length
+  };
+})();
+
+/* ==========================================================================
+   图 2 · 状态机脚本（只在 #state 内查询）
+   ========================================================================== */
+(function () {
+  var TRANS = [
+    { from: 'init',    to: 'pending', on: '本地事务写入',   side: ['r', 'l'], kind: 'ok'  },
+    { from: 'pending', to: 'sending', on: '取批次号认领',   side: ['r', 'l'], kind: 'ok'  },
+    { from: 'sending', to: 'succ',    on: '双方均成功',     side: ['r', 'l'], kind: 'ok'  },
+    { from: 'sending', to: 'retry',   on: '失败 / 超时',    side: ['b', 't'], kind: 'err' },
+    { from: 'retry',   to: 'sending', on: '退避到点重派',   side: ['l', 'b'], kind: 'end' },
+    { from: 'retry',   to: 'dead',    on: '超过 N 次',      side: ['r', 'l'], kind: 'err' },
+    { from: 'dead',    to: 'closed',  on: '人工确认闭环',   side: ['r', 'l'], kind: 'end' },
+    { from: 'dead',    to: 'pending', on: '界面 / 运营重试', side: ['b', 'b'], kind: 'end', at: 0.2 }
+  ];
+  var COLOR = { ok: '#2C6FBE', err: '#C0504D', end: '#8A93A0' };
+
+  var root = document.getElementById('state');
+  if (!root) return;
+  var canvas = root.querySelector('.canvas');
+  var g = root.querySelector('.paths');
+  if (!canvas || !g) return;
+
+  var C = canvas.getBoundingClientRect();
+  function boxOf(id) {
+    var el = root.querySelector('[data-cid="' + id + '"]');
+    if (!el) { console.warn('TRANS 里的 id 不存在:', id); return null; }
+    var r = el.getBoundingClientRect();
+    return {
+      l: r.left - C.left, t: r.top - C.top, r: r.right - C.left, b: r.bottom - C.top,
+      w: r.width, h: r.height,
+      cx: r.left - C.left + r.width / 2, cy: r.top - C.top + r.height / 2
+    };
+  }
+  function anchor(box, side, frac) {
+    if (side === 'r') return { x: box.r, y: box.t + box.h * frac, d: [1, 0] };
+    if (side === 'l') return { x: box.l, y: box.t + box.h * frac, d: [-1, 0] };
+    if (side === 't') return { x: box.l + box.w * frac, y: box.t,     d: [0, -1] };
+    return               { x: box.l + box.w * frac, y: box.b,     d: [0, 1] };
+  }
+  function autoSides(a, b) {
+    var dx = Math.abs(b.cx - a.cx), dy = Math.abs(b.cy - a.cy);
+    if (dy > dx) return b.cy > a.cy ? ['b', 't'] : ['t', 'b'];
+    return b.cx > a.cx ? ['r', 'l'] : ['l', 'r'];
+  }
+
+  var svgns = 'http://www.w3.org/2000/svg';
+
+  var outCount = {};
+  var preparsed = TRANS.map(function (e) {
+    var a = boxOf(e.from), b = boxOf(e.to);
+    if (!a || !b) return null;
+    var sides = e.side || autoSides(a, b);
+    var key = e.from + '|' + sides[0];
+    outCount[key] = (outCount[key] || 0) + 1;
+    return { e: e, a: a, b: b, sides: sides, key: key };
+  });
+
+  var seen = {};
+  var drawn = 0;
+  preparsed.forEach(function (it) {
+    if (!it) return;
+    var e = it.e, kind = e.kind || 'ok';
+    var sOut = it.sides[0], sIn = it.sides[1];
+    var idx = (seen[it.key] = (seen[it.key] || 0) + 1);
+    var fracOut = outCount[it.key] > 1 ? idx / (outCount[it.key] + 1) : 0.5;
+
+    var p1 = anchor(it.a, sOut, fracOut);
+    var p2 = anchor(it.b, sIn, 0.5);
+    var dist = 52;
+    var c1 = { x: p1.x + p1.d[0] * dist, y: p1.y + p1.d[1] * dist };
+    var c2 = { x: p2.x + p2.d[0] * dist, y: p2.y + p2.d[1] * dist };
+
+    var p = document.createElementNS(svgns, 'path');
+    p.setAttribute('d', 'M' + p1.x + ',' + p1.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + p2.x + ',' + p2.y);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', COLOR[kind]);
+    p.setAttribute('stroke-width', '1.8');
+    if (kind === 'end') p.setAttribute('stroke-dasharray', '5 4');
+    p.setAttribute('marker-end', 'url(#ar-' + kind + ')');
+    g.appendChild(p);
+    drawn++;
+
+    if (e.on) {
+      /* at：标签落在曲线上的位置，默认 0.5（中点）。
+         长回退线的中点在卡片带内部、会被卡片压住，此时把它前移到曲线下潜段。 */
+      var tt = (e.at == null) ? 0.5 : e.at, uu = 1 - tt;
+      var mx = uu * uu * uu * p1.x + 3 * uu * uu * tt * c1.x + 3 * uu * tt * tt * c2.x + tt * tt * tt * p2.x;
+      var my = uu * uu * uu * p1.y + 3 * uu * uu * tt * c1.y + 3 * uu * tt * tt * c2.y + tt * tt * tt * p2.y;
+      var t = document.createElementNS(svgns, 'text');
+      t.setAttribute('class', 'elabel');
+      t.setAttribute('x', mx); t.setAttribute('y', my);
+      t.setAttribute('text-anchor', 'middle');
+      t.textContent = e.on;
+      g.appendChild(t);
+    }
+  });
+
+  window.__DIAGRAM_STATS__ = window.__DIAGRAM_STATS__ || {};
+  window.__DIAGRAM_STATS__.statemachine = {
+    type: 'statemachine',
+    nodes: root.querySelectorAll('.st').length,
+    edges: TRANS.length,
+    drawn: drawn
+  };
+})();
+
+/* ==========================================================================
+   图 3 · 组件依赖图脚本（只在 #comp 内查询）
+   ========================================================================== */
+(function () {
+  var DEPS = [
+    { from: 'ui',     to: 'biz',    kind: 'sync'  },
+    { from: 'ui',     to: 'outbox', kind: 'sync',  label: '手动重试', at: 0.72 },
+    { from: 'mq',     to: 'inbox',  kind: 'sync',  label: '先落库' },
+    { from: 'biz',    to: 'outbox', kind: 'sync',  label: '同一事务' },
+    { from: 'outbox', to: 'disp',   kind: 'dep',   label: '异步扫描', side: ['b', 't'] },
+    { from: 'inbox',  to: 'cons',   kind: 'dep',   label: '异步消费', side: ['b', 't'] },
+    { from: 'cons',   to: 'biz',    kind: 'async', label: '推进合同业务', side: ['t', 'b'], at: 0.14 },
+    { from: 'disp',   to: 'fund',   kind: 'sync',  label: '确认收货' },
+    { from: 'disp',   to: 'wr',     kind: 'sync',  label: '确认收货' },
+    { from: 'disp',   to: 'ops',    kind: 'async', label: '超 N 次告警' }
+  ];
+  var COLOR = { sync: '#2C6FBE', async: '#2E9E8F', dep: '#8A93A0' };
+  var DASH  = { sync: '', async: '8 5', dep: '2 4' };
+
+  var root = document.getElementById('comp');
+  if (!root) return;
+  var canvas = root.querySelector('.canvas');
+  var g = root.querySelector('.paths');
+  if (!canvas || !g) return;
+
+  var C = canvas.getBoundingClientRect();
+  function boxOf(id) {
+    var el = root.querySelector('[data-cid="' + id + '"]');
+    if (!el) { console.warn('DEPS 里的 id 不存在:', id); return null; }
+    var r = el.getBoundingClientRect();
+    return {
+      l: r.left - C.left, t: r.top - C.top, r: r.right - C.left, b: r.bottom - C.top,
+      w: r.width, h: r.height,
+      cx: r.left - C.left + r.width / 2, cy: r.top - C.top + r.height / 2,
+      el: el
+    };
+  }
+
+  var svgns = 'http://www.w3.org/2000/svg';
+  var drawn = 0;
+
+  function autoSides(a, b) {
+    var same = a.el && b.el && a.el.closest('.zone') === b.el.closest('.zone');
+    if (same) return b.cx > a.cx ? ['r', 'l'] : ['l', 'r'];
+    return b.cy > a.cy ? ['b', 't'] : ['t', 'b'];
+  }
+  function anchorOf(box, side, back) {
+    if (side === 'r') return { x: box.r + back, y: box.cy };
+    if (side === 'l') return { x: box.l - back, y: box.cy };
+    if (side === 'b') return { x: box.cx, y: box.b + back };
+    return { x: box.cx, y: box.t - back };
+  }
+
+  var ALLCOMP = Array.prototype.slice.call(root.querySelectorAll('.comp')).map(function (el) {
+    var r = el.getBoundingClientRect();
+    return { cx: r.left - C.left + r.width / 2, t: r.top - C.top, b: r.bottom - C.top };
+  });
+  function blocked(a, b) {
+    var lo = Math.min(a.cx, b.cx) + 4, hi = Math.max(a.cx, b.cx) - 4;
+    var yt = Math.min(a.t, b.t), yb = Math.max(a.b, b.b);
+    for (var i = 0; i < ALLCOMP.length; i++) {
+      var c = ALLCOMP[i];
+      if (c.cx > lo && c.cx < hi && c.t < yb && c.b > yt) return true;
+    }
+    return false;
+  }
+  var laneN = 0;
+
+  DEPS.forEach(function (e) {
+    var a = boxOf(e.from), b = boxOf(e.to);
+    if (!a || !b) return;
+    var kind = e.kind || 'sync';
+    var d, mid;
+
+    var sides = e.side || autoSides(a, b);
+    var sOut = sides[0], sIn = sides[1];
+    var p1 = anchorOf(a, sOut, 0);
+    var p2 = anchorOf(b, sIn, 5);
+
+    if (sOut === 'r' || sOut === 'l') {
+      if (Math.abs(p2.y - p1.y) < 2) {
+        if (blocked(a, b)) {
+          var yB = Math.max(a.b, b.b) + 10 + (laneN++) * 8;
+          d = 'M' + a.cx + ',' + a.b + ' V' + yB + ' H' + b.cx + ' V' + b.b;
+          mid = { x: (a.cx + b.cx) / 2, y: yB + 11 };
+        } else {
+          d = 'M' + p1.x + ',' + p1.y + ' H' + p2.x;
+          mid = { x: (p1.x + p2.x) / 2, y: p1.y - 9 };
+        }
+      } else {
+        var mx = (p1.x + p2.x) / 2;
+        d = 'M' + p1.x + ',' + p1.y + ' H' + mx + ' V' + p2.y + ' H' + p2.x;
+        mid = { x: mx, y: (p1.y + p2.y) / 2 - 6 };
+      }
+    } else {
+      if (Math.abs(p2.x - p1.x) < 2) {
+        d = 'M' + p1.x + ',' + p1.y + ' V' + p2.y;
+        mid = { x: p1.x + 9, y: (p1.y + p2.y) / 2 };
+      } else {
+        var my = (p1.y + p2.y) / 2;
+        d = 'M' + p1.x + ',' + p1.y + ' V' + my + ' H' + p2.x + ' V' + p2.y;
+        mid = { x: (p1.x + p2.x) / 2, y: my - 6 };
+      }
+    }
+
+    /* at：标签沿连线方向的位置，默认 0.5。
+       两条边标签撞在一起时（如「推进合同业务」与前一条），把它前移即可错开。 */
+    var at = (e.at == null) ? 0.5 : e.at;
+    if (Math.abs(p2.x - p1.x) >= 2) mid.x = p1.x + (p2.x - p1.x) * at;
+
+    var p = document.createElementNS(svgns, 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', COLOR[kind]);
+    p.setAttribute('stroke-width', kind === 'dep' ? '1.5' : '1.8');
+    if (DASH[kind]) p.setAttribute('stroke-dasharray', DASH[kind]);
+    p.setAttribute('marker-end', 'url(#ar-' + kind + ')');
+    g.appendChild(p);
+    drawn++;
+
+    if (e.label) {
+      var t = document.createElementNS(svgns, 'text');
+      t.setAttribute('class', 'elabel');
+      t.setAttribute('x', mid.x); t.setAttribute('y', mid.y);
+      t.setAttribute('text-anchor', 'middle');
+      t.textContent = e.label;
+      g.appendChild(t);
+    }
+  });
+
+  window.__DIAGRAM_STATS__ = window.__DIAGRAM_STATS__ || {};
+  window.__DIAGRAM_STATS__.component = {
+    type: 'component',
+    nodes: root.querySelectorAll('.comp').length,
+    edges: DEPS.length,
+    drawn: drawn
+  };
+  window.__DIAGRAM_READY__ = true;
+})();
+</script>
+</body>
+</html>

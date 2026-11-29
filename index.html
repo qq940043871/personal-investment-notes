@@ -2328,7 +2328,7 @@
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span class="hero-stat-num" id="heroTotal">96</span>
+              <span class="hero-stat-num" id="heroTotal">70</span>
               <span class="hero-stat-label">备战资料</span>
             </div>
             <div class="hero-stat">
@@ -2854,7 +2854,7 @@
 
       <div class="achievement-grid">
         <div class="achievement-item">
-          <div class="achievement-num" id="meTotal">96</div>
+          <div class="achievement-num" id="meTotal">70</div>
           <div class="achievement-label">资料总数</div>
         </div>
         <div class="achievement-item">
@@ -3634,8 +3634,8 @@ function countFiles(categories) {
   return n;
 }
 
-// 备战资料总数 = 02-现货贸易 全部文件（62：42 md + 18 html + 1 png + 1 sh）+ 00-面试计划（21 md）= 83
-var TOTAL_PREP_FILES = 83;
+// 备战资料总数 = 02-现货贸易 全部文件（47：37 md + 9 html + 1 sh）+ 00-面试计划（23 md）= 70
+var TOTAL_PREP_FILES = 70;
 
 // 打开任意路径的本地资料（md 走内置阅读器）
 function openFile(path) {
@@ -3860,7 +3860,7 @@ var MGMT_CORE = [
 ];
 
 var SPOT_GROUPS = [
-  { title: '业务 · 业务与价值', icon: 'briefcase', files: [
+  { title: '业务与客户（01-业务）', icon: 'briefcase', files: [
     { name: '平台定位与价值总纲', type: 'md', path: '02-现货贸易/01-业务/01-平台定位与价值总纲.md' },
     { name: '业务全链路场景手册', type: 'md', path: '02-现货贸易/01-业务/02-业务全链路场景手册.md' },
     { name: '业务痛点与系统解决方案', type: 'md', path: '02-现货贸易/01-业务/17-业务痛点与系统解决方案-架构详解.md' },
@@ -3868,58 +3868,55 @@ var SPOT_GROUPS = [
     { name: '客户案例与行业对标手册', type: 'md', path: '02-现货贸易/01-业务/06-客户案例与行业对标手册.md' },
     { name: '客户深度复盘与面试亮点', type: 'md', path: '02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md' }
   ] },
-  { title: '技术 · 总览', icon: 'layers', files: [
+  { title: '总览（02-技术/01-总览）', icon: 'layers', files: [
     { name: '名词解释与术语速查', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-名词解释与术语速查.md' },
+    { name: 'Saga 编排器详细介绍', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-Saga编排器详细介绍.md' },
+    { name: '在线客服系统设计', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-在线客服系统-设计文档.md' },
     { name: '平台化治理与多租户架构', type: 'md', path: '02-现货贸易/02-技术/01-总览/02-平台化治理与多租户架构手册.md' },
     { name: '合同中心处理逻辑与交收结算引擎', type: 'md', path: '02-现货贸易/02-技术/01-总览/03-合同中心处理逻辑与交收结算引擎.md' },
-    { name: '管道图 · 合同交收主链路', type: 'html', path: '02-现货贸易/02-技术/01-总览/03-图-合同交收主链路管道图.html' },
-    { name: '平台五层架构全景图', type: 'html', path: '02-现货贸易/02-技术/01-总览/04-平台五层架构全景图.html' },
-    { name: '在线客服系统设计', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-在线客服系统-设计文档.md' }
+    { name: '管道图 · 合同交收主链路', type: 'html', path: '02-现货贸易/02-技术/01-总览/03-图-合同交收主链路管道图.html' }
   ] },
-  { title: '技术 · 网关', icon: 'server', files: [
+  { title: '网关（02-技术/03-网关）', icon: 'server', files: [
     { name: 'midservice 网关职责与治理', type: 'md', path: '02-现货贸易/02-技术/03-网关/01-midservice网关职责与治理设计.md' },
-    { name: '视频监控平台设计', type: 'md', path: '02-现货贸易/02-技术/03-网关/02-视频网关-设计文档.md' },
-    { name: '5 万 QPS / 1000 TPS · 容量攻坚全案', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/01-5万QPS与1000TPS-容量攻坚全案.md' },
+    { name: '视频监控平台 · 设计文档', type: 'md', path: '02-现货贸易/02-技术/03-网关/02-视频网关-设计文档.md' }
+  ] },
+  { title: '网关容量（midservice）', icon: 'server', files: [
+    { name: '容量攻坚全案（5 万 QPS / 1000 TPS）', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/01-5万QPS与1000TPS-容量攻坚全案.md' },
     { name: '全链路容量压测计划', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/02-全链路容量压测计划.md' },
-    { name: '网关百万并发与协议隔离设计', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/03-网关百万并发与协议隔离设计.md' },
     { name: '读接口缓存判断方法', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/04-读接口缓存判断方法.md' },
-    { name: '连接池参数配置建议', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/05-连接池参数配置建议.md' },
     { name: '连接池配置流程图', type: 'html', path: '02-现货贸易/02-技术/03-网关/midservice/05-图-连接池配置流程图.html' },
-    { name: '协议调用量探针机制设计', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/06-协议调用量探针机制设计.md' },
     { name: '慢查询 / 慢服务故障传导分析', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/07-慢查询慢服务故障传导分析.md' },
-    { name: '竞价详情页轮询改造 · WebSocket 事件驱动', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/08-竞价详情页轮询改造-WebSocket事件驱动方案.md' },
-    { name: '机制图 · 竞价推送三合一（推拉分离/稳定性/重连）', type: 'html', path: '02-现货贸易/02-技术/03-网关/midservice/08-图-竞价推送-三合一.html' },
-    { name: 'HandlerController 网关功能详解', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/09-HandlerController-网关功能详解.md' },
-    { name: '安全防护与熔断限流汇总', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/10-安全防护与熔断限流汇总.md' }
+    { name: '安全防护与熔断限流汇总', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/10-安全防护与熔断限流汇总.md' },
+    { name: 'HandlerController 网关功能详解', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/09-HandlerController-网关功能详解.md' }
   ] },
-  { title: '技术 · 一致性', icon: 'database', files: [
-    { name: 'Saga 编排器详细介绍', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/01-Saga编排器详细介绍.md' },
+  { title: '一致性与异构（02-技术/04）', icon: 'database', files: [
     { name: '竞价状态不一致 · 解决方案', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.md' },
-    { name: '跨系统调用一致性方案', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/03-跨系统调用一致性方案.md' },
-    { name: '机制图 · 本地表双通道机制', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/03-图-本地表双通道机制图.html' },
-    { name: '机制图 · 待发送表状态机', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/03-图-待发送表状态机.html' },
-    { name: '机制图 · 确认收货主链路时序', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/03-图-确认收货主链路时序图.html' },
+    { name: '机制图 · 竞价推送三合一', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.html' },
+    { name: '竞价状态不一致 · 现象分析（WebSocket 改造）', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题现象分析.md' },
+    { name: 'Java 服务跨系统调用一致性方案', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.md' },
+    { name: '机制图 · 一致性三合一（时序 / 状态机 / 双通道）', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.html' },
     { name: 'C 核心单线程内存一致性设计', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.md' },
-    { name: '机制图 · 协调平面与数据平面', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-图-协调平面与数据平面对照图.html' },
-    { name: '机制图 · C 核心热备一致性', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-图-C核心热备一致性机制图.html' },
-    { name: 'DS 数据交换中心 · C–Java 异构桥接', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/05-DS数据交换中心-C-Java异构桥接设计.md' },
-    { name: 'DS 数据中心（防腐层）', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/06-data-exchange.html' },
-    { name: 'dataShare · 并发能力与缺陷清单', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/01-dataShare-并发能力与缺陷清单.md' },
-    { name: 'dataShare · 分布式服务能力与瓶颈分析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/02-dataShare-分布式服务能力与瓶颈分析.md' },
-    { name: 'dataShare · SDK 网关能力解析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/03-dataShare-SDK网关能力解析.md' },
-    { name: 'dataShare · worker 线程池改造方案', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/04-dataShare-worker线程池改造方案.md' }
+    { name: '机制图 · C 核心热备一致性（组件依赖）', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.html' },
+    { name: '机制图 · ZK + Kafka ↔ C 核心热备', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心热备实现原理图-设计中.html' }
   ] },
-  { title: '生产问题排查', icon: 'server', files: [
+  { title: 'DS 数据中心（dataShare）', icon: 'database', files: [
+    { name: '分布式服务能力与瓶颈分析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/02-dataShare-分布式服务能力与瓶颈分析.md' },
+    { name: 'SDK 网关能力解析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/03-dataShare-SDK网关能力解析.md' }
+  ] },
+  { title: '生产问题排查（03-问题排查）', icon: 'server', files: [
     { name: 'Java 排障主手册', type: 'md', path: '02-现货贸易/03-问题排查/14-Java架构师实战排障手册.md' },
-    { name: 'Cookie 认证失败 5Why', type: 'md', path: '02-现货贸易/03-问题排查/06-Cookie认证失败-5Why根因分析.md' },
-    { name: '竞价页面突然变慢', type: 'md', path: '02-现货贸易/03-问题排查/09-竞价页面突然变慢-排查实录.md' },
-    { name: '进程消失 · 叙事 B（native 崩溃 134/139）', type: 'md', path: '02-现货贸易/03-问题排查/10-下载PDF致JVM进程消失-排查实录.md' },
-    { name: '网关扩容打穿 DB', type: 'md', path: '02-现货贸易/03-问题排查/11-网关扩容打穿DB-性能开发规范.md' },
+    { name: '异构架构策略与真实系统叙事手册', type: 'md', path: '02-现货贸易/03-问题排查/02A-异构架构策略与真实系统叙事手册.md' },
+    { name: '网关扩容打穿 DB · 性能规范', type: 'md', path: '02-现货贸易/03-问题排查/11-网关扩容打穿DB-性能开发规范.md' },
     { name: 'Tomcat 接口超时排查速查表', type: 'md', path: '02-现货贸易/03-问题排查/12-Tomcat接口超时排查速查表.md' },
+    { name: 'Cookie 认证失败 5Why', type: 'md', path: '02-现货贸易/03-问题排查/06-Cookie认证失败-5Why根因分析.md' },
     { name: '登录态三存储不一致（假登录）', type: 'md', path: '02-现货贸易/03-问题排查/13-登录态三存储不一致-前端误判已登录-排查与治理.md' },
+    { name: '竞价页面突然变慢', type: 'md', path: '02-现货贸易/03-问题排查/09-竞价页面突然变慢-排查实录.md' },
     { name: '进程消失 · 叙事 A（137 OOM 被杀）', type: 'md', path: '02-现货贸易/03-问题排查/15-进程凭空消失-SIGKILL与OOM排查步骤.md' },
-    { name: 'Kafka 重复投递 · 短信/站内信双发', type: 'md', path: '02-现货贸易/03-问题排查/16-Kafka重复投递导致短信站内信重复-排查与治理.md' },
-    { name: '异构架构策略与真实系统叙事', type: 'md', path: '02-现货贸易/03-问题排查/02A-异构架构策略与真实系统叙事手册.md' }
+    { name: '进程消失 · 叙事 B（native 崩溃 134/139）', type: 'md', path: '02-现货贸易/03-问题排查/10-下载PDF致JVM进程消失-排查实录.md' },
+    { name: 'Kafka 重复投递 · 短信/站内信双发', type: 'md', path: '02-现货贸易/03-问题排查/16-Kafka重复投递导致短信站内信重复-排查与治理.md' }
+  ] },
+  { title: '已迁出（外部目录）', icon: 'folder', files: [
+    { name: 'DS 数据交换中心 · C–Java 异构协调 → 00-面试计划', type: 'md', path: '00-面试计划/00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md' }
   ] }
 ];
 
@@ -4493,8 +4490,8 @@ var SPOT_STEPS = [
   { n: 5, act: '第二幕 · 拿得出手的活', title: '跨系统调用一致性 · Outbox + 批次号认领',
     q: '本地事务和网络调用为什么不能混？失败落在不同段怎么处置？',
     chips: ['同步本地事务 + 异步派发 + 人工兜底', '一条 UPDATE 原子认领整批', '阶梯重试 1s→2s→4s', '熔断转人工只重置该条'],
-    src: '叙事主稿 §2 第 2 件 · 02-技术/04-异构与一致性/03-跨系统调用一致性方案.md',
-    path: '02-现货贸易/02-技术/04-异构与一致性/03-跨系统调用一致性方案.md', key: false },
+    src: '叙事主稿 §2 第 2 件 · 02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.md',
+    path: '02-现货贸易/02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.md', key: false },
   { n: 6, act: '第二幕 · 拿得出手的活', title: 'C 内存一致性 · Java 侧契约',
     q: '「单线程不是银弹」——风险全在内存外哪三类？',
     chips: ['易失 / 时滞 / 回写失败', '镜像三段：命令日志 · 快照 · 待办', '死信只重放回写，绝不重新撮合', '热备复制输入不复制结果'],
@@ -4503,8 +4500,8 @@ var SPOT_STEPS = [
   { n: 7, act: '第二幕 · 拿得出手的活', title: 'DS 异构桥接 · 双通道与编解码',
     q: '为什么 Hessian 不用 JSON / PB？编解码凭什么不能在 IO 线程里做？',
     chips: ['双通道都是同步指令、区别在协议（Hessian 对接 Java / Socket 私有帧对接 C）', '32B 定长头 + TLV', '桥接 SDK 屏蔽连接/心跳/重连', '现状全链路同步阻塞（见 dataShare 缺陷清单）'],
-    src: '叙事主稿 §2 第 4 件 · 02-技术/04-异构与一致性/05-DS数据交换中心-C-Java异构桥接设计.md',
-    path: '02-现货贸易/02-技术/04-异构与一致性/05-DS数据交换中心-C-Java异构桥接设计.md', key: true },
+    src: '叙事主稿 §2 第 4 件 · 00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md',
+    path: '00-面试计划/00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md', key: true },
 
   { n: 8, act: '第三幕 · 能自己推导', title: '选型对照：候选 / 否决理由 / 代价',
     q: '每条选型都要能说出「否决了什么、付了什么代价」，哪三条最常被问？',

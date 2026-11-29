@@ -625,7 +625,7 @@ initRedisConnnection()
 
 ### 代码缺陷
 
-> 代码级缺陷与修复优先级（DSBean 密码 Bug、退订命令号撞车、ansyKey 三次归还、Redis 配置键名 Bug、硬编码 TTL、调试残留等 6 条）见 [`./01-dataShare-并发能力与缺陷清单.md`](./01-dataShare-并发能力与缺陷清单.md) D14–D20；另有一条本文独有：**死代码残留** —— `getFromObjectFromRedis` 分支中 `str1 = null; return str1;` 使用前未声明（反编译伪影，原逻辑可疑，`redis/RedisTools.java:26-28`）。
+> 代码级缺陷与修复优先级（DSBean 密码 Bug、退订命令号撞车、ansyKey 三次归还、Redis 配置键名 Bug、硬编码 TTL、调试残留等 6 条）原汇总在《并发能力与缺陷清单》（01 号，已下线）D14–D20；另有一条本文独有：**死代码残留** —— `getFromObjectFromRedis` 分支中 `str1 = null; return str1;` 使用前未声明（反编译伪影，原逻辑可疑，`redis/RedisTools.java:26-28`）。
 
 ### 架构局限
 

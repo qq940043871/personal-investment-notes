@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>多层连接池配置流程图 - B2B 大宗商品交易平台</title>
+    <title>多层连接池配置建议与流程图 - B2B 大宗商品交易平台</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         svg text { font-family: ui-sans-serif, system-ui, "Microsoft YaHei", sans-serif; }
         .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        html { scroll-behavior: smooth; }
+        .toc a { transition: all .15s ease; }
+        table th, table td { vertical-align: top; }
+        pre { tab-size: 4; }
     </style>
 </head>
 <body class="bg-gray-50">
@@ -18,20 +22,104 @@
     <!-- 头部 -->
     <div class="bg-white rounded-lg shadow-md p-8 mb-6">
         <h1 class="text-3xl font-bold text-gray-800 mb-2">
-            <i class="fas fa-diagram-project mr-3 text-blue-600"></i>多层连接池配置流程图
+            <i class="fas fa-diagram-project mr-3 text-blue-600"></i>多层连接池配置建议与流程图
         </h1>
-        <p class="text-gray-500 mb-4">每一层连接池的「参数 / 建议值 / 容量公式 / 达到效果」，标注在请求链路的对应位置上。</p>
-        <div class="flex flex-wrap gap-4 text-sm">
+        <p class="text-gray-500 mb-4">
+            每一层连接池的「参数 / 建议值 / 容量公式 / 达到效果」，标注在请求链路的对应位置上。
+            <span class="text-gray-600">建议值均为<strong>压测基线</strong>，最终以压测拐点实测为准；标注「改代码」的是当前硬编码、需改源码或加参数化。</span>
+        </p>
+        <div class="flex flex-wrap gap-4 text-sm mb-5">
             <span><span class="legend-dot bg-blue-500"></span> 网关层</span>
             <span><span class="legend-dot bg-purple-500"></span> 数据中心层</span>
             <span><span class="legend-dot bg-green-500"></span> 后端层</span>
             <span><span class="legend-dot bg-orange-500"></span> 数据层</span>
             <span class="text-gray-400 ml-auto"><i class="fas fa-arrows-down mr-1"></i>箭头旁 = 该跳的连接池配置</span>
         </div>
+        <nav class="toc flex flex-wrap gap-2 text-sm border-t border-gray-100 pt-4">
+            <a href="#overview" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white">① 配置总览</a>
+            <a href="#flow" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white">② 链路流程图</a>
+            <a href="#compare" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white">③ 各跳对照</a>
+            <a href="#gateway" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white">④ 网关侧详解</a>
+            <a href="#datacenter" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white">⑤ 数据中心侧详解</a>
+            <a href="#samples" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white">⑥ 配置示例</a>
+            <a href="#conclusion" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white">⑦ 目标与效果</a>
+        </nav>
     </div>
 
-    <!-- 流程图 -->
-    <div class="bg-white rounded-lg shadow-md p-4 mb-6 overflow-x-auto">
+    <!-- 一、配置总览 -->
+    <div id="overview" class="bg-white rounded-lg shadow-md p-8 mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-1">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-sm mr-2">1</span>
+            配置总览（一句话结论）
+        </h2>
+        <p class="text-sm text-gray-500 mb-4">先看全貌：每层的池、压测基线、以及最容易踩的坑。</p>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-100 text-gray-600">
+                        <th class="text-left px-4 py-2 w-24">层</th>
+                        <th class="text-left px-4 py-2">池</th>
+                        <th class="text-left px-4 py-2">建议压测基线</th>
+                        <th class="text-left px-4 py-2">关键风险</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700">
+                    <tr class="border-t">
+                        <td class="px-4 py-3 font-medium text-blue-700">网关</td>
+                        <td class="px-4 py-3">DS 客户端池（→ dataShare）</td>
+                        <td class="px-4 py-3"><strong>200~300</strong></td>
+                        <td class="px-4 py-3">第 2 跳硬顶，池耗尽关整池雪崩</td>
+                    </tr>
+                    <tr class="border-t bg-blue-50/40">
+                        <td class="px-4 py-3 font-medium text-blue-700">网关</td>
+                        <td class="px-4 py-3">21 个后端业务池</td>
+                        <td class="px-4 py-3">核心 100~200 / 查询 50</td>
+                        <td class="px-4 py-3">部分池无默认值 → NPE</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="px-4 py-3 font-medium text-blue-700">网关</td>
+                        <td class="px-4 py-3">Tomcat 线程</td>
+                        <td class="px-4 py-3">200~500</td>
+                        <td class="px-4 py-3">同步阻塞模型下是硬顶</td>
+                    </tr>
+                    <tr class="border-t bg-purple-50/40">
+                        <td class="px-4 py-3 font-medium text-purple-700">数据中心</td>
+                        <td class="px-4 py-3">后端 socket 池（DB）</td>
+                        <td class="px-4 py-3">撮合 200~300 / 查询 50~100</td>
+                        <td class="px-4 py-3"><code class="bg-gray-100 px-1 rounded">maxWaitMillis=5000</code> 硬编码</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="px-4 py-3 font-medium text-purple-700">数据中心</td>
+                        <td class="px-4 py-3">Redis 池（服务端）</td>
+                        <td class="px-4 py-3">MaxTotal 300</td>
+                        <td class="px-4 py-3">全局锁内借连接，耗尽归零</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="px-4 py-3 font-medium text-purple-700">数据中心</td>
+                        <td class="px-4 py-3">Redis 池（客户端 SDK）</td>
+                        <td class="px-4 py-3">MaxIdle 5 → 50</td>
+                        <td class="px-4 py-3">MaxIdle 偏小</td>
+                    </tr>
+                    <tr class="border-t bg-red-50/40">
+                        <td class="px-4 py-3 font-medium text-purple-700">数据中心</td>
+                        <td class="px-4 py-3">Hessian HTTP 连接</td>
+                        <td class="px-4 py-3"><code class="bg-gray-100 px-1 rounded">-Dhttp.maxConnections=200</code></td>
+                        <td class="px-4 py-3">最隐蔽的硬约束（默认仅 5）</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 二、流程图 -->
+    <div id="flow" class="bg-white rounded-lg shadow-md p-4 mb-6 overflow-x-auto">
+        <div class="px-4 pt-4 pb-2">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-1">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-sm mr-2">2</span>
+                全链路连接池分布
+            </h2>
+            <p class="text-sm text-gray-500">客户端 → Tomcat → 网关池 → dataShare 池 → 后端，每跳的池容量即该跳的并发硬顶。</p>
+        </div>
         <svg viewBox="0 0 1160 920" width="100%" xmlns="http://www.w3.org/2000/svg" style="min-width: 860px;">
             <defs>
                 <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -117,9 +205,13 @@
         </svg>
     </div>
 
-    <!-- 配置对照 + 效果 -->
-    <div class="bg-white rounded-lg shadow-md p-8 mb-6">
-        <h2 class="text-2xl font-semibold text-gray-800 mb-4"><i class="fas fa-sliders mr-2 text-blue-600"></i>连接池配置对照表与达到效果</h2>
+    <!-- 三、连接池配置对照表 -->
+    <div id="compare" class="bg-white rounded-lg shadow-md p-8 mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-1">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-sm mr-2">3</span>
+            连接池配置对照表与达到效果
+        </h2>
+        <p class="text-sm text-gray-500 mb-4">按「跳」横向对照：参数 → 建议值 → 容量公式 → 达到的效果。</p>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
@@ -149,7 +241,7 @@
                         <td class="px-4 py-3">并发 = maxCon</td>
                         <td class="px-4 py-3">网关对 dataShare 200~300 并发（第 2 跳硬顶）</td>
                     </tr>
-                    <tr class="border-t">
+                    <tr class="border-t bg-blue-50/40">
                         <td class="px-4 py-3 font-medium">网关 → 直连后端</td>
                         <td class="px-4 py-3">21 个后端池</td>
                         <td class="px-4 py-3">maxCon / initCon / timeOut</td>
@@ -185,7 +277,7 @@
                         <td class="px-4 py-3 font-medium">微服务 → DB</td>
                         <td class="px-4 py-3">DB 连接池</td>
                         <td class="px-4 py-3">pool size</td>
-                        <td class="px-4 py-3">按并发×RT 评估</td>
+                        <td class="px-4 py-3">按并发 × RT 评估</td>
                         <td class="px-4 py-3">并发 = 池大小</td>
                         <td class="px-4 py-3">DB 容量（第 5 跳，不在本次源码范围）</td>
                     </tr>
@@ -194,15 +286,224 @@
         </div>
     </div>
 
-    <!-- 结论 -->
-    <div class="bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-6">
-        <h2 class="text-xl font-semibold text-gray-800 mb-3"><i class="fas fa-lightbulb mr-2 text-amber-500"></i>配置目标与效果总结</h2>
+    <!-- 四、网关侧 -->
+    <div id="gateway" class="bg-white rounded-lg shadow-md p-8 mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-1">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-sm mr-2">4</span>
+            网关侧（midservice）配置详解
+        </h2>
+        <p class="text-sm text-gray-500 mb-5">网关有两条出向路径：经 dataShare 的 DS 协议链路，以及直连 21 个后端业务系统。</p>
+
+        <!-- 4.1 -->
+        <h3 class="text-lg font-semibold text-gray-800 mb-2 mt-2">
+            <span class="text-blue-600 mr-1">4.1</span> DS 客户端池（网关 → dataShare，第 2 跳硬顶）
+        </h3>
+        <div class="overflow-x-auto mb-3">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-100 text-gray-600">
+                        <th class="text-left px-4 py-2 w-40">参数</th>
+                        <th class="text-left px-4 py-2 w-52">建议值</th>
+                        <th class="text-left px-4 py-2">依据</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700">
+                    <tr class="border-t">
+                        <td class="px-4 py-3 font-mono text-xs">maxCon</td>
+                        <td class="px-4 py-3"><strong>200（撮合密集 300）</strong></td>
+                        <td class="px-4 py-3">同步 BIO 下 1 连接 = 1 请求，<code class="bg-gray-100 px-1 rounded">maxCon</code> = 第 2 跳并发上限；先核实生产值，再按 dataShare 实测并发能力定</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="px-4 py-3 font-mono text-xs">initCon</td>
+                        <td class="px-4 py-3"><strong>20（maxCon 的 10%）</strong></td>
+                        <td class="px-4 py-3">预热可消除首包毛刺</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="px-4 py-3 font-mono text-xs">timeOut</td>
+                        <td class="px-4 py-3"><strong>3000</strong></td>
+                        <td class="px-4 py-3">撮合短超时 + 不自动重试（幂等/对账兜底）</td>
+                    </tr>
+                    <tr class="border-t bg-amber-50/40">
+                        <td class="px-4 py-3 font-mono text-xs">maxWaitMillis</td>
+                        <td class="px-4 py-3">保持 5000，或按 RT P99 设</td>
+                        <td class="px-4 py-3"><strong>不要盲目改小</strong>：它是「池耗尽时的快速失败护栏」不是「排队窗口」。前提是 <code class="bg-gray-100 px-1 rounded">maxCon</code> 先匹配容量（正常不耗尽），否则改小 = 把排队变成「拿不到连接」</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="flex items-start gap-3 bg-red-50 border-l-4 border-red-400 rounded p-3 text-sm text-red-800 mb-6">
+            <i class="fas fa-exclamation-triangle mt-0.5"></i>
+            <span>必须显式 <code class="bg-white/70 px-1 rounded">setUserPswd()</code>，否则登录 DS 失败。</span>
+        </div>
+
+        <!-- 4.2 -->
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">
+            <span class="text-blue-600 mr-1">4.2</span> 21 个后端业务连接池
+        </h3>
+        <div class="overflow-x-auto mb-3">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-100 text-gray-600">
+                        <th class="text-left px-4 py-2">池类型</th>
+                        <th class="text-left px-4 py-2">maxCon</th>
+                        <th class="text-left px-4 py-2">initCon</th>
+                        <th class="text-left px-4 py-2">timeOut</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700">
+                    <tr class="border-t">
+                        <td class="px-4 py-3">核心撮合/资金（<code class="bg-gray-100 px-1 rounded text-xs">bd/bp/cnjy_trade/fundsV2/xht</code> 等）</td>
+                        <td class="px-4 py-3">100~200</td>
+                        <td class="px-4 py-3">20</td>
+                        <td class="px-4 py-3">1000~2000</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="px-4 py-3">查询类（<code class="bg-gray-100 px-1 rounded text-xs">xhtQuery/plzgQuery/cxgp</code> 等）</td>
+                        <td class="px-4 py-3">50</td>
+                        <td class="px-4 py-3">10</td>
+                        <td class="px-4 py-3">3000~5000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="flex items-start gap-3 bg-amber-50 border-l-4 border-amber-400 rounded p-3 text-sm text-amber-900 mb-6">
+            <i class="fas fa-exclamation-triangle mt-0.5"></i>
+            <span>无默认值的池（<code class="bg-white/70 px-1 rounded">Cxgp</code>/<code class="bg-white/70 px-1 rounded">Xht</code>/<code class="bg-white/70 px-1 rounded">Plzg</code>/<code class="bg-white/70 px-1 rounded">PLZBzg</code>/<code class="bg-white/70 px-1 rounded">XhtV5</code>/<code class="bg-white/70 px-1 rounded">Xydls</code>）<strong>必须逐一显式配置</strong>，这是压测环境搭建的必查项。</span>
+        </div>
+
+        <!-- 4.3 -->
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">
+            <span class="text-blue-600 mr-1">4.3</span> Tomcat 线程池
+        </h3>
+        <ul class="text-sm text-gray-700 space-y-2">
+            <li class="flex gap-2"><i class="fas fa-circle text-[6px] text-blue-500 mt-2"></i><span><strong>Tomcat</strong>：<code class="bg-gray-100 px-1 rounded">conf/server.xml</code> 的 <code class="bg-gray-100 px-1 rounded">&lt;Connector maxThreads=...&gt;</code>，建议 <strong>200~500</strong>（配合 AsyncContext 异步化后可保持小）。</span></li>
+        </ul>
+    </div>
+
+    <!-- 五、数据中心侧 -->
+    <div id="datacenter" class="bg-white rounded-lg shadow-md p-8 mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-1">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-purple-600 text-white text-sm mr-2">5</span>
+            数据中心侧（dataShare）配置详解
+        </h2>
+        <p class="text-sm text-gray-500 mb-5">dataShare 承担第 3、4 跳，是连接池类型最杂、默认值陷阱最多的一层。</p>
+
+        <!-- 5.1 -->
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">
+            <span class="text-purple-600 mr-1">5.1</span> 后端 socket 池（<code class="text-base bg-gray-100 px-1 rounded">TB_DS_PROTOCOL</code>，第 4 跳硬顶）
+        </h3>
+        <div class="overflow-x-auto mb-3">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-100 text-gray-600">
+                        <th class="text-left px-4 py-2">协议类型</th>
+                        <th class="text-left px-4 py-2">SOCKET_MAX</th>
+                        <th class="text-left px-4 py-2">SOCKET_INIT</th>
+                        <th class="text-left px-4 py-2">SOCKET_TIMEOUT</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700">
+                    <tr class="border-t">
+                        <td class="px-4 py-3">撮合类（connType=2 主链路）</td>
+                        <td class="px-4 py-3">200~300</td>
+                        <td class="px-4 py-3">MAX 的 20%</td>
+                        <td class="px-4 py-3">1000（不自动重试）</td>
+                    </tr>
+                    <tr class="border-t">
+                        <td class="px-4 py-3">查询/报表类</td>
+                        <td class="px-4 py-3">50~100</td>
+                        <td class="px-4 py-3">MAX 的 20%</td>
+                        <td class="px-4 py-3">3000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto mb-3"><code>-- 压测前核实并修正
+UPDATE TB_DS_PROTOCOL SET SOCKET_MAX=200, SOCKET_INIT=40, SOCKET_TIMEOUT=1000
+WHERE CONN_TYPE=2 AND MAIN_HIGH='撮合协议主号';   -- 按实际协议号</code></pre>
+        <div class="flex items-start gap-3 bg-amber-50 border-l-4 border-amber-400 rounded p-3 text-sm text-amber-900 mb-6">
+            <i class="fas fa-exclamation-triangle mt-0.5"></i>
+            <span>
+                <code class="bg-white/70 px-1 rounded">maxWaitMillis=5000</code> 硬编码：<strong>不要直接改小</strong>。正确的组合拳是——
+                ① <code class="bg-white/70 px-1 rounded">SOCKET_MAX</code> 先匹配「峰值并发 × RT」（尤其撮合/DB 类长 RT 协议）；
+                ② 池耗尽改成「只销毁坏连接 + 熔断」而非「关整池递归重建」；
+                ③ 加 <code class="bg-white/70 px-1 rounded">testOnBorrow=true</code>。
+                在 ①②③ 到位后，<code class="bg-white/70 px-1 rounded">maxWaitMillis</code> 才可作为异常快速失败护栏，且取值应 <strong>≥ 后端 RT 的 P99</strong>（如 DB RT P99=2s，则至少 2000~3000，而非 500），否则正常慢查询也会被误伤成「拿不到连接」。
+            </span>
+        </div>
+
+        <!-- 5.2 -->
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">
+            <span class="text-purple-600 mr-1">5.2</span> Redis 池（服务端 <code class="text-base bg-gray-100 px-1 rounded">redis.properties</code>）
+        </h3>
+        <pre class="bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto mb-3"><code># redis.properties（COMMON 段）
+REDIS_LIST=10.0.0.1:6379,10.0.0.2:6379
+MaxTotal=300
+MaxIdle=50
+MaxWaitMillis=1000
+AUTH=******</code></pre>
+        <div class="flex items-start gap-3 bg-amber-50 border-l-4 border-amber-400 rounded p-3 text-sm text-amber-900 mb-6">
+            <i class="fas fa-exclamation-triangle mt-0.5"></i>
+            <span><code class="bg-white/70 px-1 rounded">MaxTotal</code> 要大于「后端并发 × Redis 往返占比」，且借连接务必移出全局锁（改造项）。</span>
+        </div>
+
+        <!-- 5.3 -->
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">
+            <span class="text-purple-600 mr-1">5.3</span> 客户端 SDK Redis 池
+        </h3>
+        <p class="text-sm text-gray-700 mb-6">
+            <code class="bg-gray-100 px-1 rounded">MAXIDLE</code> 从 5 调到 <strong>50</strong>（当前偏小，高并发下频繁建/销连接）；<code class="bg-gray-100 px-1 rounded">MAXTOTAL</code> 保持 200 或按客户端直连场景调大。
+        </p>
+
+        <!-- 5.4 -->
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">
+            <span class="text-purple-600 mr-1">5.4</span> Hessian HTTP 连接（最隐蔽的硬约束，查 DB 场景尤其关键）
+        </h3>
+        <ol class="text-sm text-gray-700 space-y-2 list-none">
+            <li class="flex gap-3"><span class="flex-none w-5 h-5 rounded-full bg-purple-100 text-purple-700 text-xs flex items-center justify-center font-semibold">1</span><span>JVM 启动参数 <code class="bg-gray-100 px-1 rounded">-Dhttp.maxConnections=200</code>（JDK8 为 <code class="bg-gray-100 px-1 rounded">sun.net.http.maxConnections</code>）——先把连接数从 5 放开。</span></li>
+            <li class="flex gap-3"><span class="flex-none w-5 h-5 rounded-full bg-purple-100 text-purple-700 text-xs flex items-center justify-center font-semibold">2</span><span>按「峰值并发 × DB RT」评估 Hessian 需要的有效连接数，<code class="bg-gray-100 px-1 rounded">http.maxConnections</code> 要 ≥ 该值。</span></li>
+            <li class="flex gap-3"><span class="flex-none w-5 h-5 rounded-full bg-purple-100 text-purple-700 text-xs flex items-center justify-center font-semibold">3</span><span>Hessian 本身是同步阻塞 HTTP RPC，长 RT（查 DB）会长期占用连接/线程；要彻底解决需异步化或走 connType=2 TCP 协议（见《网关百万并发与协议隔离设计》§六）。</span></li>
+        </ol>
+    </div>
+
+    <!-- 六、配置示例汇总 -->
+    <div id="samples" class="bg-white rounded-lg shadow-md p-8 mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-1">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-700 text-white text-sm mr-2">6</span>
+            配置示例汇总
+        </h2>
+        <p class="text-sm text-gray-500 mb-4">可直接抄进压测环境的最小配置集。</p>
+        <pre class="bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto"><code># 1) JVM（网关 &amp; 数据中心）
+JAVA_OPTS="$JAVA_OPTS -Dhttp.maxConnections=200"   # Hessian 连接数
+
+# 2) server.xml（Tomcat）
+&lt;Connector protocol="org.apache.coyote.http11.Http11NioProtocol"
+           maxThreads="300" acceptCount="2000" maxConnections="30000" connectionTimeout="20000" /&gt;
+
+# 3) redis.properties（dataShare）
+REDIS_LIST=host1:6379,host2:6379
+MaxTotal=300
+MaxIdle=50
+MaxWaitMillis=1000
+AUTH=******
+
+# 4) TB_DS_PROTOCOL（撮合协议）
+UPDATE TB_DS_PROTOCOL SET SOCKET_MAX=200, SOCKET_INIT=40, SOCKET_TIMEOUT=1000 WHERE &lt;撮合协议&gt;;</code></pre>
+    </div>
+
+    <!-- 七、结论 -->
+    <div id="conclusion" class="bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white text-sm mr-2">7</span>
+            配置目标与效果总结
+        </h2>
         <ul class="text-sm text-gray-700 space-y-2">
             <li><i class="fas fa-check text-green-500 mr-2"></i><strong>配置目标</strong>：让「连接池」不再是瓶颈——每一跳的池容量都 ≥ 该跳的「峰值并发 × RT」，把瓶颈从"池耗尽"转移到"后端真实处理能力"。</li>
             <li><i class="fas fa-check text-green-500 mr-2"></i><strong>全链路并发</strong> = min(各跳容量)。配置到上述建议值后，理论瓶颈变为 dataShare 单 IO 线程（待实测）与 per-user 锁，而非连接池。</li>
             <li><i class="fas fa-exclamation-triangle text-amber-500 mr-2"></i><strong>两个易漏项</strong>：① Hessian 的 <code class="bg-gray-100 px-1 rounded">http.maxConnections</code> 默认 5，查 DB 场景必须先调 200；② 裸 Integer 后端池 + Redis 参数无默认值，漏配直接 NPE 崩。</li>
             <li><i class="fas fa-exclamation-triangle text-amber-500 mr-2"></i><strong>maxWaitMillis 原则</strong>：不盲目改小，取值 ≥ 后端 RT P99，作为「异常快速失败护栏」，正常流量靠 maxCon 匹配容量。</li>
         </ul>
+        <p class="text-xs text-gray-500 mt-4"><i class="fas fa-info-circle mr-1"></i>建议值均为压测基线，最终以压测拐点实测为准。</p>
     </div>
 
 </div>

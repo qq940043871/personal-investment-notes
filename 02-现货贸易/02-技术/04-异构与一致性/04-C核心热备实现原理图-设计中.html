@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZK + Kafka ↔ C 核心热备 · 协调机制左右对照图</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #EEF1F5;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+    color: #243043;
+    -webkit-font-smoothing: antialiased;
+    padding: 26px 20px 40px;
+  }
+
+  .sheet {
+    width: 1740px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(24, 39, 65, .10), 0 2px 6px rgba(24, 39, 65, .06);
+    padding: 26px 28px 22px;
+  }
+
+  /* ---------- 头部 ---------- */
+  .hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid #E7EBF1; }
+  .hd h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: .5px; color: #1B2739; }
+  .hd h1 em { font-style: normal; color: #2E9E8F; }
+  .hd .sub { margin-top: 8px; font-size: 13px; color: #5B6878; letter-spacing: .2px; }
+  .hd .sub b { color: #7C5CBF; font-weight: 700; }
+  .hd .sub b.r { color: #C0504D; }
+  .hd .sub i { font-style: normal; color: #98A3B2; padding: 0 4px; }
+
+  .legend { flex: 0 0 auto; border: 1px solid #E1E6ED; border-radius: 10px; background: #FAFBFD; padding: 10px 14px; }
+  .legend .lg-title { font-size: 11px; font-weight: 700; color: #8B96A5; letter-spacing: 1px; margin-bottom: 7px; }
+  .legend .lg-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+  .legend .lg-row span.k { font-size: 11.5px; color: #5B6878; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+
+  /* ---------- 三列对照骨架 ---------- */
+  .split { display: grid; grid-template-columns: 1fr 176px 1fr; column-gap: 16px; row-gap: 10px; padding-top: 14px; }
+
+  .side-head { display: flex; align-items: center; gap: 10px; border-radius: 10px; padding: 11px 15px; }
+  .side-head.left { background: #F5F1FD; border: 1.6px solid #C6B6E6; }
+  .side-head.right { background: #FDF3F2; border: 1.6px solid #EBC0BE; }
+  .side-head .tag { font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; color: #fff; border-radius: 4px; padding: 2px 7px; }
+  .side-head.left .tag { background: #7C5CBF; }
+  .side-head.right .tag { background: #C0504D; }
+  .side-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: .3px; }
+  .side-head.left h2 { color: #5B44A0; }
+  .side-head.right h2 { color: #9E3B36; }
+  .side-head p { margin: 0 0 0 auto; font-size: 11.5px; color: #6B7787; }
+
+  .mid-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; font-weight: 800; color: #8B96A5; letter-spacing: 1px; }
+  .mid-head span { font-size: 18px; color: #2E9E8F; letter-spacing: 0; line-height: 1; }
+  .mid-head b { font-weight: 800; }
+
+  /* ---------- 段标签 ---------- */
+  .rlabel { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 7px 13px; border-radius: 8px; background: #F5F7FA; border-left: 4px solid #B9C3CF; margin-top: 8px; }
+  .rlabel .no { font-size: 11.5px; font-weight: 800; color: #fff; background: #8B96A5; border-radius: 5px; padding: 2px 8px; letter-spacing: 1px; }
+  .rlabel h2 { margin: 0; font-size: 14px; font-weight: 800; color: #1B2739; letter-spacing: .2px; }
+  .rlabel p { margin: 0 0 0 auto; font-size: 11.5px; color: #8B96A5; }
+  .rlabel.p1 { border-left-color: #8871C9; } .rlabel.p1 .no { background: #8871C9; }
+  .rlabel.p2 { border-left-color: #C0504D; } .rlabel.p2 .no { background: #C0504D; }
+  .rlabel.p3 { border-left-color: #2E9E8F; } .rlabel.p3 .no { background: #2E9E8F; }
+  .rlabel.p4 { border-left-color: #C2803A; } .rlabel.p4 .no { background: #C2803A; }
+  .rlabel.p5 { border-left-color: #9AA3AF; } .rlabel.p5 .no { background: #9AA3AF; }
+
+  /* ---------- 单元格 ---------- */
+  .cell { display: flex; min-width: 0; }
+  .cell > * { flex: 1; min-width: 0; }
+
+  /* ---------- 平面卡（左：ZK / Kafka，右：仲裁组 / 主备） ---------- */
+  .card { border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 13px 15px 12px; }
+  .card .ct { display: flex; align-items: center; gap: 10px; }
+  .card h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: #22303F; letter-spacing: .2px; }
+  .card .tech { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--c); background: #fff; border: 1px solid var(--c); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .card ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .card li { position: relative; padding-left: 15px; font-size: 12.5px; line-height: 1.7; color: #46536A; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--c); opacity: .6; }
+  .card li b { color: #1B2739; }
+  .card .foot { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--c); font-size: 11.5px; color: #6B7787; line-height: 1.65; }
+  .card .foot b { color: #3C4959; }
+
+  /* ---------- 中间对照轴 ---------- */
+  .mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; --mid: #2E9E8F; }
+  .mid.diff { --mid: #B9762E; }
+  .eq { width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1.6px dashed var(--mid); color: var(--mid); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; box-shadow: 0 2px 8px rgba(46, 158, 143, .12); }
+  .eq.sm { width: 38px; height: 38px; font-size: 15px; }
+  .mt { font-size: 11px; font-weight: 800; color: #56626F; letter-spacing: .3px; text-align: center; }
+  .mn { font-size: 11px; color: #6B7787; line-height: 1.65; text-align: center; }
+
+  /* ---------- 逐条对应条目 ---------- */
+  .pair { background: #fff; border: 1px solid #E1E6ED; border-left: 4px solid var(--pc); border-radius: 9px; padding: 10px 14px 11px 13px; display: flex; flex-direction: column; gap: 3px; }
+  .pair .ph { display: flex; align-items: baseline; gap: 9px; }
+  .pair h4 { margin: 0; font-size: 13.5px; font-weight: 800; color: #22303F; }
+  .pair .badge2 { margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: .4px; color: var(--pc); background: #F6F8FB; border-radius: 4px; padding: 2px 7px; white-space: nowrap; }
+  .pair p { margin: 0; font-size: 12px; line-height: 1.7; color: #4A5568; }
+  .pair p b { color: #1B2739; }
+  .pair.pl { --pc: #7C5CBF; }
+  .pair.pr { --pc: #C0504D; }
+
+  /* ---------- 演化：两段式 ---------- */
+  .evo { display: flex; align-items: stretch; gap: 0; height: 100%; }
+  .evo .step { flex: 1; min-width: 0; border: 1.6px solid #E4D4B4; background: #FDF8F0; border-radius: 10px; padding: 11px 13px 10px; }
+  .evo .step.on { border-color: #C2803A; background: #FBF1E2; box-shadow: 0 0 0 3px rgba(194, 128, 58, .14); }
+  .evo .step .t { display: flex; align-items: center; gap: 8px; }
+  .evo .step h4 { margin: 0; font-size: 14px; font-weight: 800; color: #22303F; }
+  .evo .step .tag2 { font-size: 10px; font-weight: 800; color: #fff; background: #C2803A; border-radius: 4px; padding: 2px 6px; letter-spacing: .4px; }
+  .evo .step p { margin: 7px 0 0; font-size: 11.5px; line-height: 1.7; color: #5B6878; }
+  .evo .step p b { color: #9E6A20; }
+  .evo .arw { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #C2803A; font-weight: 800; }
+
+  /* ---------- 收束条 ---------- */
+  .bar { margin-top: 16px; border: 1.6px solid #C2803A; background: #FDF8F0; border-radius: 10px; padding: 13px 18px; display: flex; align-items: center; gap: 18px; }
+  .bar h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: #9E3B36; white-space: nowrap; letter-spacing: .3px; }
+  .bar p { margin: 0; font-size: 12.5px; color: #4A5568; line-height: 1.75; }
+  .bar p b { color: #1B2739; }
+
+  /* ---------- 卡片配色 ---------- */
+  .c-purple { --c: #8871C9; --cbg: #F8F5FE; }
+  .c-blue   { --c: #4A88CE; --cbg: #F3F8FE; }
+  .c-gold   { --c: #C2803A; --cbg: #FDF8F0; }
+  .c-coral  { --c: #D16B65; --cbg: #FEF7F6; }
+  .c-teal   { --c: #2E9E8F; --cbg: #F1FAF8; }
+  .c-grey   { --c: #9AA3AF; --cbg: #F7F8FA; }
+  .c-red    { --c: #C0504D; --cbg: #FDF3F2; }
+
+  /* ---------- 页脚注 ---------- */
+  .notes { margin-top: 20px; border-top: 2px solid #E7EBF1; padding-top: 14px; }
+  .notes p { margin: 0 0 8px; font-size: 12px; color: #56626F; line-height: 1.85; }
+  .notes p:last-child { margin-bottom: 0; }
+  .notes b { color: #1B2739; font-weight: 800; }
+  .notes i { font-style: normal; color: #98A3B2; padding: 0 4px; }
+
+  @media (max-width: 1800px) { body { padding: 16px 12px 32px; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ================= 头部 ================= -->
+  <div class="hd">
+    <div>
+      <h1>ZK + Kafka <em>↔</em> C 核心热备</h1>
+      <div class="sub">
+        左 = <b>外部两套系统</b>分饰两角（ZK 管协调 · Kafka 管数据）<i>│</i>右 = <b class="r">同一体系内两角分离</b>（仲裁组管协调 · 主备管数据）<i>·</i>中列为逐条硬对应
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lg-title">图 例</div>
+      <div class="lg-row"><span class="dot" style="background:#7C5CBF"></span><span class="k">左：ZK + Kafka（协调 / 数据两套系统）</span></div>
+      <div class="lg-row"><span class="dot" style="background:#C0504D"></span><span class="k">右：C 核心（仲裁组 / 主备同一体系）</span></div>
+      <div class="lg-row"><span class="dot" style="background:#2E9E8F"></span><span class="k">⇄ 逐条硬对应（同一招）</span></div>
+      <div class="lg-row"><span class="dot" style="background:#B9762E"></span><span class="k">≠ 类比断点（说清楚别过头）</span></div>
+    </div>
+  </div>
+
+  <!-- ================= 三列对照主体 ================= -->
+  <div class="split">
+
+    <!-- 列头 -->
+    <div class="side-head left">
+      <span class="tag">左</span>
+      <h2>ZK + Kafka</h2>
+      <p>外部协调 · 两套系统分饰两角</p>
+    </div>
+    <div class="mid-head">
+      <span>⇄</span>
+      <b>逐条对照</b>
+    </div>
+    <div class="side-head right">
+      <span class="tag">右</span>
+      <h2>C 核心热备</h2>
+      <p>内嵌仲裁 · 一套体系两角分离</p>
+    </div>
+
+    <!-- ========== 一 · 协调平面 ========== -->
+    <div class="rlabel p1">
+      <span class="no">一</span>
+      <h2>协调平面 —— 谁来当主</h2>
+      <p>安全目标：永不给出两个互相矛盾的答案</p>
+    </div>
+
+    <div class="cell">
+      <div class="card c-purple">
+        <div class="ct">
+          <h3>ZooKeeper</h3>
+          <span class="tech">ZAB 共识</span>
+        </div>
+        <ul>
+          <li><b>选主 + 集群成员</b>：3 / 5 节点多数派即可决策</li>
+          <li><b>ephemeral 节点 + session 超时</b>：唯一判据是"会话还活不活"</li>
+          <li><b>唯一 controller 写元数据</b>：单写权由架构天然保证</li>
+        </ul>
+        <div class="foot">角色极轻：只存<b>任期 + 会话</b>，不碰业务数据。</div>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">⇄</div>
+      <div class="mt">同一角色</div>
+      <div class="mn">会话超时 ≈ 租约<br>单 controller ≈ 单写权<br>ephemeral ≈ 到期时间</div>
+    </div>
+    <div class="cell">
+      <div class="card c-gold">
+        <div class="ct">
+          <h3>仲裁组</h3>
+          <span class="tech">3 / 5 节点多数派</span>
+        </div>
+        <ul>
+          <li><b>只回答一个问题</b>：当前任期号是多少、主是谁</li>
+          <li><b>任期号 + 租约 + 到期时间</b>：多数派确认才抬升</li>
+          <li><b>3 节点容 1 挂 / 5 节点容 2 挂</b>；可复用 etcd · DB 租约表</li>
+        </ul>
+        <div class="foot">不必自造 ZK：<b>复用已有 HA</b> 就是合法实现。</div>
+      </div>
+    </div>
+
+    <!-- ========== 二 · 数据平面 ========== -->
+    <div class="rlabel p2">
+      <span class="no">二</span>
+      <h2>数据平面 —— 数据怎么复制</h2>
+      <p>单写 + 追加日志 + 副本确认 · 复制输入，不复制结果</p>
+    </div>
+
+    <div class="cell">
+      <div class="card c-blue">
+        <div class="ct">
+          <h3>Kafka partition log</h3>
+          <span class="tech">leader 单写</span>
+        </div>
+        <ul>
+          <li><b>每 partition 一个 leader</b>，写入只走 leader</li>
+          <li><b>follower / ISR 拉取复制</b>，全确认才算"已提交"</li>
+          <li><b>高水位</b> = 已被 ISR 全确认的那段前缀</li>
+        </ul>
+        <div class="foot">副本之间传的是<b>日志条目</b>，不是最终状态。</div>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">⇄</div>
+      <div class="mt">同一角色</div>
+      <div class="mn">分区日志 ≈ 镜像 WAL<br>follower 复制 ≈ 备机重放输入</div>
+    </div>
+    <div class="cell">
+      <div class="card c-coral">
+        <div class="ct">
+          <h3>C 核心主备</h3>
+          <span class="tech">镜像 WAL + 单调 LSN</span>
+        </div>
+        <ul>
+          <li><b>主单写</b>（回写权单点），备只重放</li>
+          <li><b>备机不接单 / 不回写 / 不推行情</b>，避免双写</li>
+          <li><b>撮合确定性</b> → 重放必得同一份内存</li>
+        </ul>
+        <div class="foot">学的是<b>复制输入而非结果</b>：状态由日志唯一决定。</div>
+      </div>
+    </div>
+
+    <!-- ========== 三 · 逐条硬对应 ========== -->
+    <div class="rlabel p3">
+      <span class="no">三</span>
+      <h2>逐条硬对应 —— 不是"看着像"，是同一招</h2>
+      <p>同一个问题，被两套系统各自解过一次</p>
+    </div>
+
+    <div class="cell">
+      <div class="pair pl">
+        <div class="ph"><h4>leader epoch（KIP-101）</h4><span class="badge2">Kafka 侧</span></div>
+        <p>新主上任即抬升 epoch，副本拒绝<b>旧 epoch</b> 的写入。</p>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">①</div>
+      <div class="mt">挡住脑裂旧主</div>
+      <div class="mn">fencing token</div>
+    </div>
+    <div class="cell">
+      <div class="pair pr">
+        <div class="ph"><h4>任期号 / fencing token</h4><span class="badge2">C 核心侧</span></div>
+        <p>新主上任即抬升任期，<b>旧主的写入一律拒绝</b>；任期号必须持久化。</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="pair pl">
+        <div class="ph"><h4>ISR + acks=all</h4><span class="badge2">Kafka 侧</span></div>
+        <p>"已提交" = 已被副本全确认的那一段，之后才对外可见。</p>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">②</div>
+      <div class="mt">对外应答前同步到备</div>
+      <div class="mn">RPO 的判定点（§8.7）</div>
+    </div>
+    <div class="cell">
+      <div class="pair pr">
+        <div class="ph"><h4>应答前同步到备</h4><span class="badge2">C 核心侧</span></div>
+        <p>受理成功即代表<b>已被备机确认</b>，主挂了不丢这笔单（§8.7）。</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="pair pl">
+        <div class="ph"><h4>幂等生产者（PID + seq）</h4><span class="badge2">Kafka 侧</span></div>
+        <p>重发不产生重复消息，broker 按 PID + 序号去重。</p>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">③</div>
+      <div class="mt">不产生第二笔业务</div>
+      <div class="mn">幂等 upsert</div>
+    </div>
+    <div class="cell">
+      <div class="pair pr">
+        <div class="ph"><h4>幂等 upsert</h4><span class="badge2">C 核心侧</span></div>
+        <p>重放不产生第二笔业务，<b>按业务单号去重</b>。</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="pair pl">
+        <div class="ph"><h4>ephemeral + session 超时</h4><span class="badge2">Kafka 侧</span></div>
+        <p>心跳失效 → 节点消失 → 立刻触发重新选主。</p>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">④</div>
+      <div class="mt">心跳失效即让位</div>
+      <div class="mn">租约 / 任期</div>
+    </div>
+    <div class="cell">
+      <div class="pair pr">
+        <div class="ph"><h4>租约 + 到期时间</h4><span class="badge2">C 核心侧</span></div>
+        <p>到期未续即让位；<b>任期号必须持久化</b>，否则一个任期两个主。</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="pair pl">
+        <div class="ph"><h4>controller 唯一</h4><span class="badge2">Kafka 侧</span></div>
+        <p>任一时刻只有一处能改集群元数据。</p>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">⑤</div>
+      <div class="mt">只有一处写</div>
+      <div class="mn">回写权单点</div>
+    </div>
+    <div class="cell">
+      <div class="pair pr">
+        <div class="ph"><h4>回写权单点</h4><span class="badge2">C 核心侧</span></div>
+        <p>单写权管<b>正常时序</b>，fencing 管<b>异常时序</b>，两者缺一不可。</p>
+      </div>
+    </div>
+
+    <!-- ========== 四 · 演化 ========== -->
+    <div class="rlabel p4">
+      <span class="no">四</span>
+      <h2>演化 —— 协调层：外部独立系统 → 内嵌共识</h2>
+      <p>最有价值的不是"像"，是 Kafka 后来怎么改了</p>
+    </div>
+
+    <div class="cell">
+      <div class="evo">
+        <div class="step">
+          <div class="t"><h4>ZK + Kafka</h4><span class="tag2">外部协调</span></div>
+          <p>两套系统 · 两个角色<br>ZK 一套管协调，Kafka 一套管数据，<b>各自独立演进</b></p>
+        </div>
+        <div class="arw">→</div>
+        <div class="step on">
+          <div class="t"><h4>KRaft</h4><span class="tag2">内嵌共识</span></div>
+          <p>KIP-500 → 3.3 生产可用 → 4.0 移除 ZK<br><b>一套系统 · 两个角色</b>（controller quorum 仍在 Kafka 内）</p>
+        </div>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="eq">⇄</div>
+      <div class="mt">角色分离</div>
+      <div class="mn">≠ 进程分离<br>协调角色没有消失</div>
+    </div>
+    <div class="cell">
+      <div class="card c-gold">
+        <div class="ct">
+          <h3>对 C 核心的推论</h3>
+          <span class="tech">选型结论</span>
+        </div>
+        <ul>
+          <li>倾向<b>外部协调</b>：命门是撮合线程内绝不阻塞（§3），别把共识塞进撮合进程</li>
+          <li>"外部"可<b>复用已有 etcd / DB 租约表</b>，不必自造 ZK</li>
+          <li><b>协调是独立角色，但不是非得是独立系统</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ========== 五 · 类比断点 ========== -->
+    <div class="rlabel p5">
+      <span class="no">五</span>
+      <h2>类比断点 —— 别讲过头</h2>
+      <p>两处必须说清楚，否则会误导</p>
+    </div>
+
+    <div class="cell">
+      <div class="pair pl">
+        <div class="ph"><h4>分区并行</h4><span class="badge2">Kafka 侧</span></div>
+        <p>每 partition 各有 leader，<b>靠分区数换吞吐</b>，分区之间互不等待。</p>
+      </div>
+    </div>
+    <div class="mid diff">
+      <div class="eq sm">≠</div>
+      <div class="mt">并行度不同</div>
+    </div>
+    <div class="cell">
+      <div class="pair pr">
+        <div class="ph"><h4>全局串行</h4><span class="badge2">C 核心侧</span></div>
+        <p>单线程 + 单主，所有订单排一条队。<b>C 核心 ≈ 只有一个 partition 的 Kafka</b>。</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="pair pl">
+        <div class="ph"><h4>at-least-once + 幂等生产者</h4><span class="badge2">Kafka 侧</span></div>
+        <p>exactly-once 是<b>拼出来的</b>：重试 + 去重 + 事务三者组合。</p>
+      </div>
+    </div>
+    <div class="mid diff">
+      <div class="eq sm">≠</div>
+      <div class="mt">一致性语义不同</div>
+    </div>
+    <div class="cell">
+      <div class="pair pr">
+        <div class="ph"><h4>确定性重放</h4><span class="badge2">C 核心侧</span></div>
+        <p>同一输入序列 → 同一内存，<b>直接得到</b>，语义比拼出来的更强。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= 收束 ================= -->
+  <div class="bar">
+    <h3>一句话</h3>
+    <p>ZK / Kafka = <b>两套系统分饰两角</b>；KRaft = <b>一套系统分饰两角</b>；C 核心 = <b>一套体系、两角分离</b>。要学的始终是——<b>先把"谁来当主"和"数据怎么复制"这两角分清楚</b>，至于合不合体，看谁的纯度更不能脏。</p>
+  </div>
+
+  <!-- ================= 页脚注 ================= -->
+  <div class="notes">
+    <p><b>① 口径：</b>本图为<b>通用技术对照件</b>，与 <b>11 / 12 / 13</b> 的<b>公司项目轨道口径独立</b>；图中的「↔」仅为类比，<b>不代表平台采用 ZooKeeper / Kafka</b>。</p>
+    <p><b>② 分工：</b>左列 = 外部协调（ZK 管"谁来当主" + Kafka 管"数据怎么复制"）；右列 = C 核心（仲裁组管"谁来当主" + 主备管"数据怎么复制"）——<b>同一种形态，两种命名</b>。</p>
+    <p><b>③ 演化启示：</b>协调层 <i>│</i> 外部独立系统（ZK 式）<b>↔</b> 内嵌共识（KRaft 式）；<b>但无论哪种，角色都必须先独立</b>（角色分离 ≠ 进程分离）。</p>
+  </div>
+
+</div>
+</body>
+</html>
