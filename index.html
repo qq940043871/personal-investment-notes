@@ -2244,11 +2244,6 @@
       <span>技术管理</span>
     </div>
 
-    <div class="sidebar-nav-item" data-page="page-prep" onclick="switchTab('page-prep')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>备战手册</span>
-    </div>
-
     <div class="sidebar-section-label">更多</div>
 
     <div class="sidebar-nav-item" data-page="page-spot-line" onclick="switchTab('page-spot-line')">
@@ -2272,15 +2267,6 @@
     </div>
   </nav>
 
-  <div class="sidebar-footer tap" onclick="openPrepIndex()" title="打开备战手册">
-    <div class="sidebar-progress-head">
-      <span>备战进度</span>
-      <span id="sidebarProgressPct">0%</span>
-    </div>
-    <div class="sidebar-progress-track">
-      <div class="sidebar-progress-bar" id="sidebarProgressBar"></div>
-    </div>
-  </div>
 </aside>
 
 <div class="app">
@@ -2514,12 +2500,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </div>
           <span class="quick-label">技术真题</span>
-        </div>
-        <div class="quick-item tap" onclick="openPrepIndex()">
-          <div class="quick-icon" style="background:rgba(52,211,153,0.15);color:var(--success)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </div>
-          <span class="quick-label">备战手册</span>
         </div>
         <div class="quick-item tap" onclick="switchTab('page-ai')">
           <div class="quick-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">
@@ -3023,24 +3003,6 @@
       </button>
     </section>
 
-    <!-- ========== 页面：备战手册（卡片式，md/html 走站内阅读器） ========== -->
-    <section class="page" id="page-prep">
-
-      <div class="section-header" style="margin-top:0">
-        <div class="section-title"><span class="section-title-bar"></span>备战资料</div>
-        <span class="setting-value" id="prepTotalCount">-- 份</span>
-        <div class="section-more tap" onclick="openFriendly('02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md')">
-          深度复盘手册
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-      </div>
-
-      <div id="prepGroupList">
-        <!-- 由 JS 渲染 -->
-      </div>
-
-    </section>
-
   </main>
 </div>
 
@@ -3065,10 +3027,6 @@
   <button class="tabbar-item tap" data-page="page-mgmt" aria-label="技术管理" onclick="switchTab('page-mgmt')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
     <span>管理</span>
-  </button>
-  <button class="tabbar-item tap" data-page="page-prep" aria-label="备战手册" onclick="switchTab('page-prep')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    <span>备战</span>
   </button>
   <button class="tabbar-item tap" data-page="page-ai" aria-label="AI 经验线" onclick="switchTab('page-ai')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/><path d="M2 13h2"/><path d="M20 13h2"/></svg>
@@ -3107,11 +3065,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>技术真题</span>
     </div>
-    <div class="menu-item" data-page="page-prep" onclick="menuGo('page-prep')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>备战手册</span>
-    </div>
-
     <div class="menu-group-label">资料</div>
     <div class="menu-item" data-page="page-spot" onclick="menuGo('page-spot')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
@@ -3396,25 +3349,6 @@ var BANK_CATEGORIES = [
 // 面试真题分类（`03-技术真题/02-面试真题/` 已从工作区移除，暂留空结构）
 var FACE_EXP_CATEGORIES = [];
 
-// 备战主题数据（仅收录 00-面试计划/ 目录下真实存在的文件；03-技术真题见题库页）
-var PREP_CATEGORIES = [
-  { key: 'lib', title: '综合手册', icon: 'layers', color: 'cyan',
-    files: [
-      { name: 'Java 深度题库（详版）', type: 'md', path: '03-技术真题/01-八股文与深度整理/01-Java面试题深度整理.md' }
-    ]
-  },
-  { key: 'prep', title: '面试准备', icon: 'zap', color: 'green',
-    files: [
-      { name: '10-面试训练手册.md（心态 · 框架 · 话术 · 自证）', type: 'md', path: '00-面试计划/10-面试训练手册.md' },
-      { name: '01-简历与自我定位.md（含面试当天速记卡）', type: 'md', path: '00-面试计划/01-简历与自我定位.md' },
-      { name: '12-系统架构高频问题清单.md', type: 'md', path: '00-面试计划/12-系统架构高频问题清单.md' },
-      { name: '13-万能答题骨架与表达速查.md', type: 'md', path: '00-面试计划/13-万能答题骨架与表达速查.md' },
-      { name: '14-七类题型骨架答案示例.md', type: 'md', path: '00-面试计划/14-七类题型骨架答案示例.md' }
-    ]
-  }
-  /* 辅助页（各目录 index.html / *.print.html）与 07-面试介绍PPT 素材（pptx/pdf）不登记 */
-];
-
 /* ===== 案例 · 场景页数据（五类客户 / 十个业务场景 / 资料清单） ===== */
 /* 客户顺序 = 面试出场顺序（源自 02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md） */
 var CASE_CLIENTS = [
@@ -3530,7 +3464,6 @@ var pageTitles = {
   'page-bank': '技术真题',
   'page-ai': 'AI 经验线',
   'page-cases': '案例 · 场景',
-  'page-prep': '备战手册',
   'page-me': '我的'
 };
 
@@ -3723,44 +3656,6 @@ function renderFaceExpGrid() {
   $('faceExpGrid').innerHTML = r.html;
 }
 
-// 渲染备战手册页：按分类分节 + 文件级卡片（md/html 走站内阅读器）
-function renderPrepPage() {
-  var html = '';
-  var total = 0;
-  var seen = {};
-  for (var i = 0; i < PREP_CATEGORIES.length; i++) {
-    var cat = PREP_CATEGORIES[i];
-    if (!cat.files || !cat.files.length) continue;
-    var count = 0;
-    var cards = '';
-    for (var j = 0; j < cat.files.length; j++) {
-      var f = cat.files[j];
-      var sig = f.path + '|' + f.name;
-      if (seen[sig]) continue;
-      seen[sig] = true;
-      count++;
-      cards += '<div class="bank-card ' + cat.color + ' tap" onclick="openFriendly(\'' + f.path.replace(/'/g, "\\'") + '\')">';
-      cards += '<div class="bank-top">';
-      cards += '<div class="bank-icon ' + cat.color + '">' + getIcon(cat.icon) + '</div>';
-      cards += '<span class="bank-count">' + f.type.toUpperCase() + '</span>';
-      cards += '</div>';
-      cards += '<div class="bank-info">';
-      cards += '<div class="bank-title">' + escapeHtml(f.name) + '</div>';
-      cards += '<div class="bank-desc">' + escapeHtml(cat.title) + '</div>';
-      cards += '</div></div>';
-    }
-    if (!count) continue;
-    total += count;
-    html += '<div class="section-header">';
-    html += '<div class="section-title"><span class="section-title-bar"></span>' + escapeHtml(cat.title) + '</div>';
-    html += '<span class="setting-value">' + count + ' 份</span>';
-    html += '</div>';
-    html += '<div class="bank-grid">' + cards + '</div>';
-  }
-  $('prepGroupList').innerHTML = html;
-  $('prepTotalCount').textContent = TOTAL_PREP_FILES + ' 份';
-}
-
 // 打开题库分类
 function openBankCategory(key) {
   var cat = null;
@@ -3923,20 +3818,18 @@ var AI_AGENT_CORE = [
     icon: 'zap', color: 'purple', badge: '主线', path: '00-面试计划/03-项目叙事-AI.md' },
   { title: 'AI 全域导航', desc: '业务设计层导览 + 平台定位与项目价值口径',
     icon: 'search', color: 'cyan', badge: '总览', path: '02-AI智能体/00-导航.md' },
-  { title: '政策解读 Agent · 通用设计', desc: '确定性交给代码、只把"翻译成人话"交给模型',
-    icon: 'layers', color: 'green', badge: '设计', path: '02-AI智能体/03-业务设计/政策解读Agent-通用设计.md' },
+  { title: '政策解读 Agent · RAG 完整设计', desc: '确定性交给代码、只把"翻译成人话"交给模型（通用底座 + 电力垂直 + 面试问答）',
+    icon: 'layers', color: 'green', badge: '设计', path: '02-AI智能体/03-业务设计/政策解读Agent-RAG完整设计.md' },
   { title: 'Dify 与自研业务中台 · 选型复盘', desc: '一次选型否决的完整理由：平台能力边界与自研代价',
-    icon: 'target', color: 'warm', badge: '选型', path: '02-AI智能体/03-业务设计/08-Dify与自研业务中台-技术选型复盘.md' }
+    icon: 'target', color: 'warm', badge: '选型', path: '02-AI智能体/03-业务设计/Dify与自研业务中台-技术选型复盘.md' }
 ];
 
 var AI_AGENT_GROUPS = [
   { title: '03 业务设计 · 定位 / 政策 / 客服 / 选型', icon: 'layers', files: [
     { name: '平台定位与项目价值（§8.1 三条硬约束）', type: 'md', path: '02-AI智能体/03-业务设计/AI智能体企业级应用平台-定位与项目价值.md' },
-    { name: '政策解读 Agent（通用底座）', type: 'md', path: '02-AI智能体/03-业务设计/政策解读Agent-通用设计.md' },
-    { name: '电力政策解读 Agent（行业实例）', type: 'md', path: '02-AI智能体/03-业务设计/电力政策解读Agent-完整设计.md' },
-    { name: '政策解读 Agent · 面试问答要点', type: 'md', path: '02-AI智能体/03-业务设计/政策解读Agent-面试问题与回答要点.md' },
-    { name: '智能客服完整流程设计', type: 'md', path: '02-AI智能体/03-业务设计/智能客服-完整流程设计.md' },
-    { name: 'Dify 与自研业务中台 · 技术选型复盘', type: 'md', path: '02-AI智能体/03-业务设计/08-Dify与自研业务中台-技术选型复盘.md' }
+    { name: '政策解读 Agent · RAG 完整设计（通用底座 + 电力垂直 + 面试问答）', type: 'md', path: '02-AI智能体/03-业务设计/政策解读Agent-RAG完整设计.md' },
+    { name: '智能客服 Agent · RAG 完整流程设计', type: 'md', path: '02-AI智能体/03-业务设计/智能客服Agent-RAG完整流程设计.md' },
+    { name: 'Dify 与自研业务中台 · 技术选型复盘', type: 'md', path: '02-AI智能体/03-业务设计/Dify与自研业务中台-技术选型复盘.md' }
   ] }
 ];
 
@@ -4350,7 +4243,7 @@ var AI_STEPS = [
     q: '复杂 PDF 为什么不能靠「换个更强的模型」解决？',
     chips: ['图像预处理', '页级路由 pipeline / VLM', '表格 · 公式 · 多栏专项', '统一 Markdown 中间态'],
     src: 'MinerU 优化方案与选型分析',
-    path: '02-AI智能体/03-业务设计/08-Dify与自研业务中台-技术选型复盘.md', key: true },
+    path: '02-AI智能体/03-业务设计/Dify与自研业务中台-技术选型复盘.md', key: true },
   { n: 5, act: '第二幕 · 拿得出手的活', title: '两条失败链路',
     q: '解析失败、检索空结果，各自怎么兜？',
     chips: ['不静默丢文档', '降级 + 待办 + 告警', '允许说「不知道」', '转人工带交接包', '接口返回未知 → 建工单不猜'],
@@ -4386,8 +4279,8 @@ var AI_STEPS = [
   { n: 11, act: '第四幕 · 别踩雷', title: '落到 B2B 现货平台：三个要命的坑',
     q: '「这 AI 平台跟你们的现货业务到底怎么咬合？」',
     chips: ['平台规则 ≠ 法规，建库必须分开', '撮合状态必须带时点，中间态不是终态', '写操作不开放，一律转工单', '查数按风险由低到高放开'],
-    src: '平台定位 §8.1 · 智能客服 §8.5/§20 · 政策解读 §13.3',
-    path: '02-AI智能体/03-业务设计/智能客服-完整流程设计.md', key: true },
+    src: '平台定位 §8.1 · 智能客服 §8.5/§20 · 政策解读 §17.3',
+    path: '02-AI智能体/03-业务设计/智能客服Agent-RAG完整流程设计.md', key: true },
 
   { n: 12, act: '第五幕 · 敢不敢上线', title: '护栏七层 + 上线准入清单',
     q: '「这套东西凭什么敢上线？」——你怎么证明护栏是真的，不是写在提示词里的愿望？',
@@ -4651,12 +4544,6 @@ function openFriendly(path) {
   }
   window.open(path, '_blank');
   return false;
-}
-
-/* ===== 快捷入口 ===== */
-function openPrepIndex() {
-  // 卡片式：站内切换到备战手册页（不再新开外部标签）
-  switchTab('page-prep');
 }
 
 /* ===== 设置功能 ===== */
@@ -5194,7 +5081,6 @@ function init() {
   touchTodayStreak();
   renderBankGrid();
   renderFaceExpGrid();
-  renderPrepPage();
   renderDraftPage();
   renderPlanPage();
   renderReviewPage();
