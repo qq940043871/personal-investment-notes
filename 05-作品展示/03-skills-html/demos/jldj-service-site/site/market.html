@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-width="standard">
+<head>
+<script src="workbuddy-cloud-sdk.global.js"></script>
+<script src="cloud-config.js"></script>
+<script src="cloud-bridge.js"></script>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服务数据中心 · 匠联到家</title>
+<meta name="description" content="服务工单量、履约时效、区域覆盖热度、品类需求与成本传导，涨红跌绿遵循中国市场惯例，口径可追溯">
+<meta name="generator" content="b2b-portal-design A2 floor-site 0.8.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20class%3D%22brand__svg%22%20viewBox%3D%220%200%2048%2048%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20role%3D%22img%22%20aria-label%3D%22%E5%8C%A0%E8%81%94%E5%88%B0%E5%AE%B6%20%E5%93%81%E7%89%8C%E6%A0%87%E8%AF%86%22%3E%0A%20%20%3Cpath%20d%3D%22M14%202.5H34L45.5%2014V34L34%2045.5H14L2.5%2034V14Z%22%20fill%3D%22%230B1220%22%20stroke%3D%22%23F26B21%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M10%2021L24%2011.5L38%2021%22%20fill%3D%22none%22%20stroke%3D%22%23F7FAFF%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M14%2020.5V36H34V20.5%22%20fill%3D%22none%22%20stroke%3D%22%23F7FAFF%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M21%2036V27.5H27V36%22%20fill%3D%22%239FB0C9%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M9%2035L18%2027L26.5%2030L38.5%2015%22%20fill%3D%22none%22%20stroke%3D%22%23FFB25A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%229%22%20cy%3D%2235%22%20r%3D%222.2%22%20fill%3D%22%23FFB25A%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2215%22%20r%3D%223.1%22%20fill%3D%22%23F26B21%22%2F%3E%0A%3C%2Fsvg%3E">
+<meta name="theme-color" content="#0B1220">
+<style>
+:root{
+  --ink:#0B1220; --ink-2:#111D31; --ink-3:#1B2A42;
+  --paper:#F4F6F9; --paper-2:#FFFFFF; --paper-3:#E7ECF3;
+  --text:#16202F; --text-2:#55627A; --text-3:#8A96AA;
+  --light:#F7FAFF; --light-2:#C7D3E4;
+  --accent:#F26B21; --accent-2:#FFB25A; --accent-dark:#C74E12;
+  --up:#D93A3F; --down:#128A4C; --up-on-dark:#FF7A7F; --down-on-dark:#57D68D;
+  --line:#E2E8F2; --line-dark:rgba(255,255,255,.14);
+  --radius:14px; --shadow:0 18px 48px rgba(11,18,32,.13);
+  --maxw-standard:1256px; --maxw-wide:1760px;
+  --maxw:var(--maxw-standard);
+  --gutter:28px; --nav-gap:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+
+/* ---------- 顶部导航：每项一个独立功能楼层 ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;height:72px;display:flex;align-items:center;background:rgba(11,18,32,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark);transition:background .3s ease}
+.nav.solid{background:rgba(11,18,32,.94)}
+.nav__wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:var(--nav-gap)}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0;color:var(--light)}
+.brand__svg{width:38px;height:38px;flex-shrink:0;display:block}
+.brand__word{display:flex;flex-direction:column;gap:2px;line-height:1.12}
+.brand__name{font-size:18px;font-weight:800;letter-spacing:1.6px;white-space:nowrap}
+.brand__en{font-size:9px;font-weight:700;letter-spacing:2.3px;color:var(--accent-2);white-space:nowrap}
+.brand--lg .brand__svg{width:92px;height:92px}
+.brand--lg .brand__name{font-size:28px;letter-spacing:2.4px}
+.brand--lg .brand__en{font-size:11px;letter-spacing:2.2px;margin-top:6px;white-space:normal;line-height:1.45}
+.nav__menu{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav__link{position:relative;padding:9px 15px;font-size:14px;color:var(--light-2);border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.nav__link:hover{color:var(--light);background:rgba(255,255,255,.07)}
+.nav__link.on{color:var(--light);font-weight:700}
+.nav__link.on:after{content:"";position:absolute;left:15px;right:15px;bottom:1px;height:2px;border-radius:2px;background:var(--accent-2)}
+.nav__no{font-size:10px;color:var(--accent-2);font-weight:800;margin-right:5px;letter-spacing:.5px}
+/* 0.8.0 菜单可扩展：≥compactThreshold 项自动压缩；同 group 的连续项用细竖线分组 */
+.nav__full{display:none}
+.nav__menu.nav--compact{gap:1px}
+.nav__menu.nav--compact .nav__link{padding:9px 10px;font-size:13px}
+.nav__menu.nav--compact .nav__no{display:none}
+.nav__link[data-group-start="1"]{box-shadow:inset 1px 0 0 rgba(255,255,255,.18);margin-left:7px;padding-left:16px}
+/* 紧凑模式由构建器按菜单项数加 class，不引入新断点 */
+.nav__cta{padding:9px 17px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.nav__cta:hover{background:var(--accent-dark)}
+.nav__burger{display:none;width:38px;height:38px;border:1px solid var(--line-dark);border-radius:9px;background:transparent;color:var(--light);font-size:19px;cursor:pointer;margin-left:auto}
+
+/* ---------- 0.6.0 版式切换器（≥1100px 才占导航，避免挤压菜单） ---------- */
+.nav__width{display:none;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-dark);border-radius:999px;background:rgba(255,255,255,.06);flex-shrink:0}
+.nav__width-label{font-size:11px;letter-spacing:1px;color:var(--light-2);padding:0 6px;white-space:nowrap}
+.nav__width button{appearance:none;border:0;background:transparent;color:var(--light-2);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.nav__width button:hover{color:var(--light)}
+.nav__width button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (min-width:1100px){.nav__width{display:flex}}
+
+/* ---------- 0.5.0 内容密度组件 ---------- */
+.logo-stage{display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:center}
+.logo-stage__main{display:flex;align-items:center;gap:16px;padding:28px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line-dark)}
+.logo-stage__main .brand__svg{width:76px;height:76px}
+.logo-stage__vars{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.logo-chip{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper-2);font-size:12px;color:var(--text-2)}
+.logo-chip .brand__svg{width:26px;height:26px}
+.logo-chip--dark{background:var(--ink);border-color:var(--line-dark);color:var(--light-2)}
+.logo-chip--mono .brand__svg{filter:grayscale(1)}
+.ticker{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper-2)}
+.ticker__row{display:grid;grid-template-columns:92px 1fr 120px 110px 92px;gap:12px;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line);font-size:13px}
+.ticker__row:last-child{border-bottom:0}
+.ticker__row:hover{background:#F8FAFD}
+.ticker__time{color:var(--text-3);font-size:12px}
+.ticker__state{font-size:12px;font-weight:700;color:var(--down)}
+.ticker__state--wait{color:var(--accent-dark)}
+.chart-switch{display:flex;gap:8px;flex-wrap:wrap}
+.chart-switch button{padding:8px 16px;border-radius:8px;border:1px solid var(--line-dark);background:rgba(255,255,255,.05);color:var(--light-2);font-size:13px;cursor:pointer}
+.chart-switch button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.chart-pane{display:none}
+.chart-pane.on{display:block}
+.calc{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;align-items:end}
+.calc__out{padding:20px 22px;border-radius:var(--radius);background:var(--ink);color:#fff;min-height:104px}
+.calc__out span{display:block;font-size:12px;color:var(--light-2);margin-bottom:6px}
+.calc__out b{font-size:30px;font-weight:900;color:var(--accent-2)}
+.milestone{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.milestone__item{padding:20px 22px;border-left:3px solid var(--accent);background:var(--paper-2);border-radius:0 var(--radius) var(--radius) 0}
+.milestone__y{font-size:12px;font-weight:800;color:var(--accent-dark);letter-spacing:1.4px}
+.milestone__item b{display:block;font-size:16px;margin:6px 0}
+.milestone__item p{font-size:13px;color:var(--text-2)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:6px 12px;border-radius:8px;background:var(--paper-3);font-size:12px;color:var(--text-2)}
+.pill--dark{background:rgba(255,255,255,.07);color:var(--light-2)}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.matrix__item{position:relative;padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper-2)}
+.matrix__item b{display:block;font-size:17px;margin:12px 0 8px}
+.matrix__item p{font-size:13px;color:var(--text-2)}
+.matrix__no{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--accent)}
+.matrix--dark .matrix__item{background:var(--ink-2);border-color:var(--line-dark);color:var(--light)}
+.matrix--dark .matrix__item p{color:var(--light-2)}
+.matrix--dark .matrix__no{color:var(--accent-2)}
+
+/* ---------- 通用按钮 / 文本 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:9px;font-size:15px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--primary{background:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--accent-dark)}
+.btn--ghost{border-color:rgba(255,255,255,.4);color:var(--light);background:rgba(255,255,255,.06)}
+.btn--ghost:hover{background:rgba(255,255,255,.14)}
+.btn--line{border-color:var(--line);color:var(--text);background:var(--paper-2)}
+.btn--line:hover{border-color:var(--accent)}
+.btn--sm{padding:8px 14px;font-size:13px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+.kicker:before{content:"";width:24px;height:2px;background:var(--accent)}
+.kicker--light{color:var(--accent-2)}
+.kicker--light:before{background:var(--accent-2)}
+.h2{font-size:clamp(27px,3.4vw,42px);line-height:1.25;font-weight:800;letter-spacing:-.5px;margin:14px 0 14px}
+.h2 em{font-style:normal;color:var(--accent)}
+.lead{font-size:16px;color:var(--text-2);max-width:660px}
+.lead--light{color:var(--light-2)}
+
+/* ---------- 楼层子 Hero / 首页全屏 Hero ---------- */
+.floor-hero{position:relative;min-height:430px;display:flex;align-items:flex-end;padding:132px 0 62px;overflow:hidden;background:var(--ink)}
+.floor-hero__media,.home-hero__media{position:absolute;inset:0;overflow:hidden}
+.floor-hero__img,.home-hero__img{width:100%;height:100%;object-fit:cover;object-position:center}
+.floor-hero__veil,.home-hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,22,.94) 0%,rgba(6,12,22,.72) 48%,rgba(6,12,22,.38) 100%),linear-gradient(0deg,rgba(6,12,22,.92),transparent 62%)}
+.floor-hero__inner,.home-hero__inner{position:relative;z-index:2;width:100%}
+.floor-hero__no{font-size:82px;line-height:1;font-weight:900;color:rgba(255,255,255,.14);letter-spacing:-4px;margin-bottom:-14px}
+.floor-hero__title{font-size:clamp(30px,4.4vw,54px);font-weight:800;color:#fff;line-height:1.16;letter-spacing:-1px}
+.floor-hero__title em{font-style:normal;color:var(--accent-2)}
+.floor-hero__desc{color:var(--light-2);font-size:16px;max-width:680px;margin-top:14px}
+.crumb{display:flex;gap:9px;align-items:center;font-size:12px;color:var(--light-2);margin-bottom:20px}
+.crumb a:hover{color:var(--accent-2)}
+.home-hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+.home-hero__veil{background:linear-gradient(90deg,rgba(6,12,22,.95) 0%,rgba(6,12,22,.76) 46%,rgba(6,12,22,.34) 100%),linear-gradient(0deg,rgba(6,12,22,.96),transparent 58%)}
+.home-hero__grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:72px 72px;z-index:1}
+.home-hero__title{font-size:clamp(38px,6.2vw,82px);line-height:1.08;font-weight:900;color:#fff;letter-spacing:-2px;max-width:900px}
+.home-hero__title em{font-style:normal;color:var(--accent-2)}
+.home-hero__desc{color:var(--light-2);font-size:clamp(15px,1.5vw,19px);max-width:620px;margin-top:22px}
+.home-hero__btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.home-hero__caps{display:flex;gap:12px;flex-wrap:wrap;margin-top:46px}
+.cap{display:flex;flex-direction:column;gap:2px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);min-width:150px}
+.cap b{color:#fff;font-size:23px;font-weight:800;line-height:1.2}
+.cap span{font-size:12px;color:var(--light-2)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;color:var(--light-2);font-size:11px;letter-spacing:2px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--accent-2),transparent)}
+.fx-anim .home-hero__img{animation:kenburns 22s ease-out both}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+
+/* ---------- 区块 / 卡片 / 图片 ---------- */
+.sec{padding:88px 0}
+.sec--tight{padding:64px 0}
+.sec--dark{background:var(--ink);color:var(--light)}
+.sec--dark .h2{color:#fff}
+.sec--dark .lead{color:var(--light-2)}
+.sec--paper{background:var(--paper-2)}
+.sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:38px;flex-wrap:wrap}
+.sec__head .h2{margin-bottom:0}
+.grid{display:grid;gap:20px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--4{grid-template-columns:repeat(4,1fr)}
+.grid--5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#CFD9E8}
+.card__body{padding:24px}
+.card__title{font-size:19px;font-weight:800;margin-bottom:8px}
+.card__desc{font-size:14px;color:var(--text-2)}
+.card__meta{font-size:12px;color:var(--text-3);margin-top:14px}
+.card--dark{background:var(--ink-2);border-color:var(--line-dark);color:var(--light)}
+.card--dark .card__desc{color:var(--light-2)}
+.photo-frame{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ink-2),var(--ink-3));border-radius:var(--radius)}
+.photo-frame>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .photo-frame>img{transform:scale(1.06)}
+.photo-frame.img-fallback:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.photo-frame.img-fallback:after{content:"产业实景图";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--light-2);font-size:12px;letter-spacing:2px;white-space:nowrap}
+.photo-veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,12,22,.86),rgba(6,12,22,.05) 68%);pointer-events:none}
+.photo-caption{position:absolute;left:20px;bottom:18px;z-index:2;color:#fff;font-size:14px;font-weight:700}
+.tag{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;background:rgba(242,107,33,.12);color:var(--accent-dark)}
+.tag--dark{background:rgba(255,178,90,.14);color:var(--accent-2)}
+.tag--muted{background:var(--paper-3);color:var(--text-2)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:12px;border:1px solid var(--line);color:var(--text-2);background:var(--paper-2)}
+.badge--dark{border-color:var(--line-dark);color:var(--light-2);background:rgba(255,255,255,.05)}
+.up{color:var(--up);font-weight:700}
+.down{color:var(--down);font-weight:700}
+.up-dark{color:var(--up-on-dark);font-weight:700}
+.down-dark{color:var(--down-on-dark);font-weight:700}
+
+/* ---------- 数字 / 表格 / 时间轴 / 表单 ---------- */
+.stat{padding:26px 22px;border-radius:var(--radius);background:var(--paper-2);border:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900;line-height:1.15;color:var(--text)}
+.stat span{font-size:13px;color:var(--text-2)}
+.stat small{display:block;font-size:12px;color:var(--text-3);margin-top:8px}
+.stat--dark{background:var(--ink-2);border-color:var(--line-dark)}
+.stat--dark b{color:#fff}
+.stat--dark span{color:var(--light-2)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th{background:var(--paper-3);color:var(--text-2);font-size:12px;letter-spacing:.5px;text-align:left;padding:13px 16px;white-space:nowrap}
+td{padding:15px 16px;border-top:1px solid var(--line);white-space:nowrap}
+tbody tr:hover{background:#F8FAFD}
+td b{font-weight:700}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.filters input,.filters select,.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);font-size:14px;outline:none;color:var(--text)}
+.filters input:focus,.filters select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.filters input{min-width:230px;flex:1}
+.filters select{min-width:150px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:700;color:var(--text-2)}
+.field--full{grid-column:1 / -1}
+.field textarea{min-height:110px;resize:vertical}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.timeline__item{position:relative;padding:24px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
+.timeline__no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:14px;margin-bottom:14px}
+.timeline__item b{display:block;font-size:16px;margin-bottom:6px}
+.timeline__item p{font-size:13px;color:var(--text-2)}
+.checklist{display:grid;gap:10px}
+.checklist li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-2)}
+.checklist li:before{content:"✓";flex-shrink:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(242,107,33,.14);color:var(--accent-dark);font-size:12px;font-weight:800}
+.faq{border-top:1px solid var(--line)}
+.faq__item{border-bottom:1px solid var(--line);padding:18px 0}
+.faq__item b{display:block;font-size:15px;margin-bottom:6px}
+.faq__item p{font-size:14px;color:var(--text-2)}
+
+/* ---------- 楼层导览 / CTA / 页脚 ---------- */
+.floor-card{position:relative;display:flex;flex-direction:column;min-height:330px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--ink)}
+.floor-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.floor-card:hover .floor-card__img{transform:scale(1.07)}
+.floor-card__veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,12,22,.96) 6%,rgba(6,12,22,.5) 62%,rgba(6,12,22,.2))}
+.floor-card__body{position:relative;z-index:2;margin-top:auto;padding:26px;color:#fff}
+.floor-card__no{font-size:12px;letter-spacing:2px;font-weight:800;color:var(--accent-2)}
+.floor-card__title{font-size:25px;font-weight:800;margin:6px 0 8px}
+.floor-card__desc{font-size:13px;color:var(--light-2);line-height:1.6;min-height:42px}
+.floor-card__link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:13px;font-weight:700;color:var(--accent-2)}
+.cta-band{position:relative;padding:100px 0;color:#fff;overflow:hidden;background:var(--ink)}
+.cta-band__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.cta-band__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,22,.94),rgba(6,12,22,.6))}
+.cta-band__inner{position:relative;z-index:2}
+.footer{background:#080F1B;color:var(--light-2);padding:64px 0 26px}
+.footer__grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px;padding-bottom:44px}
+.footer__title{font-size:13px;font-weight:800;color:#fff;letter-spacing:1px;margin-bottom:16px}
+.footer__links{display:grid;gap:9px;font-size:13px}
+.footer__links a:hover{color:var(--accent-2)}
+.footer__about{font-size:13px;line-height:1.8;max-width:340px}
+.footer__bottom{border-top:1px solid var(--line-dark);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-3)}
+.city-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.city-cloud span{padding:7px 14px;border-radius:20px;border:1px solid var(--line-dark);font-size:13px;color:var(--light-2);background:rgba(255,255,255,.04)}
+.spark{width:100%;height:46px;display:block}
+.bar{height:6px;border-radius:4px;background:var(--paper-3);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+
+/* ---------- 进场动效（隐藏态只挂在 JS 添加的根类下） ---------- */
+.fx-anim .reveal{opacity:0;transform:translateY(26px)}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.fx-anim [data-stagger]>* {opacity:0;transform:translateY(18px)}
+[data-stagger]>* {transition:opacity .55s ease,transform .55s ease}
+[data-stagger]>.in{opacity:1;transform:none}
+.toast{position:fixed;right:24px;bottom:26px;z-index:99;padding:13px 20px;border-radius:10px;background:var(--ink-3);color:#fff;font-size:14px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fx-anim .home-hero__img{animation:none}
+  .fx-anim .reveal,.fx-anim [data-stagger]>* {opacity:1;transform:none}
+  .reveal,[data-stagger]>* {transition:none}
+  .card:hover,.btn:hover,.card:hover .photo-frame>img,.floor-card:hover .floor-card__img{transform:none}
+}
+@media (max-width: 767px){
+  .wrap,.nav__wrap{padding:0 18px}
+  .nav{height:62px}
+  .nav__menu{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 18px;background:rgba(8,15,27,.98);border-bottom:1px solid var(--line-dark)}
+  .nav__menu.open{display:flex}
+  .nav__link{padding:12px 8px;border-bottom:1px solid var(--line-dark)}
+  .nav__menu.open .nav__short{display:none}
+  .nav__menu.open .nav__full{display:inline}
+  .nav__menu.open .nav__no{display:inline}
+  .nav__menu.open .nav__link[data-group-start="1"]{box-shadow:none;margin-left:0;padding-left:8px}
+  .nav__link.on:after{display:none}
+  .nav__cta{margin-top:12px;text-align:center}
+  .nav__burger{display:block}
+  .nav__wrap{gap:12px}
+  .brand__en{display:none}
+  .sec{padding:62px 0}
+  .sec--tight{padding:44px 0}
+  .grid--2,.grid--3,.grid--4,.grid--5,.matrix,.milestone{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .logo-stage{grid-template-columns:1fr;gap:24px}
+  .calc{grid-template-columns:1fr 1fr}
+  .ticker__row{grid-template-columns:1fr 1fr;gap:6px}
+  .footer__grid{grid-template-columns:repeat(2,1fr);gap:28px}
+  .floor-hero{min-height:360px;padding:110px 0 44px}
+  .floor-hero__no{font-size:56px}
+  .home-hero{min-height:88vh}
+  .home-hero__caps{gap:8px}
+  .cap{min-width:120px;padding:11px 14px}
+  .cap b{font-size:19px}
+  .form-grid{grid-template-columns:1fr}
+  .sec__head{margin-bottom:26px}
+}
+@media (max-width: 639px){
+  .grid--2,.grid--3,.grid--4,.grid--5,.timeline,.matrix,.milestone,.calc{grid-template-columns:1fr}
+  .home-hero__title{letter-spacing:-1px}
+  .h2{font-size:27px}
+  .footer__grid{grid-template-columns:1fr}
+  .floor-card{min-height:280px}
+  .btn{padding:12px 20px}
+}
+/* ---------- 0.6.0 两种宽度风格：标准版保持 0.5.0 观感，宽幅版整页放大 ---------- */
+html[data-width="wide"]{
+  /* 94vw 收敛防溢出，但不得比标准版更窄（小视口两种风格自然合流） */
+  --maxw:max(var(--maxw-standard),min(var(--maxw-wide),94vw));
+  --gutter:40px;
+  --nav-gap:38px;
+}
+@media (min-width:768px){
+  html[data-width="wide"] .wrap,html[data-width="wide"] .nav__wrap{padding:0 var(--gutter)}
+  html[data-width="wide"] .sec{padding:112px 0}
+  html[data-width="wide"] .sec--tight{padding:80px 0}
+  html[data-width="wide"] .h2{font-size:clamp(32px,2.9vw,48px)}
+  html[data-width="wide"] .lead{max-width:820px;font-size:17px}
+  html[data-width="wide"] .grid{gap:28px}
+  html[data-width="wide"] .home-hero{min-height:96vh}
+  html[data-width="wide"] .home-hero__title{font-size:clamp(46px,6.6vw,104px);max-width:1180px}
+  html[data-width="wide"] .home-hero__desc{max-width:760px;font-size:clamp(16px,1.3vw,21px)}
+  html[data-width="wide"] .home-hero__caps{gap:16px}
+  html[data-width="wide"] .cap{min-width:178px;padding:17px 24px}
+  html[data-width="wide"] .floor-hero{min-height:500px}
+  html[data-width="wide"] .floor-hero__title{font-size:clamp(36px,4.2vw,64px)}
+  html[data-width="wide"] .floor-hero__desc{max-width:820px;font-size:17px}
+  html[data-width="wide"] .floor-card{min-height:380px}
+  html[data-width="wide"] table{font-size:15px}
+  html[data-width="wide"] .sec__head{margin-bottom:48px}
+}
+
+
+/* ---------- 2F 行情中心深度模块（0.7.0） ---------- */
+.qb-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.qb-tools>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qb-tools input,.qb-tools select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);font-size:14px;min-width:150px;color:var(--text)}
+.qb-tools select{min-width:118px}
+.qb-sum{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text-2)}
+.qb-sum b{font-size:14px;color:var(--text)}
+.qb-table th[data-sort]{cursor:pointer;user-select:none}
+.qb-table th[data-sort]:hover{color:var(--accent-dark)}
+.qb-spark{width:78px;height:24px;display:block}
+.qb-empty{text-align:center;color:var(--text-3);padding:26px}
+.heat th,.heat td{text-align:center;padding:12px 8px;font-size:12px}
+.heat td b{font-size:13px;color:var(--text)}
+.heat th:first-child,.heat td:first-child{text-align:left}
+.corr{display:grid;grid-template-columns:repeat(6,minmax(58px,1fr));gap:4px;min-width:360px}
+.corr span{padding:9px 4px;text-align:center;border-radius:6px;background:var(--paper-3);color:var(--text);font-size:12px}
+.corr span.corr--h{background:transparent;font-weight:700;color:var(--text-2)}
+.cost-chain{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cost-node{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);border-top:3px solid var(--accent)}
+.cost-node b{display:block;font-size:21px;margin:6px 0;color:var(--text)}
+.cost-node small{display:block;color:var(--text-3);font-size:12px}
+.vol-row{display:grid;grid-template-columns:96px 1fr 50px;gap:10px;align-items:center;font-size:13px;color:var(--text-2)}
+.vol-row .bar{margin:0}
+.m-out{font-size:28px;font-weight:800;margin:6px 0;color:var(--down)}
+@media (max-width:767px){.cost-chain{grid-template-columns:repeat(2,1fr)}.qb-tools input,.qb-tools select{flex:1;min-width:0}.corr{font-size:11px}}
+</style>
+</head>
+<body data-page="floor" data-floor="market" data-imagery="floors" data-site="匠联到家" data-nav-count="9" data-floor-count="9" data-floor-ids="home,trade,market,service,join,about,finance,receipt,logistics" data-floor-nos="1F,2F,3F,4F,5F,6F,7F,8F">
+
+<header class="nav" id="nav">
+  <div class="nav__wrap">
+    <a class="brand" href="index.html?sharecode=SGVWZHKW5V" aria-label="匠联到家 首页">
+      <svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="匠联到家 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M10 21L24 11.5L38 21" fill="none" stroke="#F7FAFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 20.5V36H34V20.5" fill="none" stroke="#F7FAFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M21 36V27.5H27V36" fill="#9FB0C9"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg>
+      <span class="brand__word"><span class="brand__name">匠联到家</span><span class="brand__en">HOME SERVICE PLATFORM</span></span>
+    </a>
+    <nav class="nav__menu nav--compact" id="navMenu" aria-label="一级功能楼层导航">
+      <a class="nav__link" href="index.html?sharecode=SGVWZHKW5V" title="首页"><span class="nav__short">首页</span><span class="nav__full">首页</span></a>
+      <a class="nav__link" href="trade.html?sharecode=SGVWZHKW5V" title="服务品类"><span class="nav__no">1F</span><span class="nav__short">服务品类</span><span class="nav__full">服务品类</span></a>
+      <a class="nav__link on" href="market.html?sharecode=SGVWZHKW5V" title="服务数据中心" aria-current="page"><span class="nav__no">2F</span><span class="nav__short">数据中心</span><span class="nav__full">服务数据中心</span></a>
+      <a class="nav__link" href="service.html?sharecode=SGVWZHKW5V" title="履约服务"><span class="nav__no">3F</span><span class="nav__short">履约服务</span><span class="nav__full">履约服务</span></a>
+      <a class="nav__link" href="join.html?sharecode=SGVWZHKW5V" title="商家入驻"><span class="nav__no">4F</span><span class="nav__short">商家入驻</span><span class="nav__full">商家入驻</span></a>
+      <a class="nav__link" href="about.html?sharecode=SGVWZHKW5V" title="关于平台"><span class="nav__no">5F</span><span class="nav__short">关于平台</span><span class="nav__full">关于平台</span></a>
+      <a class="nav__link" href="finance.html?sharecode=SGVWZHKW5V" title="师傅入驻" data-group-start="1" data-group="生态合作"><span class="nav__no">6F</span><span class="nav__short">师傅入驻</span><span class="nav__full">师傅入驻</span></a>
+      <a class="nav__link" href="receipt.html?sharecode=SGVWZHKW5V" title="服务工单"><span class="nav__no">7F</span><span class="nav__short">服务工单</span><span class="nav__full">服务工单</span></a>
+      <a class="nav__link" href="logistics.html?sharecode=SGVWZHKW5V" title="配送网络"><span class="nav__no">8F</span><span class="nav__short">配送网络</span><span class="nav__full">配送网络</span></a>
+    </nav>
+    <div class="nav__width" id="widthSwitch" role="group" aria-label="页面宽度风格">
+      <span class="nav__width-label">版式</span>
+      <button type="button" data-width-mode="standard" aria-pressed="false" title="标准版：内容区 1200">1200</button>
+      <button type="button" data-width-mode="wide" aria-pressed="false" title="宽幅版：内容区 1680">1680</button>
+    </div>
+    <a class="nav__cta" href="join.html?sharecode=SGVWZHKW5V">申请入驻</a>
+    <button class="nav__burger" id="navBurger" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- 2F 服务数据中心：工单盘面 + 走势 + 区域量差 + 运营资讯 -->
+<section class="floor-hero">
+  <div class="floor-hero__media"><img class="floor-hero__img" src="images/u29.webp?sharecode=SGVWZHKW5V" alt="深色数据光轨纹理" loading="eager" onerror="imgFallback(this)"></div>
+  <div class="floor-hero__veil"></div>
+  <div class="floor-hero__inner wrap">
+    <div class="crumb"><a href="index.html?sharecode=SGVWZHKW5V">首页</a><span>/</span><span>2F 服务数据中心</span></div>
+    <div class="floor-hero__no">2F</div>
+    <h1 class="floor-hero__title">数据<em>看得见口径</em></h1>
+    <p class="floor-hero__desc">12 个主流服务项的工单盘面、时效对比、待派积压、成本传导与区域热度，涨红跌绿按中国市场惯例展示，每条数据标注来源口径与更新时间。</p>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="sec__head reveal" style="margin-bottom:24px">
+      <div><span class="kicker">Price Index · 2F</span><h2 class="h2">今日<em>工单指数</em></h2></div>
+      <span class="badge">演示数据 · 更新至 2026-11-15 15:00</span>
+    </div>
+    <div class="grid grid--4" data-stagger>
+      <div class="stat">
+        <span style="font-size:13px;color:var(--text-2)">灯具安装 · 全国均</span>
+        <b style="margin-top:8px">3,706</b><span class="up">▲ +1.24% 较昨日</span>
+        <svg class="spark" viewBox="0 0 120 46" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,38 15,34 30,36 45,26 60,29 75,18 90,20 105,10 120,6" fill="none" stroke="#D93A3F" stroke-width="2.2"/></svg>
+      </div>
+      <div class="stat">
+        <span style="font-size:13px;color:var(--text-2)">卫浴安装 · 全国均</span>
+        <b style="margin-top:8px">3,912</b><span class="up">▲ +0.86% 较昨日</span>
+        <svg class="spark" viewBox="0 0 120 46" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,36 15,30 30,33 45,24 60,27 75,21 90,16 105,14 120,9" fill="none" stroke="#D93A3F" stroke-width="2.2"/></svg>
+      </div>
+      <div class="stat">
+        <span style="font-size:13px;color:var(--text-2)">智能锁 · 全国均</span>
+        <b style="margin-top:8px">4,286</b><span class="up">▲ +0.42% 较昨日</span>
+        <svg class="spark" viewBox="0 0 120 46" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,30 15,32 30,27 45,29 60,22 75,24 90,18 105,19 120,14" fill="none" stroke="#D93A3F" stroke-width="2.2"/></svg>
+      </div>
+      <div class="stat">
+        <span style="font-size:13px;color:var(--text-2)">家具安装 · 全国均</span>
+        <b style="margin-top:8px">3,845</b><span class="down">▼ −0.38% 较昨日</span>
+        <svg class="spark" viewBox="0 0 120 46" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 15,17 30,15 45,22 60,20 75,27 90,25 105,33 120,35" fill="none" stroke="#128A4C" stroke-width="2.2"/></svg>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-3);margin-top:14px">颜色约定：涨用红、跌用绿（中国市场惯例）。全部数值为演示虚构，不对应任何真实服务报价。</p>
+  </div>
+</section>
+
+<section class="sec sec--dark">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker kicker--light">30-Day Trend</span><h2 class="h2">近 30 日<em>走势与区间</em></h2><p class="lead lead--light">以平台已完工单加权统计为口径，浅色带为同期区域最高 / 最低工单量区间。</p></div>
+      <a class="btn btn--ghost" href="trade.html?sharecode=SGVWZHKW5V">对照服务 SKU →</a>
+    </div>
+    <div class="card card--dark reveal" style="padding:26px">
+      <div style="display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px">
+        <span class="badge badge--dark"><i style="display:inline-block;width:16px;height:3px;background:var(--accent-2);margin-right:6px"></i>工单量均值</span>
+        <span class="badge badge--dark"><i style="display:inline-block;width:16px;height:3px;background:#6E8BB5;margin-right:6px"></i>区域工单量带</span>
+        <span class="badge badge--dark">单位：单 / 日</span>
+      </div>
+      <svg viewBox="0 0 1000 260" preserveAspectRatio="none" style="width:100%;height:260px;display:block" role="img" aria-label="近 30 日家居服务工单量走势示意图">
+        <defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F26B21" stop-opacity=".26"/><stop offset="100%" stop-color="#F26B21" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="rgba(255,255,255,.09)" stroke-width="1">
+          <line x1="0" y1="30" x2="1000" y2="30"/><line x1="0" y1="90" x2="1000" y2="90"/><line x1="0" y1="150" x2="1000" y2="150"/><line x1="0" y1="210" x2="1000" y2="210"/>
+        </g>
+        <g fill="#8A96AA" font-size="12"><text x="4" y="24">3,950</text><text x="4" y="84">3,850</text><text x="4" y="144">3,750</text><text x="4" y="204">3,650</text></g>
+        <path d="M0,205 L70,196 L140,201 L210,178 L280,184 L350,158 L420,166 L490,140 L560,148 L630,120 L700,132 L770,104 L840,112 L910,86 L1000,72 L1000,118 L910,132 L840,156 L770,150 L700,174 L630,164 L560,188 L490,182 L420,204 L350,198 L280,220 L210,216 L140,232 L70,230 L0,238 Z" fill="#6E8BB5" opacity=".16"/>
+        <path d="M0,222 L70,214 L140,218 L210,198 L280,203 L350,180 L420,187 L490,162 L560,169 L630,144 L700,154 L770,128 L840,135 L910,110 L1000,96" fill="none" stroke="#FFB25A" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M0,222 L70,214 L140,218 L210,198 L280,203 L350,180 L420,187 L490,162 L560,169 L630,144 L700,154 L770,128 L840,135 L910,110 L1000,96 L1000,260 L0,260 Z" fill="url(#trendFill)"/>
+        <circle cx="1000" cy="96" r="6" fill="#FFB25A"/>
+        <g fill="#8A96AA" font-size="12"><text x="0" y="254">10/17</text><text x="300" y="254">10/27</text><text x="620" y="254">11/06</text><text x="930" y="254">11/15</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Regional Spread</span><h2 class="h2">区域<em>量差与待派</em></h2><p class="lead">同一品类在不同服务城市的工单量差，是决定"就近派单还是跨区调配"的关键依据。</p></div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>区域 / 服务城市</th><th>主导品类</th><th>工单量（单/日）</th><th>较全国均</th><th>可派单量</th><th>近 7 日</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td><b>华东 · 上海</b></td><td>灯具安装</td><td>3,968</td><td class="up">+56</td><td>4.2 千单</td><td class="up">上行</td><td>就近派单</td></tr>
+          <tr><td><b>华北 · 北京</b></td><td>卫浴安装</td><td>3,652</td><td class="down">−54</td><td>6.8 千单</td><td class="down">回落</td><td>可跨区调配</td></tr>
+          <tr><td><b>东北 · 沈阳</b></td><td>家具安装</td><td>3,884</td><td class="down">−28</td><td>3.1 千单</td><td class="up">上行</td><td>排班观察</td></tr>
+          <tr><td><b>华中 · 武汉</b></td><td>智能锁</td><td>3,978</td><td class="up">+66</td><td>2.4 千单</td><td class="up">上行</td><td>提前备料</td></tr>
+          <tr><td><b>西南 · 成都</b></td><td>晾衣架</td><td>5,140</td><td class="up">+228</td><td>0.9 千单</td><td class="down">回落</td><td>比价后派单</td></tr>
+          <tr><td><b>华南 · 广州</b></td><td>窗帘安装</td><td>4,712</td><td class="up">+74</td><td>1.6 千单</td><td class="up">上行</td><td>就近派单</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Industry News</span><h2 class="h2">运营<em>资讯与解读</em></h2></div>
+      <a class="btn btn--line" href="about.html?sharecode=SGVWZHKW5V">订阅演示简报 →</a>
+    </div>
+    <div class="grid grid--2" data-stagger>
+      <a class="card" href="#news">
+        <div class="photo-frame" style="height:180px;border-radius:0"><img src="images/u24.webp?sharecode=SGVWZHKW5V" alt="现代企业办公与会议空间" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag tag--muted">供给端 · 演示稿</span><div class="card__title" style="margin-top:10px">淡旺季叠加用工波动，安装排班如何调整</div><p class="card__desc">从师傅档期、配件库存与订单结构三个维度拆解短期可服务产能变化。</p><div class="card__meta">平台研究院 · 2026-11-14 · 演示内容</div></div>
+      </a>
+      <a class="card" href="#news">
+        <div class="photo-frame" style="height:180px;border-radius:0"><img src="images/p10.webp?sharecode=SGVWZHKW5V" alt="高架仓库货架通道" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag tag--muted">物流端 · 演示稿</span><div class="card__title" style="margin-top:10px">区县运力趋紧，跨区调配的时间成本怎么算</div><p class="card__desc">把上门交通、在途天数与等待时长放进同一张派单成本表里。</p><div class="card__meta">平台研究院 · 2026-11-12 · 演示内容</div></div>
+      </a>
+      <a class="card" href="#news">
+        <div class="photo-frame" style="height:180px;border-radius:0"><img src="images/u15.webp?sharecode=SGVWZHKW5V" alt="公路运输车辆" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag tag--muted">履约端 · 演示稿</span><div class="card__title" style="margin-top:10px">服务节点可视之后，验收争议下降了多少</div><p class="card__desc">基于演示样本说明节点回写对结算周期的影响。</p><div class="card__meta">平台研究院 · 2026-11-09 · 演示内容</div></div>
+      </a>
+      <a class="card" href="#news">
+        <div class="photo-frame" style="height:180px;border-radius:0"><img src="images/u25.webp?sharecode=SGVWZHKW5V" alt="工程师在设备前检测" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag tag--muted">质量端 · 演示稿</span><div class="card__title" style="margin-top:10px">第三方验收报告电子化，异议处理怎么提速</div><p class="card__desc">质保单、复检记录与结算单共用同一编号之后的流程变化。</p><div class="card__meta">平台研究院 · 2026-11-06 · 演示内容</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight sec--dark" id="method">
+  <div class="wrap">
+    <div class="grid grid--2" style="gap:44px;align-items:center">
+      <div class="reveal">
+        <span class="kicker kicker--light">Data Method</span>
+        <h2 class="h2">口径写在<em>明处</em></h2>
+        <p class="lead lead--light">工单指数取平台认证服务商已完工单的加权统计，剔除明显异常单；区域量差以同一品类、同一统计周期为比较基准。演示页面不接入任何真实业务数据源。</p>
+        <ul class="checklist" style="margin-top:20px">
+          <li>涨红跌绿，遵循中国市场惯例</li>
+          <li>所有数值标注更新时间与统计口径</li>
+          <li>不构成服务报价、排班建议或交易依据</li>
+        </ul>
+      </div>
+      <div class="photo-frame reveal" style="height:300px"><img src="images/u31.webp?sharecode=SGVWZHKW5V" alt="俯拍办公桌与数据协作场景" loading="lazy" onerror="imgFallback(this)"><span class="photo-veil"></span><span class="photo-caption">数据口径与复核流程（演示）</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 0.5.0 · 2F 服务数据中心增补：工单环比榜 / 多周期走势 / 运营研读 / 预警订阅 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker">Movers · Demo Quotes</span>
+        <h2 class="h2">品类<em>工单环比榜</em></h2>
+        <p class="lead">按中国市场惯例：增用红、减用绿（对应工单环比上行 / 回落）。以下工单量与环比均为演示虚构。</p>
+      </div>
+      <span class="badge">演示数据 · 非真实业务数据</span>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>品类 / 服务项</th><th>区域</th><th>工单量（单/日）</th><th>日环比</th><th>周波动</th><th>样本工单</th></tr></thead>
+        <tbody>
+          <tr><td><b>灯具安装</b> · 吸顶灯</td><td>华东</td><td>3,842</td><td class="up">+1.26%</td><td>2.8%</td><td>46</td></tr>
+          <tr><td><b>卫浴安装</b> · 花洒套装</td><td>华北</td><td>3,516</td><td class="up">+0.84%</td><td>2.1%</td><td>62</td></tr>
+          <tr><td><b>家具安装</b> · 衣柜</td><td>沿江</td><td>3,968</td><td class="up">+0.52%</td><td>1.7%</td><td>28</td></tr>
+          <tr><td><b>智能锁</b> · 指纹锁</td><td>华中</td><td>3,704</td><td class="up">+0.31%</td><td>1.4%</td><td>19</td></tr>
+          <tr><td><b>晾衣架</b> · 手摇款</td><td>华东</td><td>4,286</td><td class="down">−0.42%</td><td>1.9%</td><td>33</td></tr>
+          <tr><td><b>窗帘安装</b> · 双轨</td><td>西南</td><td>4,618</td><td class="down">−0.67%</td><td>2.4%</td><td>21</td></tr>
+          <tr><td><b>浴霸</b> · 风暖型</td><td>华南</td><td>4,142</td><td class="down">−0.91%</td><td>3.1%</td><td>25</td></tr>
+          <tr><td><b>地板安装</b> · 实木复合</td><td>环渤海</td><td>3,628</td><td class="down">−1.18%</td><td>3.4%</td><td>38</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dark">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker kicker--light">Multi-Period Trend</span>
+        <h2 class="h2">同一品类，<em>看三个时间尺度</em></h2>
+        <p class="lead lead--light">切换周期看走势形态：短周期看扰动，中周期看趋势，长周期看工单中枢。曲线为手写 SVG，不依赖外部图表库。</p>
+      </div>
+      <div class="chart-switch" id="periodSwitch">
+        <button type="button" data-period="d30" class="on">近 30 日</button>
+        <button type="button" data-period="q1">近 1 季</button>
+        <button type="button" data-period="y1">近 1 年</button>
+      </div>
+    </div>
+    <div class="card card--dark reveal" style="padding:26px">
+      <div class="chart-pane on" data-period="d30">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px"><b style="color:#fff;font-size:17px">综合家居服务工单指数 · 近 30 日</b><span class="up-dark">+1.26% · 演示口径</span></div>
+        <svg viewBox="0 0 720 190" style="width:100%;height:200px" role="img" aria-label="近 30 日工单量走势示意">
+          <g stroke="rgba(255,255,255,.10)" stroke-width="1"><path d="M0 40H720M0 90H720M0 140H720"/></g>
+          <polyline points="0,150 60,142 120,146 180,128 240,132 300,112 360,118 420,96 480,102 540,84 600,90 660,68 720,72" fill="none" stroke="#FF7A7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="720" cy="72" r="5" fill="#FFB25A"/>
+        </svg>
+        <p style="font-size:12px;color:var(--light-2);margin-top:8px">样本：平台演示已完工单加权 · 非真实服务指数</p>
+      </div>
+      <div class="chart-pane" data-period="q1">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px"><b style="color:#fff;font-size:17px">综合家居服务工单指数 · 近 1 季</b><span class="up-dark">+3.08% · 演示口径</span></div>
+        <svg viewBox="0 0 720 190" style="width:100%;height:200px" role="img" aria-label="近一季工单量走势示意">
+          <g stroke="rgba(255,255,255,.10)" stroke-width="1"><path d="M0 40H720M0 90H720M0 140H720"/></g>
+          <polyline points="0,164 80,158 160,138 240,146 320,120 400,128 480,102 560,110 640,82 720,88" fill="none" stroke="#FF7A7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="720" cy="88" r="5" fill="#FFB25A"/>
+        </svg>
+        <p style="font-size:12px;color:var(--light-2);margin-top:8px">样本：平台演示已完工单加权 · 非真实服务指数</p>
+      </div>
+      <div class="chart-pane" data-period="y1">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px"><b style="color:#fff;font-size:17px">综合家居服务工单指数 · 近 1 年</b><span class="down-dark">−2.14% · 演示口径</span></div>
+        <svg viewBox="0 0 720 190" style="width:100%;height:200px" role="img" aria-label="近一年工单量走势示意">
+          <g stroke="rgba(255,255,255,.10)" stroke-width="1"><path d="M0 40H720M0 90H720M0 140H720"/></g>
+          <polyline points="0,72 60,84 120,68 180,96 240,88 300,118 360,104 420,132 480,120 540,146 600,134 660,152 720,138" fill="none" stroke="#57D68D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="720" cy="138" r="5" fill="#FFB25A"/>
+        </svg>
+        <p style="font-size:12px;color:var(--light-2);margin-top:8px">样本：平台演示已完工单加权 · 非真实服务指数</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker">Research Notes</span>
+        <h2 class="h2">把数字放回<em>服务现场</em></h2>
+        <p class="lead">工单不是一条线：派单量、待派积压、师傅出工与上门节奏都会写进数据里。</p>
+      </div>
+      <a class="btn btn--line" href="about.html?sharecode=SGVWZHKW5V">数据口径说明 →</a>
+    </div>
+    <div class="grid grid--3" data-stagger>
+      <a class="card" href="service.html?sharecode=SGVWZHKW5V">
+        <div class="photo-frame" style="height:190px;border-radius:0"><img src="images/p10.webp?sharecode=SGVWZHKW5V" alt="高架仓库货架通道" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">库存与流转</span><div class="card__title" style="margin-top:12px">备件库存如何传导到区域量差</div><p class="card__desc">以演示口径拆解到货量、领用速度与备件库存之间的滞后关系。</p><div class="card__meta">演示研读 · 2026-11 · 约 6 分钟</div></div>
+      </a>
+      <a class="card" href="trade.html?sharecode=SGVWZHKW5V">
+        <div class="photo-frame" style="height:190px;border-radius:0"><img src="images/u25.webp?sharecode=SGVWZHKW5V" alt="工程师在设备前检测" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">商家排期</span><div class="card__title" style="margin-top:12px">商家促销排期对安装工单的影响</div><p class="card__desc">按预约前置期观察品类结构变化，解释同品类不同服务项的量差。</p><div class="card__meta">演示研读 · 2026-11 · 约 5 分钟</div></div>
+      </a>
+      <a class="card" href="market.html?sharecode=SGVWZHKW5V">
+        <div class="photo-frame" style="height:190px;border-radius:0"><img src="images/u15.webp?sharecode=SGVWZHKW5V" alt="公路运输车辆" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">上门成本</span><div class="card__title" style="margin-top:12px">区县运力波动与上门时效折算</div><p class="card__desc">把上门交通从服务报价里单列出来，避免跨区域比价时口径不一致。</p><div class="card__meta">演示研读 · 2026-10 · 约 4 分钟</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="grid grid--2" style="gap:36px;align-items:center">
+      <div class="reveal">
+        <span class="kicker">Price Alert</span>
+        <h2 class="h2" style="font-size:32px">设一条<em>工单预警</em></h2>
+        <p class="lead">按品类与区域设置关注阈值，触发条件与样本口径一并留存。登记后将真实保存至云端，达到阈值时平台会通知您。</p>
+        <div class="pill-row" style="margin-top:20px"><span class="pill">涨红跌绿</span><span class="pill">口径可追溯</span><span class="pill">全部数据虚构</span></div>
+      </div>
+      <form class="js-subscribe form-grid reveal" style="padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)">
+        <div class="field"><label for="alertItem">关注品类</label><select id="alertItem" name="item"><option>灯具安装</option><option>卫浴安装</option><option>家具安装</option><option>智能锁</option></select></div>
+        <div class="field"><label for="alertRegion">区域</label><select id="alertRegion" name="region"><option>华东</option><option>华北</option><option>沿江</option><option>华南</option></select></div>
+        <div class="field"><label for="alertPrice">阈值（单/日）</label><input id="alertPrice" name="price" type="number" value="3850" min="0"></div>
+        <div class="field"><label for="alertMail">接收邮箱（演示）</label><input id="alertMail" name="mail" type="email" placeholder="demo@example.com"></div>
+        <div class="field field--full"><button class="btn btn--primary" type="submit">登记预警 →</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 0.7.0 · 2F 服务数据中心深度模块：把「概览页」补成完整工单盘面 -->
+<section class="sec sec--tight" data-market-module="quotes">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Live Board · Demo Quotes</span><h2 class="h2">全品类<em>工单盘面</em></h2><p class="lead">12 个主流服务项的工单量、近 7 日区间、环比与完工单。列头可排序，关键词与品类可叠加筛选。</p></div>
+      <span class="badge">演示快照 · 2026-11-15 15:00</span>
+    </div>
+    <div class="qb-tools reveal">
+      <div>
+        <input id="qbSearch" type="search" placeholder="搜索品类 / 服务项 / 区域" aria-label="搜索品类">
+        <select id="qbCat" aria-label="按品类筛选"><option value="">全部品类</option><option>安装</option><option>维修</option><option>配送</option><option>测量</option><option>拆旧</option></select>
+        <button class="btn btn--line btn--sm" type="button" id="qbReset">重置</button>
+      </div>
+      <div class="qb-sum" id="qbSum"></div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table class="qb-table" id="qbTable">
+        <thead><tr>
+          <th data-sort="0">品类 / 服务项 ↕</th><th>区域</th><th data-sort="3">工单量 ↕</th>
+          <th data-sort="4">环比 ↕</th><th data-sort="5">环比幅 ↕</th><th>近 7 日区间</th>
+          <th data-sort="8">完工单 ↕</th><th>近 10 日走势</th>
+        </tr></thead>
+        <tbody id="qbBody"></tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-3);margin-top:12px">演示数据全部虚构，不对应任何真实服务报价或业务数据源；涨红跌绿遵循中国市场惯例。</p>
+  </div>
+</section>
+
+<section class="sec sec--paper" data-market-module="basis">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Basis &amp; Spread</span><h2 class="h2">工单<em>量差与周期对比</em></h2><p class="lead">当期工单量与对比周期的差额，决定排班节奏、师傅调度与跨区调配的性价比。</p></div>
+      <a class="btn btn--line" href="trade.html?sharecode=SGVWZHKW5V">对照服务 SKU →</a>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>品类</th><th>当期工单</th><th>对比周期</th><th>参照工单</th><th>量差</th><th>量差率</th><th>历史分位</th><th>走势结构</th></tr></thead>
+        <tbody>
+          <tr><td><b>灯具安装</b> · 吸顶灯</td><td>3,706</td><td>上期</td><td>3,642</td><td class="up">+64</td><td class="up">+1.73%</td><td>68%</td><td>当期偏高</td></tr>
+          <tr><td><b>卫浴安装</b> · 花洒套装</td><td>3,912</td><td>上期</td><td>3,868</td><td class="up">+44</td><td class="up">+1.12%</td><td>61%</td><td>当期偏高</td></tr>
+          <tr><td><b>智能锁</b> · 指纹锁</td><td>4,286</td><td>上上期</td><td>4,316</td><td class="down">−30</td><td class="down">−0.70%</td><td>42%</td><td>参照期偏高</td></tr>
+          <tr><td><b>家具安装</b> · 衣柜</td><td>3,978</td><td>上期</td><td>3,912</td><td class="up">+66</td><td class="up">+1.66%</td><td>73%</td><td>当期偏高</td></tr>
+          <tr><td><b>晾衣架</b> · 手摇款</td><td>4,712</td><td>上上期</td><td>4,756</td><td class="down">−44</td><td class="down">−0.93%</td><td>36%</td><td>参照期偏高</td></tr>
+          <tr><td><b>窗帘安装</b> · 双轨</td><td>5,140</td><td>上期</td><td>5,096</td><td class="up">+44</td><td class="up">+0.86%</td><td>55%</td><td>走势平缓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid--3" data-stagger style="margin-top:20px">
+      <div class="card"><div class="card__body"><span class="tag">量差为正</span><div class="card__title" style="margin-top:10px">当期强于参照期</div><p class="card__desc">当期师傅档期偏紧或待派积压偏低时常见，预约安装宜提前，跨区调配需留意交通成本。</p></div></div>
+      <div class="card"><div class="card__body"><span class="tag">量差为负</span><div class="card__title" style="margin-top:10px">参照期偏高</div><p class="card__desc">旺季预期被计入参照期，适合提前锁定档期、当期按需分批派单。</p></div></div>
+      <div class="card"><div class="card__body"><span class="tag">量差走扩</span><div class="card__title" style="margin-top:10px">区域机会出现</div><p class="card__desc">跨区量差覆盖上门交通与等待成本后，才值得调配；否则就近派单更划算。</p></div></div>
+    </div>
+    <div class="pill-row reveal" style="margin-top:20px"><span class="pill">灯具 当期−参照 +42</span><span class="pill">卫浴 当期−参照 +28</span><span class="pill">智锁 当期−参照 −16</span><span class="pill">口径：同品类 / 按已完工单统计</span></div>
+  </div>
+</section>
+
+<section class="sec sec--dark" data-market-module="volume">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker kicker--light">Volume &amp; Inventory</span><h2 class="h2">工单量与待派<em>同屏对照</em></h2><p class="lead lead--light">柱为演示完工单量，线为待派单积压；放量降积压与缩量升积压，对应的时效含义完全不同。</p></div>
+      <div class="chart-switch" id="volSwitch"><button type="button" data-vol="w12" class="on">近 12 周</button><button type="button" data-vol="m6">近 6 月</button></div>
+    </div>
+    <div class="card card--dark reveal" style="padding:26px">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px">
+        <span class="badge badge--dark"><i style="display:inline-block;width:14px;height:10px;background:#6E8BB5;margin-right:6px"></i>完工单量</span>
+        <span class="badge badge--dark"><i style="display:inline-block;width:16px;height:3px;background:#FFB25A;margin-right:6px"></i>待派单积压</span>
+        <span class="badge badge--dark" id="volRange">区间：W36 – W47</span>
+      </div>
+      <svg id="volChart" viewBox="0 0 720 220" style="width:100%;height:230px;display:block" role="img" aria-label="工单量与待派积压组合示意图"></svg>
+      <div class="grid grid--3" style="gap:14px;margin-top:18px">
+        <div class="stat stat--dark"><span style="font-size:12px;color:var(--light-2)">区间完工合计</span><b id="volTotal">—</b><span style="font-size:12px;color:var(--light-2)">单 · 演示口径</span></div>
+        <div class="stat stat--dark"><span style="font-size:12px;color:var(--light-2)">期末待派</span><b id="volStock">—</b><span style="font-size:12px;color:var(--light-2)">千单 · 样本区域</span></div>
+        <div class="stat stat--dark"><span style="font-size:12px;color:var(--light-2)">平均完工时效</span><b id="volTurn">—</b><span style="font-size:12px;color:var(--light-2)">天 · 按近 4 期均值</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-market-module="cost">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Cost Pass-Through</span><h2 class="h2">从派单到完工的<em>成本传导</em></h2><p class="lead">一口价不是凭空出来的：师傅劳务、上门交通、辅料耗材与平台保障成本层层叠加，才落到服务报价。</p></div>
+      <span class="badge">简化演示模型 · 非成本核算依据</span>
+    </div>
+    <div class="cost-chain reveal">
+      <div class="cost-node"><small>人力 · 师傅劳务</small><b>¥780</b><small>单 / 认证师傅口径</small></div>
+      <div class="cost-node"><small>履约 · 上门交通</small><b>¥1,980</b><small>单 / 含往返里程</small></div>
+      <div class="cost-node"><small>耗材 · 安装辅料</small><b>¥3,018</b><small>单 / 折算成本</small></div>
+      <div class="cost-node"><small>保障 · 平台质保</small><b>¥260</b><small>单 / 含质保与客服</small></div>
+      <div class="cost-node"><small>服务 · 灯具安装</small><b>¥3,706</b><small>单 / 全国演示均价</small></div>
+    </div>
+    <div class="grid grid--2" style="gap:36px;align-items:center;margin-top:28px">
+      <div class="reveal">
+        <span class="kicker">Margin Simulator</span>
+        <h2 class="h2" style="font-size:30px">改两项成本，<em>看单均毛利</em></h2>
+        <p class="lead">按 1.6 份师傅劳务 + 0.5 份上门交通 + 固定辅料与保障费用估算。调整数值即时重算，用来演示成本传导的敏感度。</p>
+        <div class="form-grid" style="margin-top:20px">
+          <div class="field"><label for="mOre">师傅劳务（元/单）</label><input id="mOre" type="number" value="780" min="300" max="1600" step="10"></div>
+          <div class="field"><label for="mCoke">上门交通（元/单）</label><input id="mCoke" type="number" value="1980" min="800" max="3600" step="20"></div>
+          <div class="field field--full" style="padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)">
+            <span style="font-size:13px;color:var(--text-2)">灯具安装单均毛利（演示）</span>
+            <div class="m-out" id="mOut">—</div>
+            <span style="font-size:12px;color:var(--text-3)" id="mNote">售价固定 ¥3,706 / 单</span>
+          </div>
+        </div>
+      </div>
+      <div class="photo-frame reveal" style="height:300px"><img src="images/u25.webp?sharecode=SGVWZHKW5V" alt="工程师在设备前检测" loading="lazy" onerror="imgFallback(this)"><span class="photo-veil"></span><span class="photo-caption">服务成本与质检口径（演示）</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" data-market-module="heat">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Regional Heatmap</span><h2 class="h2">六大区域 × 六大品类<em>需求热力</em></h2><p class="lead">同一周里，不同区域、不同品类的需求方向并不一致。红为上行、绿为回落，色深表示幅度更大；悬停可看参考工单量。</p></div>
+      <span class="badge">演示数据 · 单位：单 / 周</span>
+    </div>
+    <div class="tbl-wrap reveal"><table class="heat" id="heatTable"><thead id="heatHead"></thead><tbody id="heatBody"></tbody></table></div>
+    <div class="pill-row reveal" style="margin-top:16px"><span class="pill">红 = 需求上行</span><span class="pill">绿 = 需求回落</span><span class="pill">色深 = 幅度大</span><span class="pill">悬停查看工单量</span></div>
+  </div>
+</section>
+
+<section class="sec" data-market-module="volatility">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Volatility &amp; Correlation</span><h2 class="h2">时效波动与<em>品类相关性</em></h2><p class="lead">排班周期该定多长、多品类用工能不能互补，先看波动与相关，而不是只看单点工单量。</p></div>
+      <a class="btn btn--line" href="service.html?sharecode=SGVWZHKW5V">查看排班服务 →</a>
+    </div>
+    <div class="grid grid--2" style="gap:28px;align-items:start">
+      <div class="card reveal"><div class="card__body">
+        <span class="tag">近 60 日时效波动率</span>
+        <div id="volBars" style="display:grid;gap:12px;margin-top:18px"></div>
+        <p class="card__desc" style="margin-top:16px">波动率越高，长周期排班的时效偏离风险越大；演示值按日工单量标准差年化。</p>
+      </div></div>
+      <div class="card reveal"><div class="card__body">
+        <span class="tag">品类相关系数矩阵</span>
+        <div style="overflow-x:auto;margin-top:18px"><div class="corr" id="corrGrid"></div></div>
+        <p class="card__desc" style="margin-top:16px">越接近 1 表示同增同减越明显，多品类组合时错峰效果越弱。对角为品类自身。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" data-market-module="calendar">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Release Calendar &amp; Dictionary</span><h2 class="h2">数据什么时候来，<em>每个字段怎么算</em></h2><p class="lead">把发布节奏与字段口径摊开写，运营数据才有可复核的时间基准。</p></div>
+      <span class="badge">每周循环 · 演示节奏</span>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>发布日</th><th>数据项</th><th>统计口径</th><th>发布时间</th><th>主要影响品类</th><th>演示关注度</th></tr></thead>
+        <tbody>
+          <tr><td><b>周一</b></td><td>待派单积压周报</td><td>认证服务商昨收时点待派量</td><td>09:30</td><td>灯具 / 卫浴</td><td class="up">高</td></tr>
+          <tr><td><b>周二</b></td><td>区域工单量差快报</td><td>同品类 / 同口径周期</td><td>10:00</td><td>全品类</td><td>中</td></tr>
+          <tr><td><b>周三</b></td><td>师傅排班与培训</td><td>认证师傅可服务档期汇总</td><td>11:00</td><td>家具 / 智能锁</td><td class="up">高</td></tr>
+          <tr><td><b>周四</b></td><td>完工单与节点回写</td><td>平台演示服务样本</td><td>15:30</td><td>全品类</td><td>中</td></tr>
+          <tr><td><b>周五</b></td><td>成本传导与量差</td><td>师傅劳务与上门交通折算</td><td>16:00</td><td>安装 / 配送</td><td class="up">高</td></tr>
+          <tr><td><b>周六</b></td><td>周度研判汇总</td><td>以上五项合并复盘</td><td>10:00</td><td>全品类</td><td>中</td></tr>
+          <tr><td><b>周日</b></td><td>数据字典维护</td><td>字段 / 口径 / 频率</td><td>不发布</td><td>—</td><td>低</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap reveal" style="margin-top:20px">
+      <table>
+        <thead><tr><th>字段</th><th>定义</th><th>频率</th><th>来源口径</th><th>异常值处理</th></tr></thead>
+        <tbody>
+          <tr><td><b>工单量</b></td><td>当日有效服务单加权统计</td><td>每 15 分钟</td><td>认证服务商上报</td><td>剔除偏离 3σ 样本</td></tr>
+          <tr><td><b>环比</b></td><td>当期工单量 − 上期工单量</td><td>每日</td><td>同品类同区域</td><td>品类变更则重置基准</td></tr>
+          <tr><td><b>近 7 日区间</b></td><td>近 7 日最高 / 最低有效工单量</td><td>每日</td><td>完工与派单合并</td><td>单笔不计入</td></tr>
+          <tr><td><b>量差</b></td><td>当期工单量 − 对比期工单量</td><td>每日</td><td>同口径周期对齐</td><td>周期切换处标注断点</td></tr>
+          <tr><td><b>可派单量</b></td><td>认证师傅可即时接单的档期量</td><td>每周一</td><td>派单系统快照</td><td>在途与预约单列</td></tr>
+          <tr><td><b>时效波动率</b></td><td>近 60 日工单量标准差 × √250</td><td>每周五</td><td>演示工单序列</td><td>缺失日不补齐</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight" data-market-module="views">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div><span class="kicker">Two-Sided View</span><h2 class="h2">同一组数据，<em>两种读法</em></h2><p class="lead">把增量与减量的依据并排放，比只给一个结论更接近真实的排班决策现场。</p></div>
+      <span class="badge">演示研判 · 不构成任何建议</span>
+    </div>
+    <div class="grid grid--2" style="gap:24px">
+      <div class="card reveal"><div class="card__body" style="border-top:3px solid var(--up)">
+        <span class="tag">增量依据</span>
+        <ul class="checklist" style="margin-top:16px">
+          <li>样本区域待派单连续三周回落，灯具安装消化速度高于季节均值</li>
+          <li>华东家具安装完工单环比放大，当期量差走扩至 +44</li>
+          <li>培训排期覆盖两批智能锁师傅，短期可服务弹性趋紧</li>
+          <li>品牌商家促销排期前置，预约安装询单量上升（演示口径）</li>
+        </ul>
+      </div></div>
+      <div class="card reveal"><div class="card__body" style="border-top:3px solid var(--down)">
+        <span class="tag">减量依据</span>
+        <ul class="checklist" style="margin-top:16px">
+          <li>窗帘与晾衣架参照期量高，反映旺季预期但当期需求偏弱</li>
+          <li>卫浴维修与灯具维修周波动扩大，完工单却未同步放大</li>
+          <li>师傅劳务报价回落，成本支撑边际转弱</li>
+          <li>跨区量差尚未覆盖上门交通，师傅调配难以形成增量</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="grid grid--3" data-stagger style="margin-top:20px">
+      <div class="logo-chip"><b>观察点 01</b><p class="card__desc">待派积压消化能否延续到下一个发布周</p></div>
+      <div class="logo-chip"><b>观察点 02</b><p class="card__desc">量差走扩时完工单是否跟量</p></div>
+      <div class="logo-chip"><b>观察点 03</b><p class="card__desc">劳务成本回落会不会传到服务报价</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded',fn); }
+ready(function(){
+  /* ---- 盘面速览：数据驱动 + 搜索 / 品类 / 列头排序 ---- */
+  var QB=[
+    ['灯具安装 · 吸顶灯','安装','华北',3516,28,0.80,3488,3542,12840,'0,20 10,18 20,19 30,14 40,15 50,10 60,11 70,6 80,4'],
+    ['卫浴安装 · 花洒套装','安装','环渤海',3628,-43,-1.18,3604,3672,7410,'0,5 10,7 20,6 30,11 40,10 50,15 60,14 70,19 80,21'],
+    ['家具安装 · 衣柜','安装','华东',3842,48,1.26,3790,3866,18620,'0,21 10,19 20,17 30,18 40,13 50,12 60,9 70,8 80,4'],
+    ['智能锁 · 指纹锁','安装','沿江',3968,21,0.52,3940,3992,5240,'0,17 10,18 20,15 30,16 40,13 50,14 60,11 70,10 80,8'],
+    ['晾衣架 · 手摇款','安装','华南',4142,-38,-0.91,4120,4188,6180,'0,7 10,9 20,8 30,12 40,11 50,15 60,14 70,18 80,20'],
+    ['窗帘安装 · 双轨','安装','华中',3704,12,0.31,3686,3728,3920,'0,16 10,14 20,15 30,13 40,14 50,11 60,12 70,9 80,9'],
+    ['旧家具拆旧 · 衣柜拆移','拆旧','华北',3812,-9,-0.24,3796,3836,2860,'0,10 10,11 20,9 30,12 40,11 50,13 60,12 70,14 80,15'],
+    ['家具维修 · 柜门五金','维修','西南',4618,-31,-0.67,4590,4652,3140,'0,8 10,10 20,9 30,12 40,11 50,14 60,13 70,16 80,17'],
+    ['卫浴维修 · 龙头阀芯','维修','华北',3906,17,0.44,3884,3932,4280,'0,15 10,16 20,14 30,13 40,12 50,11 60,10 70,8 80,7'],
+    ['灯具维修 · 驱动电源','维修','华东',4286,-18,-0.42,4262,4318,5360,'0,9 10,8 20,10 30,9 40,12 50,11 60,13 70,14 80,15'],
+    ['送装一体 · 大件配送','配送','华南',5112,34,0.67,5074,5138,2410,'0,18 10,16 20,17 30,14 40,15 50,11 60,12 70,8 80,7'],
+    ['上门测量 · 全屋量尺','测量','华东',6240,-26,-0.41,6212,6272,1680,'0,8 10,9 20,11 30,10 40,12 50,11 60,14 70,13 80,15']
+  ];
+  var body=document.getElementById('qbBody'), sum=document.getElementById('qbSum');
+  var search=document.getElementById('qbSearch'), cat=document.getElementById('qbCat');
+  var sortKey=3, sortDir=-1;
+  function fmt(n){ return n.toLocaleString('zh-CN'); }
+  function visibleRows(){
+    var q=(search.value||'').trim().toLowerCase(), c=cat.value||'';
+    return QB.filter(function(r){ return (!c||r[1]===c) && (!q||(r[0]+r[1]+r[2]).toLowerCase().indexOf(q)>=0); });
+  }
+  function render(){
+    var rows=visibleRows().sort(function(a,b){
+      var x=a[sortKey], y=b[sortKey];
+      return (typeof x==='number' ? x-y : String(x).localeCompare(String(y),'zh-CN'))*sortDir;
+    });
+    body.innerHTML=rows.map(function(r){
+      var cls=r[4]>=0?'up':'down', sign=r[4]>=0?'+':'−', pct=r[4]>=0?'+':'−';
+      var col=r[4]>=0?'#D93A3F':'#128A4C';
+      return '<tr><td><b>'+r[0]+'</b></td><td>'+r[2]+'</td><td>'+fmt(r[3])+'</td>'
+        +'<td class="'+cls+'">'+sign+Math.abs(r[4])+'</td><td class="'+cls+'">'+pct+Math.abs(r[5]).toFixed(2)+'%</td>'
+        +'<td>'+fmt(r[6])+' – '+fmt(r[7])+'</td><td>'+fmt(r[8])+'</td>'
+        +'<td><svg class="qb-spark" viewBox="0 0 80 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+r[9]+'" fill="none" stroke="'+col+'" stroke-width="2"/></svg></td></tr>';
+    }).join('') || '<tr><td colspan="8" class="qb-empty">没有匹配的品类，试试重置筛选</td></tr>';
+    var ups=rows.filter(function(r){return r[4]>0;}).length, downs=rows.filter(function(r){return r[4]<0;}).length;
+    var avg=rows.length?rows.reduce(function(s,r){return s+r[5];},0)/rows.length:0;
+    sum.innerHTML='<span>共 <b>'+rows.length+'</b> 个服务项</span><span>增量 <b class="up">'+ups+'</b></span>'
+      +'<span>减量 <b class="down">'+downs+'</b></span><span>平均环比 <b class="'+(avg>=0?'up':'down')+'">'+(avg>=0?'+':'−')+Math.abs(avg).toFixed(2)+'%</b></span>';
+  }
+  if(body){
+    render();
+    search.addEventListener('input',render);
+    cat.addEventListener('change',render);
+    document.getElementById('qbReset').addEventListener('click',function(){ search.value='';cat.value='';sortKey=3;sortDir=-1;render(); });
+    document.querySelectorAll('#qbTable th[data-sort]').forEach(function(th){
+      th.addEventListener('click',function(){
+        var k=+th.getAttribute('data-sort');
+        sortDir = (k===sortKey) ? -sortDir : -1;
+        sortKey=k; render();
+      });
+    });
+  }
+
+  /* ---- 工单量与待派组合图：周期切换重绘 ---- */
+  var VOL={
+    w12:{range:'W36 – W47',bars:[62,70,58,84,76,92,88,104,96,118,110,126],line:[7.8,7.6,7.4,7.2,7.1,6.8,6.7,6.4,6.3,6.0,5.9,5.6],turn:'11.4'},
+    m6:{range:'M05 – M10',bars:[54,60,72,66,80,88,82,96,104,112,108,126],line:[8.6,8.3,8.1,7.9,7.6,7.4,7.1,6.9,6.5,6.2,5.9,5.6],turn:'12.8'}
+  };
+  var chart=document.getElementById('volChart');
+  function drawVol(k){
+    if(!chart) return;
+    var d=VOL[k], s='<g stroke="rgba(255,255,255,.09)" stroke-width="1"><path d="M0 40H720M0 90H720M0 140H720M0 190H720"/></g>';
+    var mx=Math.max.apply(null,d.bars)*1.15;
+    d.bars.forEach(function(v,i){
+      var h=Math.round(v/mx*170), x=14+i*59;
+      s+='<rect x="'+x+'" y="'+(190-h)+'" width="30" height="'+h+'" rx="3" fill="#6E8BB5" opacity=".72"/>';
+    });
+    // 待派积压下降必须画成下行曲线：v 越大越靠上，避免与「放量降积压」的说明相反
+    function sy(v){ return Math.round(45+(9-v)*34); }
+    var pts=d.line.map(function(v,i){ return (29+i*59)+','+sy(v); }).join(' ');
+    s+='<polyline points="'+pts+'" fill="none" stroke="#FFB25A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    d.line.forEach(function(v,i){ s+='<circle cx="'+(29+i*59)+'" cy="'+sy(v)+'" r="3.5" fill="#FFB25A"/>'; });
+    s+='<g fill="#8A96AA" font-size="11"><text x="8" y="216">'+d.range+'</text><text x="620" y="216">柱：完工单　线：待派积压（千单）</text></g>';
+    chart.innerHTML=s;
+    document.getElementById('volRange').textContent='区间：'+d.range;
+    document.getElementById('volTotal').textContent=fmt(d.bars.reduce(function(a,b){return a+b;},0)*120);
+    document.getElementById('volStock').textContent=d.line[d.line.length-1].toFixed(1);
+    document.getElementById('volTurn').textContent=d.turn;
+  }
+  var vsw=document.getElementById('volSwitch');
+  if(vsw){
+    drawVol('w12');
+    vsw.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-vol]'); if(!b) return;
+      vsw.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+      drawVol(b.getAttribute('data-vol'));
+    });
+  }
+
+  /* ---- 成本传导：单均毛利实时测算 ---- */
+  var ore=document.getElementById('mOre'), coke=document.getElementById('mCoke'), out=document.getElementById('mOut');
+  function calcMargin(){
+    if(!out) return;
+    var cost=1.6*(+ore.value||0)+0.5*(+coke.value||0)+780+260;
+    var profit=3706-cost, rate=profit/3706*100;
+    out.textContent=(profit>=0?'¥':'−¥')+fmt(Math.abs(Math.round(profit)))+' / 单';
+    out.style.color=profit>=0?'var(--down)':'var(--up)';
+    document.getElementById('mNote').textContent='估算成本 ¥'+fmt(Math.round(cost))+' / 单 · 毛利率 '+(rate>=0?'+':'−')+Math.abs(rate).toFixed(1)+'%（售价固定 ¥3,706）';
+  }
+  if(ore){ ore.addEventListener('input',calcMargin); coke.addEventListener('input',calcMargin); calcMargin(); }
+
+  /* ---- 区域 × 品类热力矩阵 ---- */
+  var HVARS=['灯具安装','卫浴安装','家具安装','智能锁','晾衣架','窗帘安装'];
+  var HREG=['华东 · 上海','华北 · 北京','华中 · 武汉','华南 · 广州','西南 · 成都','东北 · 沈阳'];
+  var HP=[[1.2,0.9,0.4,0.6,-0.3,-0.4],[0.8,1.3,-0.2,0.3,-0.7,-0.5],[0.6,0.4,0.9,1.1,0.2,0.3],[1.0,0.7,-0.9,0.5,0.4,-0.2],[-0.4,0.3,0.2,-0.6,1.3,0.8],[0.3,-0.5,0.6,0.2,-0.3,0.5]];
+  var HV=[[3706,3912,4286,3978,5140,4712],[3652,3842,4142,3906,5008,4620],[3728,3898,4210,3978,5076,4684],[3742,3968,4142,4012,5186,4712],[3688,3884,4246,3940,5140,4690],[3664,3884,4188,3932,4986,4658]];
+  var hh=document.getElementById('heatHead'), hb=document.getElementById('heatBody');
+  if(hh){
+    hh.innerHTML='<tr><th>区域 / 品类</th>'+HVARS.map(function(v){return '<th>'+v+'</th>';}).join('')+'</tr>';
+    hb.innerHTML=HREG.map(function(r,i){
+      return '<tr><td><b>'+r+'</b></td>'+HP[i].map(function(p,j){
+        var a=Math.min(.10+Math.abs(p)*.26,.42), bg=p>=0?'rgba(217,58,63,'+a+')':'rgba(18,138,76,'+a+')';
+        return '<td style="background:'+bg+'" title="'+r+' · '+HVARS[j]+' 参考工单量 '+fmt(HV[i][j])+' 单/周"><b>'+(p>=0?'+':'−')+Math.abs(p).toFixed(1)+'%</b></td>';
+      }).join('')+'</tr>';
+    }).join('');
+  }
+
+  /* ---- 波动率横条 ---- */
+  var VOLS=[['窗帘安装',22.4],['灯具安装',18.6],['卫浴安装',16.2],['家具安装',14.8],['智能锁',12.1],['晾衣架',10.6]];
+  var vb=document.getElementById('volBars');
+  if(vb) vb.innerHTML=VOLS.map(function(r){
+    return '<div class="vol-row"><span>'+r[0]+'</span><div class="bar"><i style="width:'+Math.round(r[1]/25*100)+'%;background:'+(r[1]>18?'var(--up)':'var(--accent)')+'"></i></div><b>'+r[1].toFixed(1)+'%</b></div>';
+  }).join('');
+
+  /* ---- 相关性矩阵 ---- */
+  var CN=['灯具','卫浴','家具','智锁','晾衣'];
+  var CM=[[1,.86,.62,.78,.41],[.86,1,.71,.83,.46],[.62,.71,1,.58,.33],[.78,.83,.58,1,.39],[.41,.46,.33,.39,1]];
+  var cg=document.getElementById('corrGrid');
+  if(cg){
+    var s='<span class="corr--h"></span>'+CN.map(function(n){return '<span class="corr--h">'+n+'</span>';}).join('');
+    CM.forEach(function(row,i){
+      s+='<span class="corr--h">'+CN[i]+'</span>'+row.map(function(v,j){
+        var a=(v===1)?.30:Math.min(.08+v*.28,.36);
+        return '<span style="background:rgba(242,107,33,'+a.toFixed(2)+')" title="'+CN[i]+' × '+CN[j]+' 相关系数 '+v.toFixed(2)+'">'+v.toFixed(2)+'</span>';
+      }).join('');
+    });
+    cg.innerHTML=s;
+  }
+});
+})();
+</script>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="brand" style="margin-bottom:16px">
+          <svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="匠联到家 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M10 21L24 11.5L38 21" fill="none" stroke="#F7FAFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 20.5V36H34V20.5" fill="none" stroke="#F7FAFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M21 36V27.5H27V36" fill="#9FB0C9"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg>
+          <span class="brand__word"><span class="brand__name">匠联到家</span><span class="brand__en">HOME SERVICE PLATFORM</span></span>
+        </div>
+        <p class="footer__about">让每一次安装维修，都有确定的品质与保障。本页面为展示原型，全部企业信息、数据、案例均为演示虚构，不构成任何真实商业背书。</p>
+        <div class="city-cloud"><span>济南</span><span>唐山</span><span>上海</span><span>无锡</span><span>武汉</span><span>成都</span></div>
+      </div>
+      <div>
+        <div class="footer__title">功能楼层</div>
+        <div class="footer__links">          <a href="index.html?sharecode=SGVWZHKW5V">首页</a>
+          <a href="trade.html?sharecode=SGVWZHKW5V">1F 服务品类</a>
+          <a href="market.html?sharecode=SGVWZHKW5V">2F 服务数据中心</a>
+          <a href="service.html?sharecode=SGVWZHKW5V">3F 履约服务</a>
+          <a href="join.html?sharecode=SGVWZHKW5V">4F 商家入驻</a>
+          <a href="about.html?sharecode=SGVWZHKW5V">5F 关于平台</a>
+          <a href="finance.html?sharecode=SGVWZHKW5V">6F 师傅入驻</a>
+          <a href="receipt.html?sharecode=SGVWZHKW5V">7F 服务工单</a>
+          <a href="logistics.html?sharecode=SGVWZHKW5V">8F 配送网络</a></div>
+      </div>
+      <div>
+        <div class="footer__title">平台服务</div>
+        <div class="footer__links">
+          <a href="trade.html?sharecode=SGVWZHKW5V">资源挂牌</a><a href="market.html?sharecode=SGVWZHKW5V">价格指数</a>
+          <a href="service.html?sharecode=SGVWZHKW5V">仓储与物流</a><a href="service.html?sharecode=SGVWZHKW5V">质检与金融</a><a href="join.html?sharecode=SGVWZHKW5V">商家入驻</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">联系我们</div>
+        <div class="footer__links">
+          <a href="about.html?sharecode=SGVWZHKW5V">平台介绍</a><a href="about.html?sharecode=SGVWZHKW5V">合规资质</a>
+          <a href="about.html?sharecode=SGVWZHKW5V">客户案例</a><a href="about.html?sharecode=SGVWZHKW5V#contact">联系表单</a>
+          <span>400-000-0000（演示号码）</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 匠联到家（郑州）信息服务有限公司（演示虚构主体）</span>
+      <span>豫ICP备2026000000号-1（演示占位） · 演示原型，非真实备案</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 真实行业照片库：由 build_floor_site.py 从 assets/imagery-manifest.json 注入，禁止手写外链 */
+var PHOTOS = {
+  "p02": {
+    "base": "images/p02.webp",
+    "subject": "苹果园枝头成熟果实"
+  },
+  "p03": {
+    "base": "images/p03.webp",
+    "subject": "红苹果堆叠特写"
+  },
+  "p04": {
+    "base": "images/p04.webp",
+    "subject": "水产市场鲜鱼摊位"
+  },
+  "p05": {
+    "base": "images/p05.webp",
+    "subject": "猪舍内的生猪"
+  },
+  "p07": {
+    "base": "images/p07.webp",
+    "subject": "牧场草地上的仔猪"
+  },
+  "p08": {
+    "base": "images/p08.webp",
+    "subject": "奶牛养殖场"
+  },
+  "p09": {
+    "base": "images/p09.webp",
+    "subject": "冷冻展示柜 / 冷柜"
+  },
+  "p10": {
+    "base": "images/p10.webp",
+    "subject": "高架仓库货架通道"
+  },
+  "p11": {
+    "base": "images/p11.webp",
+    "subject": "仓库装卸月台与叉车"
+  },
+  "p12": {
+    "base": "images/p12.webp",
+    "subject": "仓库工人搬运托盘"
+  },
+  "p13": {
+    "base": "images/p13.webp",
+    "subject": "仓储作业区全景"
+  },
+  "p14": {
+    "base": "images/p14.webp",
+    "subject": "渔网与蟹 / 渔港作业"
+  },
+  "p15": {
+    "base": "images/p15.webp",
+    "subject": "海上养殖鱼排俯拍"
+  },
+  "p16": {
+    "base": "images/p16.webp",
+    "subject": "集装箱货轮与港口岸桥全景"
+  },
+  "u01": {
+    "base": "images/u01.webp",
+    "subject": "钢结构施工现场俯拍，橙色工装工人"
+  },
+  "u03": {
+    "base": "images/u03.webp",
+    "subject": "集装箱货轮靠泊 + 岸桥"
+  },
+  "u04": {
+    "base": "images/u04.webp",
+    "subject": "集装箱堆场俯拍"
+  },
+  "u06": {
+    "base": "images/u06.webp",
+    "subject": "工厂自动化产线 / 输送设备"
+  },
+  "u07": {
+    "base": "images/u07.webp",
+    "subject": "大豆 / 谷物颗粒特写"
+  },
+  "u08": {
+    "base": "images/u08.webp",
+    "subject": "玉米幼苗与农田"
+  },
+  "u09": {
+    "base": "images/u09.webp",
+    "subject": "手在土壤中移栽幼苗"
+  },
+  "u10": {
+    "base": "images/u10.webp",
+    "subject": "夕阳下的高压输电线路"
+  },
+  "u11": {
+    "base": "images/u11.webp",
+    "subject": "日落时分的风力发电场"
+  },
+  "u12": {
+    "base": "images/u12.webp",
+    "subject": "工业管道与设备全景（通用工程场景）"
+  },
+  "u15": {
+    "base": "images/u15.webp",
+    "subject": "公路重型卡车正面"
+  },
+  "u18": {
+    "base": "images/u18.webp",
+    "subject": "育苗盆中的幼苗俯拍"
+  },
+  "u19": {
+    "base": "images/u19.webp",
+    "subject": "太阳能光伏板与蓝天"
+  },
+  "u20": {
+    "base": "images/u20.webp",
+    "subject": "光伏阵列俯拍"
+  },
+  "u21": {
+    "base": "images/u21.webp",
+    "subject": "矿石 / 碎石特写"
+  },
+  "u24": {
+    "base": "images/u24.webp",
+    "subject": "现代企业办公 / 会议空间"
+  },
+  "u25": {
+    "base": "images/u25.webp",
+    "subject": "工程师在设备前检测"
+  },
+  "u27": {
+    "base": "images/u27.webp",
+    "subject": "绿色田野 / 规模化种植"
+  },
+  "u28": {
+    "base": "images/u28.webp",
+    "subject": "山间公路与运输车辆"
+  },
+  "u29": {
+    "base": "images/u29.webp",
+    "subject": "深色科技光轨纹理（数据区背景）"
+  },
+  "u30": {
+    "base": "images/u30.webp",
+    "subject": "暗调作业现场光效（通用场景）"
+  },
+  "u31": {
+    "base": "images/u31.webp",
+    "subject": "俯拍办公桌与协作场景"
+  },
+  "u32": {
+    "base": "images/u32.webp",
+    "subject": "成熟麦田 / 麦穗特写"
+  }
+};
+function imgUrl(base,w){
+  if(!base) return '';
+  return /^https?:/i.test(base) ? base + (base.indexOf('?')>=0?'&':'?') + 'w=' + w : base;
+}
+function imgFallback(el){
+  var box = el.closest ? el.closest('.photo-frame, .floor-card, .cta-band, .floor-hero__media, .home-hero__media') : null;
+  if(!box && el.parentNode && el.parentNode.classList) box = el.parentNode;
+  if(box && box.classList) box.classList.add('img-fallback');
+  el.style.display='none';
+  el.removeAttribute('onerror');
+}
+function showToast(msg,type){
+  var t=document.getElementById('toast'); if(!t) return;
+  var fg = type === 'warning' ? '#3A2600' : '#FFFFFF';
+  t.style.background = type === 'warning' ? '#FFC757' : '#1B2A42';
+  t.style.color = fg;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce) document.documentElement.classList.add('fx-anim');
+function initReveal(){
+  var nodes = document.querySelectorAll('.reveal, [data-stagger]');
+  if(reduce || !('IntersectionObserver' in window)){
+    nodes.forEach(function(n){ n.classList.add('in'); });
+    document.querySelectorAll('[data-stagger]>*').forEach(function(c){ c.classList.add('in'); });
+    document.querySelectorAll('[data-count]').forEach(function(c){ c.textContent = c.getAttribute('data-count'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if(e.target.hasAttribute('data-stagger')){
+        Array.prototype.forEach.call(e.target.children,function(c,i){
+          setTimeout(function(){ c.classList.add('in'); }, i*90);
+        });
+      }
+      e.target.querySelectorAll('[data-count]').forEach(function(c){ countUp(c); });
+      io.unobserve(e.target);
+    });
+  },{threshold:.12});
+  nodes.forEach(function(n){ io.observe(n); });
+}
+function countUp(el){
+  if(el._done) return; el._done=true;
+  var target = parseFloat(el.getAttribute('data-count').replace(/,/g,''));
+  var dec = (el.getAttribute('data-count').split('.')[1]||'').length;
+  var start = performance.now(), dur = 1200;
+  function step(now){
+    var p = Math.min((now-start)/dur,1), v = target*(1-Math.pow(1-p,3));
+    el.textContent = v.toLocaleString('zh-CN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function initNav(){
+  var nav=document.getElementById('nav'), burger=document.getElementById('navBurger'), menu=document.getElementById('navMenu');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY>40); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(burger) burger.addEventListener('click',function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  });
+  if(menu) menu.addEventListener('click',function(e){
+    if(e.target.closest('a')){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  });
+}
+function initWidgets(){
+  // 行情多周期切换：只切 class，不引第三方图表库
+  var sw = document.getElementById('periodSwitch');
+  if(sw) sw.addEventListener('click',function(e){
+    var b = e.target.closest('button[data-period]'); if(!b) return;
+    sw.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    var id = b.getAttribute('data-period');
+    document.querySelectorAll('.chart-pane').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-period')===id); });
+  });
+  // 供应链费用试算：纯演示口径，不产生任何真实报价
+  var tons = document.getElementById('calcTons'), km = document.getElementById('calcKm'), out = document.getElementById('calcOut');
+  function calc(){
+    if(!tons || !km || !out) return;
+    var t = Math.max(0, parseFloat(tons.value) || 0), k = Math.max(0, parseFloat(km.value) || 0);
+    var v = Math.round(t * 18 + k * t * 0.42 + 260);
+    out.textContent = '¥ ' + v.toLocaleString('zh-CN');
+  }
+  if(tons) tons.addEventListener('input',calc);
+  if(km) km.addEventListener('change',calc);
+  calc();
+  // 订阅类表单与询价按钮复用同一 toast，避免"按钮是死的"
+  document.querySelectorAll('.js-subscribe').forEach(function(form){
+    form.addEventListener('submit',function(e){ e.preventDefault(); showToast('登记已提交，感谢关注','success'); form.reset(); });
+  });
+}
+function initForms(){
+  document.querySelectorAll('.js-form').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name = form.querySelector('[name="company"]');
+      var label = name && name.value ? name.value : '您的';
+      showToast(label + ' 的申请已提交','success');
+      form.reset();
+    });
+  });
+  document.querySelectorAll('.js-inquiry').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      showToast('询价单已生成，客户经理将在演示流程中联系您','success');
+    });
+  });
+  var input=document.getElementById('resourceFilter');
+  var sel=document.getElementById('categoryFilter');
+  // 关键词与品类必须叠加生效：两个控件共用一次判定，避免后触发者覆盖前一个条件
+  function applyFilters(){
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var cat = sel ? sel.value : '';
+    document.querySelectorAll('#resourceTable tbody tr').forEach(function(tr){
+      var okText = !q || tr.textContent.toLowerCase().indexOf(q)>=0;
+      var okCat = !cat || tr.getAttribute('data-cat')===cat;
+      tr.style.display = (okText && okCat) ? '' : 'none';
+    });
+  }
+  if(input) input.addEventListener('input',applyFilters);
+  if(sel) sel.addEventListener('change',applyFilters);
+}
+/* 0.6.0 两种宽度风格：URL 参数 > localStorage > 构建默认值，切换后跨页记忆 */
+var WIDTH_MODES=['standard','wide'];
+function setWidth(mode,persist){
+  if(WIDTH_MODES.indexOf(mode)<0) mode='standard';
+  document.documentElement.setAttribute('data-width',mode);
+  document.querySelectorAll('#widthSwitch button[data-width-mode]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-width-mode')===mode?'true':'false');
+  });
+  if(persist){ try{ localStorage.setItem('b2bWidthMode',mode); }catch(e){} }
+}
+function initWidth(){
+  var q='',saved='';
+  try{ q=new URLSearchParams(location.search).get('width')||''; }catch(e){}
+  try{ saved=localStorage.getItem('b2bWidthMode')||''; }catch(e){}
+  setWidth(q||saved||'standard',false);
+  var sw=document.getElementById('widthSwitch');
+  if(sw) sw.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-width-mode]'); if(!b) return;
+    var m=b.getAttribute('data-width-mode');
+    setWidth(m,true);
+    try{ var u=new URL(location.href); u.searchParams.set('width',m); history.replaceState(null,'',u.toString()); }catch(err){}
+    showToast(m==='wide'?'已切换宽幅版（1680）':'已切换标准版（1200）');
+  });
+}
+initWidth(); initNav(); initReveal(); initWidgets(); initForms();
+</script>
+</body>
+</html>

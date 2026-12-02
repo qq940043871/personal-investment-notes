@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合作师傅 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style> body{background:#F5F6F8;} .card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f0f1f3;} </style>
+
+    <!-- Atelier 设计增强层 -->
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; --brand:#F26B21; }
+        html, body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { letter-spacing:-.02em; color:var(--ink); }
+        h1 { font-size:25px !important; font-weight:700 !important; }
+        h2 { font-size:16px !important; font-weight:700 !important; }
+        p.text-gray-500, p.text-sm { color:var(--mut) !important; }
+
+        .card {
+            border-radius:14px !important;
+            border:1px solid var(--line) !important;
+            box-shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 28px -20px rgba(16,24,40,.22) !important;
+            transition:box-shadow .22s ease, transform .22s ease !important;
+        }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05), 0 18px 36px -20px rgba(16,24,40,.28) !important; }
+
+        /* 统计卡图标：圆 → 柔和方角 */
+        .card .rounded-full.p-3 { border-radius:12px !important; }
+        .card h3 { font-size:27px !important; letter-spacing:-.035em; font-weight:700 !important; font-variant-numeric:tabular-nums; }
+
+        /* 表格 */
+        thead th {
+            background:#FAFBFC !important; font-size:10.5px !important; font-weight:600 !important;
+            text-transform:uppercase; letter-spacing:.07em; color:#667085 !important;
+            border-bottom:1px solid var(--line) !important; padding-top:13px !important; padding-bottom:13px !important;
+        }
+        tbody td { border-color:#F1F3F6 !important; font-size:13px !important; color:var(--ink2) !important; }
+        tbody tr { transition:background .15s ease; }
+        tbody tr:hover { background:#FFF9F5 !important; }
+
+        /* 筛选/输入 */
+        input, select { border-radius:9px !important; border-color:#E4E8ED !important; font-size:13px !important; background:#fff !important; }
+        input:focus, select:focus { border-color:#FDBA74 !important; box-shadow:0 0 0 3px rgba(242,107,33,.10) !important; outline:none !important; }
+
+        /* 主按钮 */
+        button[class*="bg-primary-500"] {
+            border-radius:9px !important; font-weight:600 !important;
+            background:linear-gradient(180deg,#F97E32,#EA5A0B) !important;
+            box-shadow:0 1px 2px rgba(217,83,14,.35), 0 6px 14px -6px rgba(217,83,14,.55) !important;
+        }
+        button[class*="bg-primary-500"]:hover { filter:brightness(.97); }
+
+        /* 状态徽章加圆点 */
+        span[class*="bg-green-100"]::before, span[class*="bg-yellow-100"]::before,
+        span[class*="bg-red-100"]::before, span[class*="bg-gray-100"]::before {
+            content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+            margin-right:5px; vertical-align:middle;
+        }
+        span[class*="bg-green-100"]::before { background:#10B981; }
+        span[class*="bg-yellow-100"]::before { background:#F59E0B; }
+        span[class*="bg-red-100"]::before { background:#EF4444; }
+        span[class*="bg-gray-100"]::before { background:#98A2B3; }
+
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:7px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    
+        /* 统计卡重排：图标在上 / 数字在下（:has 精确命中统计卡，不误伤详情信息卡） */
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center {
+            flex-direction:column !important; align-items:flex-start !important; gap:13px;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center > .ml-4 {
+            margin-left:0 !important; width:100%;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) h3 {
+            margin-top:3px !important;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) .p-3.rounded-full {
+            width:42px; height:42px; padding:0; display:flex; align-items:center; justify-content:center;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+        }
+</style>
+</head>
+<body class="p-6">
+    <!-- 标题栏 -->
+    <div class="flex flex-wrap items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">合作师傅</h1>
+            <p class="text-sm text-gray-500 mt-1">皓轩家居旗舰店 · 店铺编码 S-2021-0437 · 截至 2026年11月26日</p>
+        </div>
+        <button onclick="toast('师傅招募海报已生成，可分享至工程师傅社群查看申请进度')" class="px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md shadow-sm mt-3 sm:mt-0"><i class="fas fa-user-plus mr-1.5"></i>招募师傅</button>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary-50 text-primary-600"><i class="fas fa-users text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">合作师傅</p>
+                    <h3 class="text-2xl font-bold text-gray-800">36</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">覆盖上海 16 个区</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-50 text-green-600"><i class="fas fa-circle-check text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">可接单</p>
+                    <h3 class="text-2xl font-bold text-gray-800">21</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">平均响应 <span class="text-green-600 font-medium">18 分钟</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-50 text-yellow-600"><i class="fas fa-screwdriver-wrench text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">履约中</p>
+                    <h3 class="text-2xl font-bold text-gray-800">12</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">今日上门 <span class="text-gray-600 font-medium">8 人</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary-50 text-primary-600"><i class="fas fa-user-plus text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">本月新增</p>
+                    <h3 class="text-2xl font-bold text-gray-800">3</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">较上月 <span class="text-green-600 font-medium">+1 人</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="card p-4 mb-5 flex flex-wrap items-center gap-3">
+        <div class="relative">
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input id="kw" type="text" placeholder="搜索师傅姓名或主技能" oninput="render()" class="pl-9 pr-3 py-2 border border-gray-200 rounded-md text-sm w-56 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+        </div>
+        <select id="statusFilter" onchange="render()" class="py-2 pl-3 pr-8 border border-gray-200 rounded-md text-sm text-gray-600 bg-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+            <option value="">全部状态</option>
+            <option value="可接单">可接单</option>
+            <option value="履约中">履约中</option>
+            <option value="休息中">休息中</option>
+            <option value="已停用">已停用</option>
+        </select>
+        <select id="levelFilter" onchange="render()" class="py-2 pl-3 pr-8 border border-gray-200 rounded-md text-sm text-gray-600 bg-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+            <option value="">全部等级</option>
+            <option value="钻石">钻石</option>
+            <option value="金牌">金牌</option>
+            <option value="银牌">银牌</option>
+            <option value="铜牌">铜牌</option>
+        </select>
+        <button onclick="resetFilter()" class="px-3 py-2 text-sm text-gray-500 hover:text-primary-600 border border-gray-200 rounded-md hover:border-primary-200 transition-colors"><i class="fas fa-rotate-right mr-1"></i>重置</button>
+        <span class="ml-auto text-xs text-gray-400">合作师傅档案 · 当前展示 12 位</span>
+    </div>
+
+    <!-- 师傅表格 -->
+    <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[1080px]">
+                <thead class="bg-gray-50 text-gray-500 text-xs">
+                    <tr>
+                        <th class="text-left font-medium px-5 py-3">师傅</th>
+                        <th class="text-left font-medium px-4 py-3">主技能</th>
+                        <th class="text-left font-medium px-4 py-3">等级</th>
+                        <th class="text-left font-medium px-4 py-3">当前状态</th>
+                        <th class="text-right font-medium px-4 py-3">累计单数</th>
+                        <th class="text-left font-medium px-4 py-3">评分</th>
+                        <th class="text-right font-medium px-4 py-3">本月接单</th>
+                        <th class="text-left font-medium px-4 py-3">联系电话</th>
+                        <th class="text-left font-medium px-5 py-3">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="techRows" class="divide-y divide-gray-100"></tbody>
+            </table>
+        </div>
+        <div class="px-5 py-3 border-t border-gray-100 flex items-center justify-between">
+            <span id="pageInfo" class="text-xs text-gray-500">显示第 1 到 12 条，共 36 条</span>
+            <div class="flex items-center space-x-2">
+                <button onclick="toast('当前已是第一页')" class="px-3 py-1.5 text-xs border border-gray-200 rounded-md text-gray-500 hover:border-primary-200 hover:text-primary-600">上一页</button>
+                <button onclick="toast('当前已展示全部合作师傅记录')" class="px-3 py-1.5 text-xs border border-gray-200 rounded-md text-gray-500 hover:border-primary-200 hover:text-primary-600">下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-gray-800 text-white text-sm px-5 py-3 rounded-lg shadow-lg"><i class="fas fa-circle-info mr-2 text-primary-300"></i><span id="toastText"></span></div>
+
+    <script>
+        function toast(msg) {
+            document.getElementById('toastText').textContent = msg;
+            document.getElementById('toast').classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(function () { document.getElementById('toast').classList.add('hidden'); }, 2800);
+        }
+        function resetFilter() {
+            document.getElementById('kw').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('levelFilter').value = '';
+            render();
+            toast('筛选条件已重置，已恢复全部师傅');
+        }
+        function techAction(act, name) {
+            const tips = {
+                '查看档期': name + ' 本周档期已打开，可查看每日可预约时段',
+                '派单': '已为 ' + name + ' 创建派单草稿，请前往工单页确认服务项目',
+                '停用': name + ' 已提交停用申请，确认后将停止接收新工单'
+            };
+            toast(tips[act]);
+        }
+
+        // 本页数据
+        const technicians = [
+            { name:'陈立群', skill:'水电安装', level:'钻石', status:'可接单', orders:1284, score:4.98, month:22, phone:'138****1206' },
+            { name:'周凯',   skill:'家具安装', level:'金牌', status:'履约中', orders:986,  score:4.95, month:19, phone:'139****3382' },
+            { name:'吴桂芳', skill:'家电清洗', level:'金牌', status:'可接单', orders:1132, score:4.92, month:20, phone:'136****7091' },
+            { name:'郑海峰', skill:'卫浴安装', level:'钻石', status:'可接单', orders:1456, score:4.99, month:26, phone:'137****5524' },
+            { name:'何俊材', skill:'智能锁安装', level:'银牌', status:'履约中', orders:642,  score:4.88, month:14, phone:'135****8863' },
+            { name:'曹丽萍', skill:'窗帘晾衣架', level:'银牌', status:'可接单', orders:518,  score:4.90, month:12, phone:'138****2147' },
+            { name:'罗永康', skill:'水电安装', level:'金牌', status:'休息中', orders:876,  score:4.93, month:8,  phone:'139****6670' },
+            { name:'贾世杰', skill:'家具安装', level:'铜牌', status:'可接单', orders:324,  score:4.85, month:9,  phone:'136****4908' },
+            { name:'赵文博', skill:'卫浴安装', level:'金牌', status:'履约中', orders:945,  score:4.94, month:18, phone:'137****3152' },
+            { name:'孙丽华', skill:'家电清洗', level:'钻石', status:'可接单', orders:1308, score:4.97, month:24, phone:'135****7489' },
+            { name:'韩雪梅', skill:'墙面修补', level:'银牌', status:'可接单', orders:476,  score:4.89, month:11, phone:'138****9036' },
+            { name:'杨志远', skill:'灯具安装', level:'铜牌', status:'已停用', orders:268,  score:4.82, month:0,  phone:'139****1574' }
+        ];
+
+        const levelStyle = {
+            '钻石': 'bg-violet-100 text-violet-700 border border-violet-200',
+            '金牌': 'bg-amber-100 text-amber-700 border border-amber-200',
+            '银牌': 'bg-slate-100 text-slate-600 border border-slate-200',
+            '铜牌': 'bg-orange-100 text-orange-700 border border-orange-200'
+        };
+        const levelIcon = { '钻石':'fas fa-gem', '金牌':'fas fa-medal', '银牌':'fas fa-medal', '铜牌':'fas fa-medal' };
+        const statusStyle = {
+            '可接单': 'bg-green-100 text-green-800',
+            '履约中': 'bg-green-100 text-green-800',
+            '休息中': 'bg-gray-100 text-gray-800',
+            '已停用': 'bg-red-100 text-red-800'
+        };
+        const avatarStyle = [
+            'bg-primary-100 text-primary-700', 'bg-green-100 text-green-700', 'bg-yellow-100 text-yellow-700',
+            'bg-violet-100 text-violet-700', 'bg-amber-100 text-amber-700', 'bg-teal-100 text-teal-700',
+            'bg-orange-100 text-orange-700', 'bg-primary-100 text-primary-700', 'bg-green-100 text-green-700',
+            'bg-yellow-100 text-yellow-700', 'bg-violet-100 text-violet-700', 'bg-gray-100 text-gray-700'
+        ];
+
+        function render() {
+            const kw = document.getElementById('kw').value.trim();
+            const st = document.getElementById('statusFilter').value;
+            const lv = document.getElementById('levelFilter').value;
+            const rows = technicians.filter(t =>
+                (!kw || t.name.includes(kw) || t.skill.includes(kw)) &&
+                (!st || t.status === st) &&
+                (!lv || t.level === lv)
+            );
+            document.getElementById('techRows').innerHTML = rows.length ? rows.map(function (t, i) {
+                return `
+                <tr class="hover:bg-gray-50/70 transition-colors">
+                    <td class="px-5 py-3">
+                        <div class="flex items-center">
+                            <span class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0 ${avatarStyle[technicians.indexOf(t)]}">${t.name.charAt(0)}</span>
+                            <span class="ml-3 font-medium text-gray-800">${t.name}</span>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-gray-600">${t.skill}</td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${levelStyle[t.level]}"><i class="${levelIcon[t.level]} mr-1"></i>${t.level}</span></td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${statusStyle[t.status]}"><span class="w-1.5 h-1.5 rounded-full bg-current mr-1.5"></span>${t.status}</span></td>
+                    <td class="px-4 py-3 text-right tabular-nums text-gray-700">${t.orders.toLocaleString('zh-CN')}</td>
+                    <td class="px-4 py-3"><span class="inline-flex items-center text-amber-400 text-xs mr-1"><i class="fas fa-star"></i></span><span class="font-medium text-gray-800 tabular-nums">${t.score.toFixed(2)}</span></td>
+                    <td class="px-4 py-3 text-right tabular-nums ${t.month === 0 ? 'text-gray-400' : 'text-gray-700'}">${t.month}</td>
+                    <td class="px-4 py-3 text-gray-500 tabular-nums">${t.phone}</td>
+                    <td class="px-5 py-3">
+                        <div class="flex items-center space-x-2.5 whitespace-nowrap">
+                            <button onclick="techAction('查看档期','${t.name}')" class="text-xs text-primary-600 hover:text-primary-700 font-medium">查看档期</button>
+                            <span class="text-gray-200">|</span>
+                            <button onclick="techAction('派单','${t.name}')" class="text-xs text-primary-600 hover:text-primary-700 font-medium">派单</button>
+                            <span class="text-gray-200">|</span>
+                            <button onclick="techAction('停用','${t.name}')" class="text-xs text-red-600 hover:text-red-700 font-medium">停用</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="9" class="px-5 py-12 text-center text-sm text-gray-400">没有符合条件的师傅，请调整筛选条件</td></tr>`;
+            document.getElementById('pageInfo').textContent = `显示第 1 到 ${rows.length} 条，共 36 条`;
+        }
+        render();
+    </script>
+</body>
+</html>

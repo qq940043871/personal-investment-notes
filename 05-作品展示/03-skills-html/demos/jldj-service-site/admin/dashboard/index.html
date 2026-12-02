@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经营看板 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; }
+        html,body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        *,*::before,*::after { box-sizing:border-box; }
+        .card { background:#fff; border-radius:14px; border:1px solid var(--line); box-shadow:0 1px 2px rgba(16,24,40,.03),0 10px 28px -20px rgba(16,24,40,.22); transition:box-shadow .22s ease,transform .22s ease; }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05),0 18px 36px -20px rgba(16,24,40,.28); }
+        .sec-title { font-size:15px; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+        .sec-sub { font-size:11px; color:#98A2B3; margin-top:2px; }
+
+        /* 欢迎横幅 */
+        .greet { position:relative; overflow:hidden; border-radius:16px; padding:24px 28px; background:linear-gradient(110deg,#FFF3E9 0%,#FFF8F3 46%,#FFFFFF 100%); border:1px solid #FDE4D0; }
+        .greet::after { content:""; position:absolute; right:-60px; top:-110px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(242,107,33,.13),transparent 68%); pointer-events:none; }
+        .greet-ring { position:absolute; right:110px; top:-40px; width:190px; height:190px; border:1px solid rgba(242,107,33,.14); border-radius:50%; }
+        .greet-ring::after { content:""; position:absolute; inset:26px; border:1px solid rgba(242,107,33,.10); border-radius:50%; }
+        .greet-title { font-size:26px; font-weight:800; color:#1B2434; letter-spacing:-.035em; line-height:1.2; }
+        .greet-sub { font-size:12.5px; color:#8A7569; margin-top:7px; }
+
+        /* 统计卡 */
+        .stat { position:relative; overflow:hidden; padding:18px 20px 17px; }
+        .stat::before { content:""; position:absolute; left:0; top:0; right:0; height:3px; background:var(--bar,#F26B21); }
+        .stat-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+        .stat-num { font-size:29px; font-weight:700; color:var(--ink); letter-spacing:-.045em; line-height:1.05; font-variant-numeric:tabular-nums; }
+        .stat-label { font-size:11.5px; color:#667085; font-weight:500; }
+        .chip { display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:6px; }
+
+        /* 待办 */
+        .todo { border:1px solid #EDF0F4; border-left:3px solid #D0D5DD; border-radius:10px; padding:10px 12px; background:#fff; transition:all .18s; }
+        .todo:hover { border-color:#FDBA74; border-left-color:#F26B21; background:#FFFCFA; }
+        .todo.urgent { border-left-color:#F04438; background:#FFFBFA; }
+
+        /* 快捷操作 */
+        .quick { display:flex; align-items:center; padding:13px 14px; border-radius:12px; border:1px solid #EDF0F4; background:#fff; transition:all .2s; cursor:pointer; }
+        .quick:hover { transform:translateY(-2px); border-color:#FDBA74; box-shadow:0 8px 20px -12px rgba(242,107,33,.45); }
+        .quick-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+
+        /* 时间线 */
+        .tl-item { position:relative; padding-left:26px; }
+        .tl-item::before { content:""; position:absolute; left:5px; top:6px; width:9px; height:9px; border-radius:50%; background:var(--dot,#F26B21); box-shadow:0 0 0 4px #fff; }
+        .tl-item::after { content:""; position:absolute; left:9px; top:20px; bottom:-18px; width:1px; background:#EDEFF3; }
+        .tl-item:last-child::after { display:none; }
+
+        /* 图表容器 */
+        .chart-box { position:relative; }
+        .donut-center { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; }
+        ::-webkit-scrollbar { width:6px; height:6px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:6px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    </style>
+</head>
+<body class="p-6">
+    <!-- 欢迎横幅 -->
+    <div class="greet mb-6">
+        <div class="greet-ring"></div>
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <div class="greet-title">上午好，蒋明辉 <span style="font-size:22px">👋</span></div>
+                <div class="greet-sub">2026年11月26日 · 星期四 <span class="mx-1.5 opacity-50">|</span> 皓轩家居旗舰店 <span class="mx-1.5 opacity-50">·</span> 店铺编码 S-2021-0437</div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-white/80 border border-[#FDE4D0] text-[#B8430C]" style="backdrop-filter:blur(6px)">
+                    <i class="fas fa-circle-check text-[12px]"></i> 店铺状态正常 · 服务分 4.92
+                </span>
+                <button onclick="go('service/list.html')" class="px-4 py-2.5 text-white text-[12.5px] rounded-lg" style="background:linear-gradient(180deg,#F97E32,#EA5A0B); box-shadow:0 4px 12px -4px rgba(242,107,33,.6)">
+                    <i class="fas fa-plus mr-1.5"></i>发布新服务
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 统计卡 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+        <div class="card stat" style="--bar:linear-gradient(90deg,#F26B21,#FDBA74)">
+            <div class="flex items-start justify-between">
+                <div class="stat-icon" style="background:#FFF1E6;color:#E2570B"><i class="fas fa-clipboard-list"></i></div>
+                <span class="chip text-green-700 bg-green-50"><i class="fas fa-arrow-trend-up text-[9px]"></i>12.4%</span>
+            </div>
+            <div class="mt-3.5"><div class="stat-label">本月工单</div><div class="stat-num mt-1">147</div></div>
+            <div class="mt-2 text-[11px] text-gray-400">较上月同期 <span class="text-green-600 font-medium">+16 单</span></div>
+        </div>
+        <div class="card stat" style="--bar:linear-gradient(90deg,#3B82F6,#93C5FD)">
+            <div class="flex items-start justify-between">
+                <div class="stat-icon" style="background:#EFF6FF;color:#2563EB"><i class="fas fa-screwdriver-wrench"></i></div>
+                <span class="chip text-blue-700 bg-blue-50"><i class="fas fa-arrow-trend-up text-[9px]"></i>8.1%</span>
+            </div>
+            <div class="mt-3.5"><div class="stat-label">履约中</div><div class="stat-num mt-1">42</div></div>
+            <div class="mt-2 text-[11px] text-gray-400">师傅在途 <span class="text-blue-600 font-medium">28 人</span></div>
+        </div>
+        <div class="card stat" style="--bar:linear-gradient(90deg,#F59E0B,#FCD34D)">
+            <div class="flex items-start justify-between">
+                <div class="stat-icon" style="background:#FFFAEB;color:#D97706"><i class="fas fa-hourglass-half"></i></div>
+                <span class="chip text-red-600 bg-red-50">需处理</span>
+            </div>
+            <div class="mt-3.5"><div class="stat-label">待派单</div><div class="stat-num mt-1">9</div></div>
+            <div class="mt-2 text-[11px] text-gray-400">其中 <span class="text-red-600 font-medium">3 单已超时 2 小时</span></div>
+        </div>
+        <div class="card stat" style="--bar:linear-gradient(90deg,#10B981,#6EE7B7)">
+            <div class="flex items-start justify-between">
+                <div class="stat-icon" style="background:#ECFDF5;color:#059669"><i class="fas fa-yuan-sign"></i></div>
+                <span class="chip text-green-700 bg-green-50"><i class="fas fa-arrow-trend-up text-[9px]"></i>15.7%</span>
+            </div>
+            <div class="mt-3.5"><div class="stat-label">本月结算收入</div><div class="stat-num mt-1" style="font-size:26px">¥186,420</div></div>
+            <div class="mt-2 text-[11px] text-gray-400">可提现余额 <span class="text-green-600 font-medium">¥86,420.50</span></div>
+        </div>
+    </div>
+
+    <!-- 图表 + 待办 -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">
+        <div class="card p-5 xl:col-span-2">
+            <div class="flex justify-between items-start mb-1">
+                <div><div class="sec-title">近 12 个月工单量走势</div><div class="sec-sub">按工单创建日期统计 · 单位：单</div></div>
+                <div class="flex gap-1 bg-gray-100 rounded-lg p-1">
+                    <button class="px-3 py-1 text-[11px] bg-white rounded-md text-primary-600 font-semibold shadow-sm">月度</button>
+                    <button class="px-3 py-1 text-[11px] text-gray-500 rounded-md hover:text-gray-700">季度</button>
+                </div>
+            </div>
+            <div class="h-64 mt-3 border-t border-gray-100 pt-3 chart-box"><canvas id="trendChart"></canvas></div>
+        </div>
+
+        <div class="card p-5">
+            <div class="flex justify-between items-center mb-3.5">
+                <div class="flex items-center gap-2"><div class="sec-title">今日待办</div><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-primary-50 text-primary-700">8</span></div>
+                <button onclick="go('tasks/index.html')" class="text-[11px] text-primary-600 hover:text-primary-700 font-medium">查看全部 <i class="fas fa-arrow-right text-[9px]"></i></button>
+            </div>
+            <div class="space-y-2 max-h-[268px] overflow-y-auto pr-1" id="todoList"></div>
+        </div>
+    </div>
+
+    <!-- 快捷操作 -->
+    <div class="card p-5 mb-6">
+        <div class="flex items-center justify-between mb-4"><div class="sec-title">快捷操作</div><span class="text-[11px] text-gray-400">常用功能一键直达</span></div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="quickActions"></div>
+    </div>
+
+    <!-- 时间线 + 品类分布 -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div class="card p-5 xl:col-span-2">
+            <div class="sec-title mb-5">最近动态</div>
+            <div id="activityTimeline"></div>
+        </div>
+        <div class="card p-5">
+            <div class="sec-title">服务品类分布</div><div class="sec-sub mb-1">近 30 日完工工单占比</div>
+            <div class="h-44 mt-2 chart-box"><canvas id="categoryChart"></canvas><div class="donut-center"><div class="text-xl font-bold text-gray-800 tracking-tight">147</div><div class="text-[10px] text-gray-400">总工单</div></div></div>
+            <div id="categoryLegend" class="mt-3 space-y-2"></div>
+        </div>
+    </div>
+
+    <script>
+        function go(path) { window.parent.postMessage({ type:'navigate', to:window.__withSC(path) }, '*'); }
+
+        // 本页数据
+        const todos = [
+            { level:'紧急', text:'工单 GD-2026-0712 待派单：智能马桶安装 · 徐汇区翠湖天地，客户已等待 2 小时', time:'2 小时前', act:'去派单', to:'order/detail.html?no=GD-2026-0712' },
+            { level:'紧急', text:'工单 GD-2026-0835 师傅临时取消：灯具安装 · 陈立群请假，请重新指派', time:'3 小时前', act:'去处理', to:'order/detail.html?no=GD-2026-0835' },
+            { level:'紧急', text:'结算单 JS-2026-0432 被平台驳回：材料费凭证缺失，请补充后重新提交', time:'5 小时前', act:'去补充', to:'settlement/index.html' },
+            { level:'普通', text:'评价 PJ-2026-0618 待回复：李先生的 4 星评价，已超时 6 小时', time:'6 小时前', act:'去回复', to:'review/index.html' },
+            { level:'普通', text:'商品 FW-2026-0203 待审核：浴霸安装一口价调整申请', time:'昨天 16:40', act:'去审核', to:'service/detail.html' },
+            { level:'普通', text:'工单 GD-2026-0648 待验收：家具安装已完工，请确认验收', time:'昨天 15:22', act:'去验收', to:'order/detail.html?no=GD-2026-0648' },
+            { level:'普通', text:'师傅杨志远电工证 2026-11-30 到期，请提醒更新资质', time:'昨天 11:08', act:'去提醒', to:'technician/list.html' },
+            { level:'普通', text:'店铺资质「家装服务备案」将于 12 月 5 日到期', time:'2026-11-24', act:'去续期', to:'store/profile.html' }
+        ];
+        document.getElementById('todoList').innerHTML = todos.map(t => `
+            <div class="todo ${t.level==='紧急'?'urgent':''}">
+                <div class="flex items-start gap-2">
+                    <span class="mt-0.5 px-1.5 py-0.5 text-[9px] rounded font-bold flex-shrink-0 ${t.level==='紧急'?'bg-red-100 text-red-600':'bg-gray-100 text-gray-500'}">${t.level}</span>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-[11.5px] text-gray-700 leading-[1.5]">${t.text}</p>
+                        <div class="flex items-center justify-between mt-1.5">
+                            <span class="text-[10px] text-gray-400">${t.time}</span>
+                            <button onclick="go('${t.to}')" class="text-[10.5px] text-primary-600 hover:text-primary-700 font-semibold">${t.act} <i class="fas fa-arrow-right ml-0.5 text-[8px]"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>`).join('');
+
+        const quickActions = [
+            ['发布服务','fas fa-square-plus','#FFF1E6','#E2570B','service/list.html'],
+            ['派发工单','fas fa-clipboard-check','#EFF6FF','#2563EB','order/list.html'],
+            ['结算提现','fas fa-yuan-sign','#ECFDF5','#059669','settlement/index.html'],
+            ['师傅招募','fas fa-user-plus','#F5F3FF','#7C3AED','technician/list.html'],
+            ['处理评价','fas fa-comment-dots','#FFFBEB','#D97706','review/index.html'],
+            ['店铺装修','fas fa-paintbrush','#FDF2F8','#DB2777','store/profile.html'],
+            ['经营报表','fas fa-chart-line','#F0FDFA','#0D9488','dashboard/index.html'],
+            ['消息通知','fas fa-bell','#EEF2FF','#4F46E5','tasks/index.html']
+        ];
+        document.getElementById('quickActions').innerHTML = quickActions.map(q => `
+            <button onclick="go('${q[4]}')" class="quick text-left">
+                <div class="quick-icon" style="background:${q[2]};color:${q[3]}"><i class="${q[1]}"></i></div>
+                <span class="ml-3 text-[12.5px] text-gray-700 font-medium flex-1">${q[0]}</span>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px]"></i>
+            </button>`).join('');
+
+        const activities = [
+            { who:'蒋明辉', dept:'运营', act:'派单成功 GD-2026-0712 → 郑海峰', time:'今天 10:42', note:'智能马桶安装 · 徐汇区翠湖天地', color:'#F26B21' },
+            { who:'系统', dept:'自动', act:'工单 GD-2026-0648 已完工，待客户验收', time:'今天 09:58', note:'家具安装 · 衣柜 3 延米 · 周凯', color:'#3B82F6' },
+            { who:'郑海峰', dept:'师傅', act:'完成 GD-2026-0689 卫浴安装，上传 3 张完工照', time:'昨天 17:26', note:'智能马桶 · 静安区静安府 · 客户已确认', color:'#10B981' },
+            { who:'平台结算', dept:'财务', act:'结算单 JS-2026-0428 ¥12,840.00 已到账', time:'昨天 15:10', note:'11 月上旬完工工单批量结算', color:'#10B981' },
+            { who:'孙丽华', dept:'师傅', act:'收到客户 5 星评价「很专业，准时到场」', time:'昨天 11:38', note:'家电清洗 · 空调挂机 2 台 · 黄浦区', color:'#F59E0B' },
+            { who:'蒋明辉', dept:'运营', act:'上架新服务「窗帘安装（每窗）」¥78', time:'2026-11-24 16:05', note:'含轨道拆装与打孔，标准工时 45 分钟', color:'#98A2B3' }
+        ];
+        document.getElementById('activityTimeline').innerHTML = activities.map(a => `
+            <div class="tl-item mb-4" style="--dot:${a.color}">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="text-[12px] font-semibold text-gray-800">${a.who} <span class="text-[10px] font-normal text-gray-400">· ${a.dept}</span> ${a.act}</div>
+                    <span class="text-[10.5px] text-gray-400">${a.time}</span>
+                </div>
+                <p class="text-[11px] text-gray-500 mt-1">${a.note}</p>
+            </div>`).join('');
+
+        const categories = [
+            { name:'灯具安装', value:28, color:'#F26B21' },
+            { name:'卫浴安装', value:22, color:'#FDBA74' },
+            { name:'家具安装', value:18, color:'#3B82F6' },
+            { name:'智能锁安装', value:12, color:'#10B981' },
+            { name:'家电清洗', value:20, color:'#8B5CF6' }
+        ];
+        document.getElementById('categoryLegend').innerHTML = categories.map(c => `
+            <div class="flex items-center justify-between text-[11px]">
+                <span class="flex items-center text-gray-600"><span class="w-2 h-2 rounded-sm mr-2" style="background:${c.color}"></span>${c.name}</span>
+                <span class="font-semibold text-gray-700">${c.value}%</span>
+            </div>`).join('');
+
+        window.addEventListener('load', function () {
+            const c1 = document.getElementById('trendChart').getContext('2d');
+            const grad = c1.createLinearGradient(0, 0, 0, 260);
+            grad.addColorStop(0, 'rgba(242,107,33,.22)'); grad.addColorStop(1, 'rgba(242,107,33,0)');
+            new Chart(c1, {
+                type: 'line',
+                data: {
+                    labels: ['12月','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月'],
+                    datasets: [{ label:'工单量（单）', data:[82,76,45,98,112,105,118,126,131,142,138,147],
+                        borderColor:'#F26B21', backgroundColor:grad, fill:true, tension:.38,
+                        borderWidth:2.5, pointRadius:3, pointHoverRadius:5, pointBackgroundColor:'#fff', pointBorderColor:'#F26B21', pointBorderWidth:2 }]
+                },
+                options: { responsive:true, maintainAspectRatio:false, animation:false,
+                    plugins:{ legend:{display:false}, tooltip:{ backgroundColor:'#101828', padding:10, titleFont:{size:11}, bodyFont:{size:12}, displayColors:false } },
+                    scales:{ y:{ beginAtZero:true, grid:{color:'#F2F4F7',drawTicks:false}, border:{display:false}, ticks:{color:'#98A2B3',font:{size:10},padding:8,stepSize:40} },
+                             x:{ grid:{display:false}, border:{display:false}, ticks:{color:'#98A2B3',font:{size:10},padding:6} } } }
+            });
+            new Chart(document.getElementById('categoryChart'), {
+                type:'doughnut',
+                data:{ labels:categories.map(c=>c.name), datasets:[{ data:categories.map(c=>c.value), backgroundColor:categories.map(c=>c.color), borderWidth:3, borderColor:'#fff', hoverOffset:6 }] },
+                options:{ responsive:true, maintainAspectRatio:false, animation:false, cutout:'70%', plugins:{ legend:{display:false}, tooltip:{ backgroundColor:'#101828', padding:9, bodyFont:{size:11} } } }
+            });
+        });
+    </script>
+</body>
+</html>

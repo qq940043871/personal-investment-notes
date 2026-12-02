@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字孪生不用 3ds Max + 半个月：三个 3D 场景 Skill 实测 · hasWhere 的可视化技能作品集</title>
+<style>
+:root { --ink:#1c2430; --sub:#5b6b7c; --accent:#0a7ea4; --line:#e4e9ef; --bg:#f6f8fa; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.85; }
+.topbar { background:#0d1420; color:#dfe7ef; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; }
+.topbar a { color:#7fd0ea; text-decoration:none; font-size:14px; }
+.topbar b { font-size:15px; }
+main { max-width:760px; margin:0 auto; background:#fff; padding:56px 48px 72px; min-height:100vh; box-shadow:0 0 24px rgba(13,20,32,.06); }
+h1 { font-size:26px; line-height:1.45; margin-bottom:10px; }
+h2 { font-size:20px; margin:40px 0 14px; padding-left:12px; border-left:4px solid var(--accent); }
+h3 { font-size:17px; margin:28px 0 10px; }
+p { margin:14px 0; }
+blockquote { margin:20px 0; padding:10px 18px; background:#f0f6f9; border-left:4px solid var(--accent); color:var(--sub); font-size:14.5px; }
+ul,ol { padding-left:26px; margin:12px 0; }
+li { margin:6px 0; }
+code { background:#eef2f6; border-radius:4px; padding:2px 7px; font-size:13.5px; font-family:Consolas,Menlo,monospace; }
+pre { background:#0d1420; color:#d8e4ee; border-radius:10px; padding:18px 20px; overflow-x:auto; margin:18px 0; }
+pre code { background:none; color:inherit; padding:0; font-size:13px; line-height:1.7; }
+hr { border:0; border-top:1px solid var(--line); margin:36px 0 24px; }
+em { color:var(--sub); }
+strong { color:#0b3a52; }
+footer { text-align:center; color:var(--sub); font-size:13px; padding:28px 0 40px; }
+footer a { color:var(--accent); text-decoration:none; }
+@media (max-width:640px) { main { padding:36px 22px 56px; } }
+</style>
+</head>
+<body>
+<div class="topbar"><b>hasWhere · 可视化技能作品集</b><a href="../index.html">← 返回作品集</a></div>
+<main>
+<h1>数字孪生不用 3ds Max + 半个月：三个 3D 场景 Skill 实测</h1>
+<blockquote>
+<p>作者：hasWhere ｜ 约 8 分钟读完</p>
+</blockquote>
+<h2>"三维"这两个字，劝退了多少需求</h2>
+<p>每当有人在会上说出"我们做个数字孪生平台"，会议室里至少有一位前端在内心计算：</p>
+<p>Three.js 学习曲线 2 周，PBR 材质调参 1 周，场景建模外包半个月，后期泛光/Bloom/色调映射再 1 周——还没有算部署后客户内网断 CDN 导致白屏的事故处理时间。</p>
+<p><strong>所以我把 3D 这摊事拆成了三个 Skill，各管一段：</strong></p>
+<h2>1️⃣ visual-digital-twin：写实孪生，开箱即炸</h2>
+<p>要"看起来像真的一样"？这个 Skill 的写实管线是完整版：</p>
+<ul>
+<li><strong>物理天空</strong>：Preetham 大气散射，任意时刻的太阳高度都有像样的光照</li>
+<li><strong>PBR 材质</strong>：金属粗糙度工作流，罐体反光、幕墙反射都是物理正确的</li>
+<li><strong>GTAO + Bloom + Filmic 调色</strong>：三件套后期，出来就是"汇报片头"质感</li>
+<li><strong>三套场景预设</strong>：智慧城市（街区 + 车流）、智造工厂（产线 + 设备）、枢纽港口（岸桥 + 集装箱堆场）</li>
+</ul>
+<p>改需求不用建模：配置里把楼挪个位置、给储罐挂个告警状态、改一条巡查路线，JSON 一改就重新出片。</p>
+<p><strong>最贴心的是降级机制</strong>：客户机器没有 WebGL？自动切 2D 等距板，布局和信息一层不少。大屏演示最怕黑屏，这个机制保证了"永远有东西看"。</p>
+<h2>2️⃣ visual-threejs-scene：要深度定制？工具箱在这</h2>
+<p>twin 是"精装房"，这个是"毛坯 + 全套电动工具"：</p>
+<ul>
+<li><strong>参数化骨架</strong>：地形、网格、光照、相机预设、拾取交互全部预留</li>
+<li><strong>程序化设备库</strong>：储罐、筒仓、集装箱、货架、岸桥，代码生成就带细节（罐壁抗风圈、集装箱竖波纹这种程度）</li>
+<li><strong>GLB 管线</strong>：Blender 建模 → Draco 压缩 → 内联进单文件，解码器随包内置</li>
+<li><strong>告警高亮 / 巡检动画 / 指标挂牌</strong>：孪生业务的三板斧，接口现成</li>
+</ul>
+<p>适合那种"领导看了 twin 预设说挺好，但我们设备长得不太一样"的下一步。</p>
+<h2>3️⃣ visual-digital-sandbox：规划汇报专用</h2>
+<p>前面两个是"工业风"，沙盘是"规划风"：</p>
+<ul>
+<li>抬升式地形板 + 分层地质剖面，园区规划的标配表达</li>
+<li>图层开关：建筑、植被、路网、地下管线随意组合</li>
+<li>剖面剖切：一刀切下去看地下结构，汇报效果拉满</li>
+<li>同样带 2D 降级和断网冒烟门禁</li>
+</ul>
+<h2>一个共同的技术债故事：断网也要能跑</h2>
+<p>三个 Skill 的产物都是<strong>单文件 HTML</strong>，Three.js r160 全量内联（约 1.5MB），Draco 解码器、程序化纹理全部打进包里。<strong>产物在完全断网的环境下双击可跑</strong>——这是门禁级别的硬要求，每个产物都要过无头浏览器的离线冒烟：0 报错、0 资源失败、截图像素健全。</p>
+<p>顺手说个冒烟环节挖出来的坑：无头浏览器软渲染（swiftshader）下，GTAO + Bloom 的着色器编译会把主线程同步卡住近一分钟。如果验收脚本用 60 秒超时等页面 load，就会误杀一个其实健康的页面。这类"工具自身不靠谱导致误判"的坑，只有真跑过几十次冒烟才会遇到——这也是为什么验收门禁必须是"跑出来的经验"，不是"想出来的规范"。</p>
+<h2>演示走一波</h2>
+<p>作品集里放了 8 个 3D 演示页，全部是真实渲染的活页面：</p>
+<ul>
+<li>孪生三套：智慧城市 / 智造工厂 / 枢纽港口</li>
+<li>三维三套：立体仓储 / 智慧园区 / 散货码头</li>
+<li>沙盘两套：智造园 / 化工园</li>
+</ul>
+<p><strong>3D 可视化的门槛，不该是"会不会 Three.js"，而是"你想讲什么故事"。</strong></p>
+<hr />
+<p><em>作者 hasWhere。系列上一篇《数据大屏 Skill 的自我修养》已在作品集上线。</em></p>
+<hr>
+<footer>本文是 <a href="../index.html">可视化 Skill 四件套作品集</a> 的一部分 · 作者 hasWhere</footer>
+</main>
+</body>
+</html>

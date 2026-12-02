@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灯具安装 · 客厅吊灯 · FW-2026-0207 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style> body{background:#F5F6F8;} .card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f0f1f3;} .fld{width:100%;margin-top:.375rem;padding:.5rem .75rem;font-size:.875rem;border:1px solid #e5e7eb;border-radius:.375rem;outline:none;} .fld:focus{border-color:#F26B21;box-shadow:0 0 0 2px rgba(242,107,33,.18);} </style>
+
+    <!-- Atelier 设计增强层 -->
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; --brand:#F26B21; }
+        html, body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { letter-spacing:-.02em; color:var(--ink); }
+        h1 { font-size:25px !important; font-weight:700 !important; }
+        h2 { font-size:16px !important; font-weight:700 !important; }
+        p.text-gray-500, p.text-sm { color:var(--mut) !important; }
+
+        .card {
+            border-radius:14px !important;
+            border:1px solid var(--line) !important;
+            box-shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 28px -20px rgba(16,24,40,.22) !important;
+            transition:box-shadow .22s ease, transform .22s ease !important;
+        }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05), 0 18px 36px -20px rgba(16,24,40,.28) !important; }
+
+        /* 统计卡图标：圆 → 柔和方角 */
+        .card .rounded-full.p-3 { border-radius:12px !important; }
+        .card h3 { font-size:27px !important; letter-spacing:-.035em; font-weight:700 !important; font-variant-numeric:tabular-nums; }
+
+        /* 表格 */
+        thead th {
+            background:#FAFBFC !important; font-size:10.5px !important; font-weight:600 !important;
+            text-transform:uppercase; letter-spacing:.07em; color:#667085 !important;
+            border-bottom:1px solid var(--line) !important; padding-top:13px !important; padding-bottom:13px !important;
+        }
+        tbody td { border-color:#F1F3F6 !important; font-size:13px !important; color:var(--ink2) !important; }
+        tbody tr { transition:background .15s ease; }
+        tbody tr:hover { background:#FFF9F5 !important; }
+
+        /* 筛选/输入 */
+        input, select { border-radius:9px !important; border-color:#E4E8ED !important; font-size:13px !important; background:#fff !important; }
+        input:focus, select:focus { border-color:#FDBA74 !important; box-shadow:0 0 0 3px rgba(242,107,33,.10) !important; outline:none !important; }
+
+        /* 主按钮 */
+        button[class*="bg-primary-500"] {
+            border-radius:9px !important; font-weight:600 !important;
+            background:linear-gradient(180deg,#F97E32,#EA5A0B) !important;
+            box-shadow:0 1px 2px rgba(217,83,14,.35), 0 6px 14px -6px rgba(217,83,14,.55) !important;
+        }
+        button[class*="bg-primary-500"]:hover { filter:brightness(.97); }
+
+        /* 状态徽章加圆点 */
+        span[class*="bg-green-100"]::before, span[class*="bg-yellow-100"]::before,
+        span[class*="bg-red-100"]::before, span[class*="bg-gray-100"]::before {
+            content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+            margin-right:5px; vertical-align:middle;
+        }
+        span[class*="bg-green-100"]::before { background:#10B981; }
+        span[class*="bg-yellow-100"]::before { background:#F59E0B; }
+        span[class*="bg-red-100"]::before { background:#EF4444; }
+        span[class*="bg-gray-100"]::before { background:#98A2B3; }
+
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:7px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    
+        /* 统计卡重排：图标在上 / 数字在下（:has 精确命中统计卡，不误伤详情信息卡） */
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center {
+            flex-direction:column !important; align-items:flex-start !important; gap:13px;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center > .ml-4 {
+            margin-left:0 !important; width:100%;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) h3 {
+            margin-top:3px !important;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) .p-3.rounded-full {
+            width:42px; height:42px; padding:0; display:flex; align-items:center; justify-content:center;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+        }
+</style>
+</head>
+<body class="p-6">
+    <!-- 标题栏 -->
+    <div class="flex flex-wrap items-center justify-between mb-6">
+        <div>
+            <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-xl font-bold text-gray-800">灯具安装 · 客厅吊灯 · FW-2026-0207</h1>
+                <span class="px-2.5 py-1 rounded-full text-xs bg-green-100 text-green-800">上架中</span>
+            </div>
+            <p class="text-sm text-gray-500 mt-1.5">皓轩家居旗舰店 · 商品详情与编辑 · 登录人 蒋明辉 · 运营总监</p>
+        </div>
+        <div class="flex items-center gap-2 mt-3 sm:mt-0">
+            <button onclick="go('service/list.html')" class="px-4 py-2 bg-white border border-gray-200 text-gray-600 hover:text-gray-800 text-sm rounded-md"><i class="fas fa-arrow-left mr-1.5"></i>返回列表</button>
+            <button onclick="saveAll()" class="px-5 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md shadow-sm"><i class="fas fa-floppy-disk mr-1.5"></i>保存</button>
+        </div>
+    </div>
+
+    <div id="saveTip" class="hidden mb-5 px-4 py-3 rounded-md bg-green-50 text-green-700 text-sm border border-green-100"><i class="fas fa-circle-check mr-2"></i>商品信息已保存，变更内容已提交平台复核。</div>
+
+    <div class="card">
+        <!-- Tabs -->
+        <div class="flex overflow-x-auto border-b border-gray-100 px-2">
+            <button onclick="switchTab('basic',this)" class="tab-btn px-5 py-3 text-sm text-primary-600 font-medium border-b-2 border-primary-500 -mb-px">基本信息</button>
+            <button onclick="switchTab('spec',this)" class="tab-btn px-5 py-3 text-sm text-gray-500 hover:text-gray-700 border-b-2 border-transparent -mb-px">服务规格</button>
+            <button onclick="switchTab('fulfill',this)" class="tab-btn px-5 py-3 text-sm text-gray-500 hover:text-gray-700 border-b-2 border-transparent -mb-px">履约要求</button>
+            <button onclick="switchTab('log',this)" class="tab-btn px-5 py-3 text-sm text-gray-500 hover:text-gray-700 border-b-2 border-transparent -mb-px">操作记录</button>
+        </div>
+
+        <div class="p-6">
+            <!-- 基本信息 -->
+            <div id="tab-basic" class="tab-panel">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-base font-bold text-gray-800">基本信息</h2>
+                    <span class="text-xs text-gray-400">最近更新 2026-11-24 · 操作人 蒋明辉</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs text-gray-500">商品编码</label>
+                        <input class="fld bg-gray-50 text-gray-500" value="FW-2026-0207" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">所属店铺</label>
+                        <input class="fld bg-gray-50 text-gray-500" value="皓轩家居旗舰店" readonly>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-gray-500">商品名称</label>
+                        <input class="fld" value="灯具安装 · 客厅吊灯（含接线固定）">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">所属品类</label>
+                        <select class="fld">
+                            <option value="F01" selected>F01 灯具安装</option>
+                            <option value="F02">F02 卫浴安装</option>
+                            <option value="F03">F03 家具安装</option>
+                            <option value="F04">F04 智能锁安装</option>
+                            <option value="F05">F05 晾衣架安装</option>
+                            <option value="F06">F06 窗帘安装</option>
+                            <option value="F07">F07 浴霸安装</option>
+                            <option value="F08">F08 家电清洗</option>
+                            <option value="F09">F09 墙面修补</option>
+                            <option value="F10">F10 地板保养</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">服务规格</label>
+                        <input class="fld" value="客厅吊灯 · 含接线固定">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">一口价（元）</label>
+                        <input class="fld" type="number" value="128">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">材料成本（元）</label>
+                        <input class="fld" type="number" value="52">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">标准工时（分钟）</label>
+                        <input class="fld" type="number" value="90">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">服务区域</label>
+                        <input class="fld" value="上海市 16 区">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">上架状态</label>
+                        <select class="fld">
+                            <option selected>上架中</option>
+                            <option>待审核</option>
+                            <option>已下架</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">质保方案</label>
+                        <input class="fld" value="365 天质保">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">累计销量（单）</label>
+                        <input class="fld bg-gray-50 text-gray-500" value="275" readonly>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-100 flex gap-3">
+                    <button onclick="saveAll()" class="px-5 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md">保存基本信息</button>
+                    <button onclick="go('service/list.html')" class="px-5 py-2 bg-white border border-gray-200 text-gray-600 text-sm rounded-md">取消</button>
+                </div>
+            </div>
+
+            <!-- 服务规格 -->
+            <div id="tab-spec" class="tab-panel hidden">
+                <h2 class="text-base font-bold text-gray-800 mb-1">规格表</h2>
+                <p class="text-xs text-gray-400 mb-4">一口价 ¥128 · 材料成本 ¥52 · 标准工时 90 分钟</p>
+                <div class="overflow-x-auto border border-gray-100 rounded-lg">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50 text-gray-500 text-xs">
+                            <tr><th class="px-4 py-2.5 text-left font-medium">规格项</th><th class="px-4 py-2.5 text-left font-medium">服务内容</th><th class="px-4 py-2.5 text-left font-medium">基准值</th></tr>
+                        </thead>
+                        <tbody id="specBody" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+                <h2 class="text-base font-bold text-gray-800 mt-7 mb-1">加价规则</h2>
+                <p class="text-xs text-gray-400 mb-4">仅下列情形可加价，师傅须上门前与客户确认</p>
+                <div class="space-y-3" id="surchargeList"></div>
+            </div>
+
+            <!-- 履约要求 -->
+            <div id="tab-fulfill" class="tab-panel hidden">
+                <h2 class="text-base font-bold text-gray-800 mb-1">履约要求</h2>
+                <p class="text-xs text-gray-400 mb-5">适用于灯具安装 · 客厅吊灯 · 含接线固定，师傅上门须逐项达标</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="requirementList"></div>
+                <div class="mt-6 p-4 rounded-lg bg-primary-50 border border-primary-100 text-sm text-primary-800">
+                    <i class="fas fa-circle-info mr-2"></i>未满足上述履约要求的工单，客户有权拒绝验收，平台不支持结算。
+                </div>
+            </div>
+
+            <!-- 操作记录 -->
+            <div id="tab-log" class="tab-panel hidden">
+                <h2 class="text-base font-bold text-gray-800 mb-1">操作记录</h2>
+                <p class="text-xs text-gray-400 mb-6">按时间顺序排列，含操作人、部门与审核意见</p>
+                <ol class="relative border-l-2 border-gray-100 ml-2" id="auditTimeline"></ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function go(path) { window.parent.postMessage({ type:'navigate', to:window.__withSC(path) }, '*'); }
+        function saveAll() {
+            const tip = document.getElementById('saveTip');
+            tip.classList.remove('hidden');
+            tip.scrollIntoView({ behavior:'smooth', block:'center' });
+            setTimeout(function () { tip.classList.add('hidden'); }, 4000);
+        }
+        const tabIdle = 'tab-btn px-5 py-3 text-sm text-gray-500 hover:text-gray-700 border-b-2 border-transparent -mb-px';
+        const tabActive = 'tab-btn px-5 py-3 text-sm text-primary-600 font-medium border-b-2 border-primary-500 -mb-px';
+        function switchTab(name, btn) {
+            document.querySelectorAll('.tab-btn').forEach(function (b) { b.className = tabIdle; });
+            btn.className = tabActive;
+            document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+            document.getElementById('tab-' + name).classList.remove('hidden');
+        }
+
+        // 本页数据
+        const specItems = [
+            { item:'规格名称', desc:'客厅吊灯 · 含接线固定', value:'一口价 ¥128' },
+            { item:'服务工序', desc:'灯体固定 / 接线 / 通电检查', value:'90 分钟' },
+            { item:'材料成本', desc:'含接线端子与固定件', value:'¥52' },
+            { item:'质保方案', desc:'365 天质保', value:'平台标准' }
+        ];
+        const surcharges = [
+            { cond:'超出 30 公里', fee:'+¥30', note:'按单程实际里程计，出发前与客户确认' },
+            { cond:'夜间服务（20:00–08:00）', fee:'+¥50', note:'客户提前预约后方可安排' },
+            { cond:'旧件拆除', fee:'+¥20', note:'按件计，现场确认后执行' }
+        ];
+        const requirements = [
+            { icon:'fas fa-user-shield', title:'师傅等级要求', value:'钻石 / 金牌', note:'客厅吊灯优先派钻石师傅，金牌可接常规吊灯' },
+            { icon:'fas fa-toolbox', title:'携带工具', value:'绝缘检测仪 + 工具箱', note:'含万用表、梯具与接线端子' },
+            { icon:'fas fa-camera', title:'完工拍照', value:'不少于 3 张', note:'含接线特写、整体效果与验收单' },
+            { icon:'fas fa-file-signature', title:'客户签字', value:'客户确认单签字', note:'未签字不得标记完工' },
+            { icon:'fas fa-clock', title:'服务时限', value:'90 分钟内', note:'自上门签到起算' },
+            { icon:'fas fa-shield-halved', title:'质保', value:'365 天质保', note:'非人为损坏免费复修' }
+        ];
+        const auditTrail = [
+            { who:'蒋明辉', dept:'运营部', act:'创建商品', time:'2026-11-24 16:05', note:'附一口价 ¥128 与工时标准 90 分钟，提交平台审核', color:'bg-primary-500' },
+            { who:'平台审核', dept:'商品审核岗', act:'审核通过', time:'2026-11-24 18:32', note:'价格与品类规范匹配，准予上架', color:'bg-green-500' },
+            { who:'蒋明辉', dept:'运营部', act:'上架商品', time:'2026-11-25 09:14', note:'同步至上海市 16 区在售目录', color:'bg-green-500' },
+            { who:'蒋明辉', dept:'运营部', act:'补充规格说明', time:'2026-11-26 10:20', note:'新增通电检查工序，一口价维持 ¥128', color:'bg-yellow-500' },
+            { who:'蒋明辉', dept:'运营部', act:'完善履约要求', time:'2026-11-26 11:08', note:'明确师傅等级钻石/金牌，完工拍照不少于 3 张', color:'bg-yellow-500' },
+            { who:'平台巡检', dept:'质检岗', act:'例行复核通过', time:'2026-11-26 14:30', note:'质保口径 365 天，加价规则符合平台规范', color:'bg-gray-400' }
+        ];
+
+        document.getElementById('specBody').innerHTML = specItems.map(function (s) {
+            return `<tr><td class="px-4 py-3 text-gray-700 font-medium">${s.item}</td><td class="px-4 py-3 text-gray-600">${s.desc}</td><td class="px-4 py-3 text-primary-600 font-medium">${s.value}</td></tr>`;
+        }).join('');
+
+        document.getElementById('surchargeList').innerHTML = surcharges.map(function (s) {
+            return `<div class="flex items-center justify-between px-4 py-3 rounded-lg border border-gray-100 hover:border-primary-200 transition-colors">
+                <div><p class="text-sm font-medium text-gray-800">${s.cond}</p><p class="text-xs text-gray-400 mt-0.5">${s.note}</p></div>
+                <span class="ml-4 px-2.5 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-medium whitespace-nowrap">${s.fee}</span>
+            </div>`;
+        }).join('');
+
+        document.getElementById('requirementList').innerHTML = requirements.map(function (r) {
+            return `<div class="p-4 rounded-lg border border-gray-100 hover:border-primary-200 transition-colors">
+                <div class="flex items-center">
+                    <div class="w-9 h-9 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center mr-3"><i class="${r.icon}"></i></div>
+                    <div><p class="text-sm font-semibold text-gray-800">${r.title}</p><p class="text-xs text-primary-600 font-medium mt-0.5">${r.value}</p></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">${r.note}</p>
+            </div>`;
+        }).join('');
+
+        document.getElementById('auditTimeline').innerHTML = auditTrail.map(function (a) {
+            return `<li class="ml-6 mb-5 relative">
+                <span class="absolute w-3 h-3 ${a.color} rounded-full -left-[7px] mt-1.5 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h4 class="text-sm font-semibold text-gray-800">${a.who} <span class="text-xs font-normal text-gray-400">· ${a.dept}</span> ${a.act}</h4>
+                    <span class="text-xs text-gray-400 whitespace-nowrap">${a.time}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">${a.note}</p>
+            </li>`;
+        }).join('');
+    </script>
+</body>
+</html>

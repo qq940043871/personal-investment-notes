@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工单详情 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style>
+        body{background:#F5F6F8;}
+        .card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f0f1f3;}
+    </style>
+
+    <!-- Atelier 设计增强层 -->
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; --brand:#F26B21; }
+        html, body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { letter-spacing:-.02em; color:var(--ink); }
+        h1 { font-size:25px !important; font-weight:700 !important; }
+        h2 { font-size:16px !important; font-weight:700 !important; }
+        p.text-gray-500, p.text-sm { color:var(--mut) !important; }
+
+        .card {
+            border-radius:14px !important;
+            border:1px solid var(--line) !important;
+            box-shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 28px -20px rgba(16,24,40,.22) !important;
+            transition:box-shadow .22s ease, transform .22s ease !important;
+        }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05), 0 18px 36px -20px rgba(16,24,40,.28) !important; }
+
+        /* 统计卡图标：圆 → 柔和方角 */
+        .card .rounded-full.p-3 { border-radius:12px !important; }
+        .card h3 { font-size:27px !important; letter-spacing:-.035em; font-weight:700 !important; font-variant-numeric:tabular-nums; }
+
+        /* 表格 */
+        thead th {
+            background:#FAFBFC !important; font-size:10.5px !important; font-weight:600 !important;
+            text-transform:uppercase; letter-spacing:.07em; color:#667085 !important;
+            border-bottom:1px solid var(--line) !important; padding-top:13px !important; padding-bottom:13px !important;
+        }
+        tbody td { border-color:#F1F3F6 !important; font-size:13px !important; color:var(--ink2) !important; }
+        tbody tr { transition:background .15s ease; }
+        tbody tr:hover { background:#FFF9F5 !important; }
+
+        /* 筛选/输入 */
+        input, select { border-radius:9px !important; border-color:#E4E8ED !important; font-size:13px !important; background:#fff !important; }
+        input:focus, select:focus { border-color:#FDBA74 !important; box-shadow:0 0 0 3px rgba(242,107,33,.10) !important; outline:none !important; }
+
+        /* 主按钮 */
+        button[class*="bg-primary-500"] {
+            border-radius:9px !important; font-weight:600 !important;
+            background:linear-gradient(180deg,#F97E32,#EA5A0B) !important;
+            box-shadow:0 1px 2px rgba(217,83,14,.35), 0 6px 14px -6px rgba(217,83,14,.55) !important;
+        }
+        button[class*="bg-primary-500"]:hover { filter:brightness(.97); }
+
+        /* 状态徽章加圆点 */
+        span[class*="bg-green-100"]::before, span[class*="bg-yellow-100"]::before,
+        span[class*="bg-red-100"]::before, span[class*="bg-gray-100"]::before {
+            content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+            margin-right:5px; vertical-align:middle;
+        }
+        span[class*="bg-green-100"]::before { background:#10B981; }
+        span[class*="bg-yellow-100"]::before { background:#F59E0B; }
+        span[class*="bg-red-100"]::before { background:#EF4444; }
+        span[class*="bg-gray-100"]::before { background:#98A2B3; }
+
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:7px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    
+        /* 统计卡重排：图标在上 / 数字在下（:has 精确命中统计卡，不误伤详情信息卡） */
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center {
+            flex-direction:column !important; align-items:flex-start !important; gap:13px;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center > .ml-4 {
+            margin-left:0 !important; width:100%;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) h3 {
+            margin-top:3px !important;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) .p-3.rounded-full {
+            width:42px; height:42px; padding:0; display:flex; align-items:center; justify-content:center;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+        }
+</style>
+</head>
+<body class="p-6">
+    <!-- 顶部 -->
+    <div class="flex flex-wrap items-center justify-between mb-5">
+        <div>
+            <div class="flex items-center flex-wrap gap-3">
+                <button onclick="go('order/list.html')" class="w-9 h-9 rounded-lg border border-gray-200 bg-white text-gray-500 hover:text-primary-600 hover:border-primary-200 flex items-center justify-center"><i class="fas fa-arrow-left"></i></button>
+                <h1 class="text-2xl font-bold text-gray-800" id="titleNo">GD-2026-0712</h1>
+                <span class="px-2.5 py-1 text-xs rounded-full bg-green-100 text-green-800 font-medium"><i class="fas fa-circle-dot mr-1"></i>履约中</span>
+            </div>
+            <p class="text-sm text-gray-500 mt-2">皓轩家居旗舰店 · 登录人 蒋明辉 · 运营总监 · 服务区域：上海市 16 区</p>
+        </div>
+        <div class="flex items-center space-x-2 mt-3 sm:mt-0">
+            <button onclick="act('联系客户')" class="px-4 py-2 border border-gray-200 bg-white text-gray-600 text-sm rounded-md hover:border-primary-200 hover:text-primary-600"><i class="fas fa-phone mr-1.5"></i>联系客户</button>
+            <button onclick="act('改派师傅')" class="px-4 py-2 border border-primary-200 bg-primary-50 text-primary-700 text-sm rounded-md hover:bg-primary-100"><i class="fas fa-right-left mr-1.5"></i>改派师傅</button>
+            <button onclick="act('确认完工')" class="px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md shadow-sm"><i class="fas fa-check mr-1.5"></i>确认完工</button>
+        </div>
+    </div>
+
+    <!-- Tab -->
+    <div class="card mb-5">
+        <div class="flex overflow-x-auto border-b border-gray-100 px-3" id="tabs">
+            <button onclick="switchTab('basic', this)" class="tab-btn px-5 py-3.5 text-sm border-b-2 border-primary-500 text-primary-600 font-medium whitespace-nowrap" data-tab="basic"><i class="fas fa-circle-info mr-1.5"></i>基本信息</button>
+            <button onclick="switchTab('progress', this)" class="tab-btn px-5 py-3.5 text-sm border-b-2 border-transparent text-gray-500 hover:text-primary-600 whitespace-nowrap" data-tab="progress"><i class="fas fa-route mr-1.5"></i>履约进度</button>
+            <button onclick="switchTab('fee', this)" class="tab-btn px-5 py-3.5 text-sm border-b-2 border-transparent text-gray-500 hover:text-primary-600 whitespace-nowrap" data-tab="fee"><i class="fas fa-receipt mr-1.5"></i>费用明细</button>
+            <button onclick="switchTab('log', this)" class="tab-btn px-5 py-3.5 text-sm border-b-2 border-transparent text-gray-500 hover:text-primary-600 whitespace-nowrap" data-tab="log"><i class="fas fa-clock-rotate-left mr-1.5"></i>操作记录</button>
+        </div>
+
+        <!-- 基本信息 -->
+        <div id="tab-basic" class="p-6">
+            <div class="flex items-start justify-between mb-5">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">工单基本信息</h2>
+                    <p class="text-xs text-gray-400 mt-1">创建于 2026-11-24 · 预约 2026-11-26 上门</p>
+                </div>
+                <span class="px-2.5 py-1 text-xs rounded bg-primary-50 text-primary-700 border border-primary-100"><i class="fas fa-water mr-1"></i>卫浴安装</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-0">
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">工单号</span>
+                    <span class="text-sm font-medium text-gray-800" id="basicNo">GD-2026-0712</span>
+                </div>
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">服务品类</span>
+                    <span class="text-sm font-medium text-gray-800">卫浴安装</span>
+                </div>
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">规格</span>
+                    <span class="text-sm font-medium text-gray-800">智能马桶 · 含角阀软管</span>
+                </div>
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">预约上门</span>
+                    <span class="text-sm font-medium text-gray-800">2026-11-26 14:00-16:00</span>
+                </div>
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">客户</span>
+                    <span class="text-sm font-medium text-gray-800">李先生 <span class="ml-2 text-xs font-normal text-gray-400">139****2831</span></span>
+                </div>
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">服务地址</span>
+                    <span class="text-sm font-medium text-gray-800">徐汇区 · 翠湖天地 2 期 6 号楼 902</span>
+                </div>
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">指派师傅</span>
+                    <span class="inline-flex items-center text-sm font-medium text-gray-800"><span class="w-7 h-7 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center text-xs mr-2">郑</span>郑海峰 · 钻石 · 4.99</span>
+                </div>
+                <div class="flex items-start py-3.5 border-b border-gray-100">
+                    <span class="w-28 flex-shrink-0 text-sm text-gray-500">服务区域</span>
+                    <span class="text-sm font-medium text-gray-800">上海市 16 区</span>
+                </div>
+            </div>
+            <div class="mt-5 p-4 rounded-lg bg-primary-50 border border-primary-100 flex items-start">
+                <i class="fas fa-circle-exclamation text-primary-600 mt-0.5 mr-2.5"></i>
+                <p class="text-xs text-primary-800 leading-relaxed">上门前请再次确认楼道堆放与旧马桶拆除位置；本单含角阀软管材料，师傅到场后按一口价执行，不另收上门费。</p>
+            </div>
+        </div>
+
+        <!-- 履约进度 -->
+        <div id="tab-progress" class="p-6 hidden">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="text-base font-bold text-gray-800">履约进度</h2>
+                    <p class="text-xs text-gray-400 mt-1">节点时间均不晚于今天 2026-11-26</p>
+                </div>
+                <span class="px-2.5 py-1 text-xs rounded-full bg-green-100 text-green-800">当前：履约中</span>
+            </div>
+            <ol class="relative border-l-2 border-gray-100 ml-3" id="progressList"></ol>
+        </div>
+
+        <!-- 费用明细 -->
+        <div id="tab-fee" class="p-6 hidden">
+            <h2 class="text-base font-bold text-gray-800 mb-1">费用明细</h2>
+            <p class="text-xs text-gray-400 mb-5">一口价口径：服务费 + 材料费，合计与实付金额守恒</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm min-w-[560px]">
+                    <thead><tr class="bg-gray-50 text-left text-xs text-gray-500"><th class="px-4 py-3 font-medium">费用项</th><th class="px-4 py-3 font-medium">说明</th><th class="px-4 py-3 font-medium text-right">金额</th></tr></thead>
+                    <tbody id="feeRows" class="divide-y divide-gray-100"></tbody>
+                    <tfoot class="bg-gray-50">
+                        <tr><td class="px-4 py-3 font-semibold text-gray-800" colspan="2">合计</td><td class="px-4 py-3 text-right font-bold text-primary-600" id="feeTotal"></td></tr>
+                        <tr><td class="px-4 py-3 font-semibold text-gray-800" colspan="2">实付金额</td><td class="px-4 py-3 text-right font-bold text-gray-800" id="feePaid"></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="mt-5 flex items-start p-4 rounded-lg bg-green-50 border border-green-100">
+                <i class="fas fa-shield-heart text-green-600 mt-0.5 mr-2.5"></i>
+                <p class="text-xs text-green-800 leading-relaxed">对账校验：服务费 ¥218 + 材料费 ¥118 + 加价项 ¥0 = ¥336，与实付 ¥336 一致；夜间服务未产生加价。</p>
+            </div>
+        </div>
+
+        <!-- 操作记录 -->
+        <div id="tab-log" class="p-6 hidden">
+            <h2 class="text-base font-bold text-gray-800 mb-1">操作记录</h2>
+            <p class="text-xs text-gray-400 mb-5">按时间倒序排列 · 经办人、部门与意见全程留痕</p>
+            <ol class="relative border-l-2 border-gray-100 ml-3" id="logList"></ol>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-lg bg-gray-800 text-white text-sm shadow-lg"></div>
+
+    <script>
+        function go(path) { window.parent.postMessage({ type:'navigate', to:window.__withSC(path) }, '*'); }
+        function notify(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+        function act(name) {
+            const tip = {
+                '联系客户':'已拨打客户 139****2831，等待接通',
+                '改派师傅':'已进入改派流程，可重新选择可接单师傅',
+                '确认完工':'已提交完工确认，等待客户验收'
+            };
+            notify(tip[name]);
+        }
+
+        const no = new URLSearchParams(location.search).get('no') || 'GD-2026-0712';
+        document.getElementById('titleNo').textContent = no;
+        document.getElementById('basicNo').textContent = no;
+
+        function switchTab(name, btn) {
+            ['basic','progress','fee','log'].forEach(n => document.getElementById('tab-' + n).classList.toggle('hidden', n !== name));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const active = b === btn;
+                b.classList.toggle('border-primary-500', active);
+                b.classList.toggle('text-primary-600', active);
+                b.classList.toggle('font-medium', active);
+                b.classList.toggle('border-transparent', !active);
+                b.classList.toggle('text-gray-500', !active);
+            });
+        }
+
+        // 本页数据
+        const progress = [
+            { title:'客户线上提交预约', actor:'客户', time:'2026-11-24 09:12', state:'done', note:'智能马桶 · 含角阀软管 · 徐汇区翠湖天地' },
+            { title:'蒋明辉 派单至郑海峰', actor:'运营中心', time:'2026-11-24 10:05', state:'done', note:'钻石师傅，评分 4.99，就近安排' },
+            { title:'郑海峰 接单确认', actor:'履约班组', time:'2026-11-24 10:18', state:'done', note:'确认 11-26 下午时段，备齐角阀软管' },
+            { title:'郑海峰 出发上门', actor:'履约班组', time:'2026-11-26 13:40', state:'done', note:'已从浦西出发，预计 14:00 抵达' },
+            { title:'郑海峰 抵达现场', actor:'履约班组', time:'2026-11-26 14:02', state:'current', note:'当前节点 · 履约中，正在入户安装' },
+            { title:'待完工验收', actor:'客户 / 商家', time:'预计 2026-11-26 16:00', state:'pending', note:'安装完成后由客户确认验收' }
+        ];
+        document.getElementById('progressList').innerHTML = progress.map(p => {
+            const dot = p.state === 'current' ? 'bg-primary-500 ring-4 ring-primary-100' : p.state === 'done' ? 'bg-green-500 ring-4 ring-white' : 'bg-gray-300 ring-4 ring-white';
+            const label = p.state === 'current'
+                ? '<span class="ml-2 px-1.5 py-0.5 text-[10px] rounded bg-primary-50 text-primary-700 font-medium">当前节点</span>'
+                : p.state === 'pending' ? '<span class="ml-2 px-1.5 py-0.5 text-[10px] rounded bg-gray-100 text-gray-500">待进行</span>' : '';
+            return `<li class="ml-6 mb-6 relative last:mb-0">
+                <span class="absolute w-3 h-3 ${dot} rounded-full -left-[7px] mt-1.5"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 class="text-sm font-semibold ${p.state === 'current' ? 'text-primary-700' : 'text-gray-800'}">${p.title}${label}</h4>
+                    <span class="text-xs text-gray-400">${p.time}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">${p.actor} · ${p.note}</p>
+            </li>`;
+        }).join('');
+
+        // 本页数据
+        const fees = [
+            { name:'服务费', desc:'智能马桶安装', amount:218 },
+            { name:'材料费', desc:'角阀软管', amount:118 },
+            { name:'加价项', desc:'夜间服务', amount:0 }
+        ];
+        document.getElementById('feeRows').innerHTML = fees.map(f => `
+            <tr>
+                <td class="px-4 py-3 font-medium text-gray-800">${f.name}</td>
+                <td class="px-4 py-3 text-gray-500">${f.desc}</td>
+                <td class="px-4 py-3 text-right text-gray-800">¥${f.amount}</td>
+            </tr>`).join('');
+        const total = fees.reduce((sum, f) => sum + f.amount, 0);
+        document.getElementById('feeTotal').textContent = '¥' + total;
+        document.getElementById('feePaid').textContent = '¥' + total;
+
+        // 本页数据
+        const logs = [
+            { who:'郑海峰', dept:'履约班组', time:'2026-11-26 14:02', act:'抵达现场', note:'已到 6 号楼楼下，准备入户安装' },
+            { who:'郑海峰', dept:'履约班组', time:'2026-11-26 13:40', act:'出发上门', note:'携带智能马桶与角阀软管，预计 14:00 到达' },
+            { who:'蒋明辉', dept:'运营中心', time:'2026-11-25 16:30', act:'上门提醒', note:'电话确认地址与时段，提醒提前检查下水口' },
+            { who:'郑海峰', dept:'履约班组', time:'2026-11-24 10:18', act:'接单确认', note:'确认承接本单，材料由师傅自备' },
+            { who:'蒋明辉', dept:'运营中心', time:'2026-11-24 10:05', act:'派单至郑海峰', note:'客户指定下午时段，优先安排钻石师傅' },
+            { who:'客服受理', dept:'客户中心', time:'2026-11-24 09:12', act:'创建工单', note:'客户线上预约智能马桶安装，地址徐汇区翠湖天地' }
+        ];
+        document.getElementById('logList').innerHTML = logs.map(l => `
+            <li class="ml-6 mb-5 relative last:mb-0">
+                <span class="absolute w-2.5 h-2.5 bg-gray-300 rounded-full -left-[5px] mt-1.5 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-gray-800">${l.who} <span class="text-xs font-normal text-gray-400">· ${l.dept}</span> <span class="font-normal">${l.act}</span></h4>
+                    <span class="text-xs text-gray-400">${l.time}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">意见：${l.note}</p>
+            </li>`).join('');
+    </script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户评价 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style> body{background:#F5F6F8;} .card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f0f1f3;} </style>
+
+    <!-- Atelier 设计增强层 -->
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; --brand:#F26B21; }
+        html, body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { letter-spacing:-.02em; color:var(--ink); }
+        h1 { font-size:25px !important; font-weight:700 !important; }
+        h2 { font-size:16px !important; font-weight:700 !important; }
+        p.text-gray-500, p.text-sm { color:var(--mut) !important; }
+
+        .card {
+            border-radius:14px !important;
+            border:1px solid var(--line) !important;
+            box-shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 28px -20px rgba(16,24,40,.22) !important;
+            transition:box-shadow .22s ease, transform .22s ease !important;
+        }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05), 0 18px 36px -20px rgba(16,24,40,.28) !important; }
+
+        /* 统计卡图标：圆 → 柔和方角 */
+        .card .rounded-full.p-3 { border-radius:12px !important; }
+        .card h3 { font-size:27px !important; letter-spacing:-.035em; font-weight:700 !important; font-variant-numeric:tabular-nums; }
+
+        /* 表格 */
+        thead th {
+            background:#FAFBFC !important; font-size:10.5px !important; font-weight:600 !important;
+            text-transform:uppercase; letter-spacing:.07em; color:#667085 !important;
+            border-bottom:1px solid var(--line) !important; padding-top:13px !important; padding-bottom:13px !important;
+        }
+        tbody td { border-color:#F1F3F6 !important; font-size:13px !important; color:var(--ink2) !important; }
+        tbody tr { transition:background .15s ease; }
+        tbody tr:hover { background:#FFF9F5 !important; }
+
+        /* 筛选/输入 */
+        input, select { border-radius:9px !important; border-color:#E4E8ED !important; font-size:13px !important; background:#fff !important; }
+        input:focus, select:focus { border-color:#FDBA74 !important; box-shadow:0 0 0 3px rgba(242,107,33,.10) !important; outline:none !important; }
+
+        /* 主按钮 */
+        button[class*="bg-primary-500"] {
+            border-radius:9px !important; font-weight:600 !important;
+            background:linear-gradient(180deg,#F97E32,#EA5A0B) !important;
+            box-shadow:0 1px 2px rgba(217,83,14,.35), 0 6px 14px -6px rgba(217,83,14,.55) !important;
+        }
+        button[class*="bg-primary-500"]:hover { filter:brightness(.97); }
+
+        /* 状态徽章加圆点 */
+        span[class*="bg-green-100"]::before, span[class*="bg-yellow-100"]::before,
+        span[class*="bg-red-100"]::before, span[class*="bg-gray-100"]::before {
+            content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+            margin-right:5px; vertical-align:middle;
+        }
+        span[class*="bg-green-100"]::before { background:#10B981; }
+        span[class*="bg-yellow-100"]::before { background:#F59E0B; }
+        span[class*="bg-red-100"]::before { background:#EF4444; }
+        span[class*="bg-gray-100"]::before { background:#98A2B3; }
+
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:7px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    
+        /* 统计卡重排：图标在上 / 数字在下（:has 精确命中统计卡，不误伤详情信息卡） */
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center {
+            flex-direction:column !important; align-items:flex-start !important; gap:13px;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center > .ml-4 {
+            margin-left:0 !important; width:100%;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) h3 {
+            margin-top:3px !important;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) .p-3.rounded-full {
+            width:42px; height:42px; padding:0; display:flex; align-items:center; justify-content:center;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+        }
+</style>
+</head>
+<body class="p-6">
+    <!-- 标题栏 -->
+    <div class="flex flex-wrap items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">客户评价</h1>
+            <p class="text-sm text-gray-500 mt-1">皓轩家居旗舰店 · 店铺编码 S-2021-0437 · 评价统计截至 2026年11月26日</p>
+        </div>
+        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs bg-primary-50 text-primary-700 border border-primary-100 mt-3 sm:mt-0"><i class="fas fa-star mr-1.5"></i>店铺服务分 4.92 · 稳居区域前列</span>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary-50 text-primary-600"><i class="fas fa-star text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">平均评分</p>
+                    <h3 class="text-2xl font-bold text-gray-800 tabular-nums">4.92</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">满分 5.00 分</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-50 text-yellow-600"><i class="fas fa-comment-dots text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">待回复</p>
+                    <h3 class="text-2xl font-bold text-gray-800">7</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">最早一条已等待 <span class="text-red-600 font-medium">6 小时</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-50 text-green-600"><i class="fas fa-arrow-trend-up text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">本月新增</p>
+                    <h3 class="text-2xl font-bold text-gray-800">18</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">较上月 <span class="text-green-600 font-medium">+5 条</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary-50 text-primary-600"><i class="fas fa-thumbs-up text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">好评率</p>
+                    <h3 class="text-2xl font-bold text-gray-800 tabular-nums">96.8%</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">4 星及以上占绝大多数</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 评分分布 + 评价列表 -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div class="lg:col-span-1">
+            <div class="card p-5">
+                <h2 class="text-base font-bold text-gray-800">评分分布</h2>
+                <p class="text-xs text-gray-400 mt-1 mb-4">口径：全部客户评价星级占比</p>
+                <div class="space-y-3.5" id="ratingBars"></div>
+                <div class="mt-5 pt-4 border-t border-gray-100">
+                    <div class="flex items-baseline justify-between">
+                        <span class="text-xs text-gray-500">综合平均</span>
+                        <span class="text-xl font-bold text-primary-600 tabular-nums">4.92</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-3">
+            <div class="flex flex-wrap items-center gap-2 mb-4" id="filterChips">
+                <button data-filter="全部" onclick="setFilter('全部')" class="px-3.5 py-1.5 rounded-full text-xs border border-primary-500 bg-primary-500 text-white font-medium">全部 <span class="opacity-80">12</span></button>
+                <button data-filter="待回复" onclick="setFilter('待回复')" class="px-3.5 py-1.5 rounded-full text-xs border border-gray-200 bg-white text-gray-500 hover:border-primary-200 hover:text-primary-600">待回复 <span class="text-gray-400">3</span></button>
+                <button data-filter="已回复" onclick="setFilter('已回复')" class="px-3.5 py-1.5 rounded-full text-xs border border-gray-200 bg-white text-gray-500 hover:border-primary-200 hover:text-primary-600">已回复 <span class="text-gray-400">6</span></button>
+                <button data-filter="已归档" onclick="setFilter('已归档')" class="px-3.5 py-1.5 rounded-full text-xs border border-gray-200 bg-white text-gray-500 hover:border-primary-200 hover:text-primary-600">已归档 <span class="text-gray-400">3</span></button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="reviewList"></div>
+            <div class="card mt-4 px-5 py-3 flex items-center justify-between">
+                <span class="text-xs text-gray-500">显示第 1 到 12 条，共 126 条</span>
+                <div class="flex items-center space-x-2">
+                    <button onclick="toast('当前已是第一页')" class="px-3 py-1.5 text-xs border border-gray-200 rounded-md text-gray-500 hover:border-primary-200 hover:text-primary-600">上一页</button>
+                    <button onclick="toast('已展示本页全部评价，下一页请前往店铺后台')" class="px-3 py-1.5 text-xs border border-gray-200 rounded-md text-gray-500 hover:border-primary-200 hover:text-primary-600">下一页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-gray-800 text-white text-sm px-5 py-3 rounded-lg shadow-lg"><i class="fas fa-circle-info mr-2 text-primary-300"></i><span id="toastText"></span></div>
+
+    <script>
+        function toast(msg) {
+            document.getElementById('toastText').textContent = msg;
+            document.getElementById('toast').classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(function () { document.getElementById('toast').classList.add('hidden'); }, 2800);
+        }
+
+        // 本页数据
+        const reviews = [
+            { no:'PJ-2026-0610', customer:'张女士', stars:5, technician:'郑海峰', service:'卫浴安装 · 智能马桶 · 含角阀软管', date:'2026-11-24', status:'已回复',
+              text:'郑师傅准时到场，智能马桶装好后还帮我把旧件打包带走了，很省心。',
+              reply:'感谢您的认可！郑师傅是我们卫浴安装的主力师傅，我们会把您的鼓励转达给他。旧件已按流程回收处理，后续有任何使用问题欢迎随时联系我们。' },
+            { no:'PJ-2026-0612', customer:'蒋先生', stars:4, technician:'周凯', service:'家具安装 · 衣柜 · 每延米', date:'2026-11-23', status:'已回复',
+              text:'衣柜三延米装得挺快，板材对缝整齐，就是收尾时现场木屑清理得不够彻底。',
+              reply:'感谢您的反馈！现场清理不到位的问题我们已通报周凯师傅，后续会加强完工后的自检与保洁流程。如需上门复处理，请随时告诉我们。' },
+            { no:'PJ-2026-0614', customer:'王女士', stars:5, technician:'孙丽华', service:'家电清洗 · 空调挂机 · 拆洗消毒', date:'2026-11-22', status:'已回复',
+              text:'两台空调挂机洗完出风清新多了，师傅还教我怎么自己清理滤网，很实用。',
+              reply:'谢谢您的好评！空调滤网建议每两周自行清洗一次，我们已把保养小贴士随服务单发送给您，需要复洗可直接联系客服预约。' },
+            { no:'PJ-2026-0616', customer:'陈先生', stars:5, technician:'何俊材', service:'智能锁安装 · 指纹锁 · 含开孔校正', date:'2026-11-21', status:'已回复',
+              text:'指纹锁开孔校正得很准，录入后连试十几次都一次开，进门再也不用翻包找钥匙了。',
+              reply:'感谢您的认可！何师傅已通过智能锁安装专项认证，开孔校正后会做多次通电检查。后续如需调整指纹或门把手方向，欢迎随时联系我们。' },
+            { no:'PJ-2026-0618', customer:'李先生', stars:4, technician:'陈立群', service:'灯具安装 · 客厅吊灯 · 含接线固定', date:'2026-11-20', status:'待回复',
+              text:'吊灯装得很稳，接线也规整，就是安装比预约时间晚了半小时，希望下次能准点。',
+              reply:'非常抱歉让您久等了。我们已与陈立群师傅核实当日排班，并优化了上门前的到访提醒机制。客服将在今天内与您电话沟通，为您提供相应补偿方案。' },
+            { no:'PJ-2026-0620', customer:'刘女士', stars:5, technician:'曹丽萍', service:'晾衣架安装 · 手摇式 · 含打孔', date:'2026-11-19', status:'已归档',
+              text:'阳台手摇晾衣架打孔位置量得很仔细，摇起来顺滑不晃，晾晒空间一下宽裕了。',
+              reply:'感谢您的支持！曹师傅打孔前会用探测器避开水电管线，确保安装安全。手摇晾衣架质保一年，使用中有任何问题都可以联系我们。' },
+            { no:'PJ-2026-0621', customer:'赵先生', stars:5, technician:'赵文博', service:'卫浴安装 · 智能马桶 · 含角阀软管', date:'2026-11-18', status:'已回复',
+              text:'旧马桶拆装过程很利落，角阀软管都换成新的，地面还擦干净了，点赞。',
+              reply:'谢谢您的好评！角阀与软管我们统一使用品牌配件，旧件也会免费带走。后续如需更换滤芯或配件，可直接联系店铺客服。' },
+            { no:'PJ-2026-0622', customer:'孙女士', stars:3, technician:'吴桂芳', service:'家电清洗 · 空调挂机 · 拆洗消毒', date:'2026-11-17', status:'待回复',
+              text:'清洗效果还行，就是约的上午时段师傅下午才到，等了大半天，时间上希望更准些。',
+              reply:'非常抱歉预约上午却让您等到下午。我们已核查当日师傅行程安排，将调整区域排班规则并对相关师傅进行服务时效培训。客服今天会与您电话致歉并给出补偿方案。' },
+            { no:'PJ-2026-0623', customer:'周先生', stars:5, technician:'韩雪梅', service:'墙面修补 · 局部 · 每处', date:'2026-11-16', status:'已归档',
+              text:'电视背景墙的两处裂缝补得几乎看不出来，打磨后还帮忙清了灰，手艺不错。',
+              reply:'感谢您的认可！局部修补采用同批次环保腻子，打磨后我们会做现场清洁。若后续发现色差，可联系我们安排免费复补。' },
+            { no:'PJ-2026-0624', customer:'吴女士', stars:5, technician:'贾世杰', service:'家具安装 · 衣柜 · 每延米', date:'2026-11-15', status:'已归档',
+              text:'年轻师傅干活很仔细，衣柜门调试到完全平齐才走，性价比很高。',
+              reply:'谢谢您的好评！贾师傅的衣柜门调试会逐扇校准到平齐为止。家具安装享受 90 天质保，有任何松动或异响都可联系我们免费上门调整。' },
+            { no:'PJ-2026-0625', customer:'郑先生', stars:5, technician:'曹丽萍', service:'窗帘安装 · 每窗 · 含轨道', date:'2026-11-14', status:'待回复',
+              text:'三个房间的窗帘轨道一次装好，打孔位置准，窗帘挂上后遮光效果很好。',
+              reply:'感谢您的反馈！三个房间的轨道我们已逐一做了牢固度检查，遮光效果符合预期。如需要加装窗帘或调整轨道位置，可随时联系我们安排师傅上门。' },
+            { no:'PJ-2026-0626', customer:'冯女士', stars:5, technician:'罗永康', service:'灯具安装 · 客厅吊灯 · 含接线固定', date:'2026-11-12', status:'已回复',
+              text:'师傅检查了老房子的线路才动手接线，吊灯装好后还做了通电检查，很放心。',
+              reply:'感谢您的认可！老房线路我们会先做验电再接线，完成后通电检查是标准流程。罗师傅已把您的评价同步给团队，期待再次为您服务。' }
+        ];
+
+        const ratingBars = [
+            { star:5, pct:82, color:'bg-primary-500' },
+            { star:4, pct:12, color:'bg-primary-300' },
+            { star:3, pct:4,  color:'bg-primary-200' },
+            { star:2, pct:1,  color:'bg-gray-300' },
+            { star:1, pct:1,  color:'bg-gray-200' }
+        ];
+        document.getElementById('ratingBars').innerHTML = ratingBars.map(function (b) {
+            return `
+            <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="flex items-center text-gray-600"><i class="fas fa-star text-yellow-400 mr-1"></i>${b.star} 星</span>
+                    <span class="font-medium text-gray-700 tabular-nums">${b.pct}%</span>
+                </div>
+                <div class="h-2 rounded-full bg-gray-100 overflow-hidden">
+                    <div class="h-full rounded-full ${b.color}" style="width:${b.pct}%"></div>
+                </div>
+            </div>`;
+        }).join('');
+
+        const statusStyle = {
+            '已回复': 'bg-green-100 text-green-800',
+            '待回复': 'bg-yellow-100 text-yellow-800',
+            '已归档': 'bg-gray-100 text-gray-800'
+        };
+        const avatarStyle = [
+            'bg-primary-100 text-primary-700', 'bg-green-100 text-green-700', 'bg-yellow-100 text-yellow-700',
+            'bg-violet-100 text-violet-700', 'bg-amber-100 text-amber-700', 'bg-teal-100 text-teal-700',
+            'bg-orange-100 text-orange-700', 'bg-primary-100 text-primary-700', 'bg-green-100 text-green-700',
+            'bg-yellow-100 text-yellow-700', 'bg-violet-100 text-violet-700', 'bg-amber-100 text-amber-700'
+        ];
+
+        let activeFilter = '全部';
+        let replyingId = null;
+
+        function setFilter(f) {
+            activeFilter = f;
+            replyingId = null;
+            document.querySelectorAll('#filterChips button').forEach(function (btn) {
+                const on = btn.dataset.filter === f;
+                btn.className = 'px-3.5 py-1.5 rounded-full text-xs border ' + (on
+                    ? 'border-primary-500 bg-primary-500 text-white font-medium'
+                    : 'border-gray-200 bg-white text-gray-500 hover:border-primary-200 hover:text-primary-600');
+            });
+            render();
+        }
+        function openReply(no) {
+            replyingId = no;
+            render();
+            const box = document.getElementById('replyBox');
+            if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+        }
+        function cancelReply() { replyingId = null; render(); }
+        function submitReply(no) {
+            const box = document.getElementById('replyBox');
+            const r = reviews.find(function (x) { return x.no === no; });
+            if (!box || !r) return;
+            if (!box.value.trim()) { toast('回复内容不能为空，请填写后再提交'); return; }
+            r.reply = box.value.trim();
+            r.status = '已回复';
+            replyingId = null;
+            activeFilter = '全部';
+            render();
+            document.querySelectorAll('#filterChips button').forEach(function (btn) {
+                const on = btn.dataset.filter === '全部';
+                btn.className = 'px-3.5 py-1.5 rounded-full text-xs border ' + (on
+                    ? 'border-primary-500 bg-primary-500 text-white font-medium'
+                    : 'border-gray-200 bg-white text-gray-500 hover:border-primary-200 hover:text-primary-600');
+            });
+            toast(no + ' 回复已提交，状态已更新为已回复');
+        }
+        function archiveReview(no) {
+            const r = reviews.find(function (x) { return x.no === no; });
+            if (!r) return;
+            if (r.status === '已归档') { toast(no + ' 已归档，无需重复操作'); return; }
+            r.status = '已归档';
+            replyingId = null;
+            render();
+            toast(no + ' 已归档，可在已归档标签中查看');
+        }
+
+        function render() {
+            const rows = reviews.filter(function (r) { return activeFilter === '全部' || r.status === activeFilter; });
+            document.getElementById('reviewList').innerHTML = rows.length ? rows.map(function (r) {
+                const stars = '<i class="fas fa-star text-yellow-400 text-xs mr-0.5"></i>'.repeat(r.stars) +
+                              '<i class="fas fa-star text-gray-200 text-xs mr-0.5"></i>'.repeat(5 - r.stars);
+                const idx = reviews.indexOf(r);
+                const replyBox = replyingId === r.no ? `
+                    <div class="mt-3 pt-3 border-t border-gray-100">
+                        <textarea id="replyBox" rows="3" class="w-full text-xs text-gray-700 border border-gray-200 rounded-md p-2.5 focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none">${r.reply}</textarea>
+                        <div class="flex justify-end space-x-2 mt-2">
+                            <button onclick="cancelReply()" class="px-3 py-1.5 text-xs border border-gray-200 rounded-md text-gray-500 hover:bg-gray-50">取消</button>
+                            <button onclick="submitReply('${r.no}')" class="px-3 py-1.5 text-xs bg-primary-500 hover:bg-primary-600 text-white rounded-md">提交回复</button>
+                        </div>
+                    </div>` : '';
+                return `
+                <div class="card p-4 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center min-w-0">
+                            <span class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0 ${avatarStyle[idx]}">${r.customer.charAt(0)}</span>
+                            <div class="ml-2.5 min-w-0">
+                                <p class="text-sm font-semibold text-gray-800">${r.customer}</p>
+                                <div class="flex items-center mt-0.5">${stars}<span class="text-xs text-gray-400 ml-1 tabular-nums">${r.stars}.0</span></div>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium flex-shrink-0 ${statusStyle[r.status]}">${r.status}</span>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-6 mt-3">${r.text}</p>
+                    <div class="mt-3 pt-3 border-t border-gray-100 space-y-1.5">
+                        <div class="flex items-start text-xs text-gray-500"><i class="fas fa-box-open w-4 mt-0.5 text-gray-400"></i><span>关联服务：${r.service}</span></div>
+                        <div class="flex items-center text-xs text-gray-500"><i class="fas fa-user-gear w-4 text-gray-400"></i><span>服务师傅：${r.technician}</span></div>
+                    </div>
+                    ${replyBox}
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                        <span class="text-[11px] text-gray-400 tabular-nums">${r.no} · ${r.date}</span>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="openReply('${r.no}')" class="text-xs text-primary-600 hover:text-primary-700 font-medium"><i class="fas fa-reply mr-1"></i>回复</button>
+                            <button onclick="archiveReview('${r.no}')" class="text-xs text-gray-500 hover:text-gray-700 font-medium"><i class="fas fa-archive mr-1"></i>归档</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('') : `<div class="card p-12 text-center text-sm text-gray-400 col-span-2">当前分类下暂无评价</div>`;
+        }
+        render();
+    </script>
+</body>
+</html>

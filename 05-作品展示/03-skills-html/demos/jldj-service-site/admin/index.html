@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匠联到家 · 商家管理中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style>
+        :root { --ink:#101828; --sidebar:#111827; --line:#E9EDF2; --canvas:#F6F7F9; }
+        html, body { height:100%; margin:0; padding:0; overflow:hidden; font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; }
+        .portal-container { height:calc(100vh - 68px); overflow:hidden; }
+        .sidebar { background:linear-gradient(180deg,#111827 0%,#0D1524 100%); }
+        .nav-item { border-left:3px solid transparent; color:#A9B4C6; font-size:13.5px; transition:all .18s ease; position:relative; }
+        .nav-item i { color:#7C8AA1; transition:color .18s ease; }
+        .nav-item:hover { background:rgba(255,255,255,.055); color:#fff; }
+        .nav-item:hover i { color:#FFB27A; }
+        .active-nav { background:linear-gradient(90deg,rgba(242,107,33,.20),rgba(242,107,33,.05)); border-left-color:#F26B21; color:#FFD8BC; font-weight:600; }
+        .active-nav i { color:#FF8A3D !important; }
+        .nav-group-title { font-size:10.5px; letter-spacing:.14em; color:#64748B; font-weight:600; }
+        .collapse-icon { transition:transform .2s; color:#64748B; }
+        .collapse-icon.rotated { transform:rotate(-90deg); }
+        .nav-children.collapsed { display:none; }
+        #mainFrame { width:100%; height:100%; border:0; border-radius:14px; }
+        .group-header { cursor:pointer; user-select:none; }
+        .group-header:hover .nav-group-title { color:#CBD5E1; }
+        .badge-dot { position:absolute; top:-3px; right:-5px; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:#F26B21; color:#fff; font-size:10px; line-height:17px; text-align:center; box-shadow:0 0 0 2px #fff; }
+        .hd-search { background:#F7F8FA; border:1px solid #EDF0F4; transition:all .18s; }
+        .hd-search:focus-within { background:#fff; border-color:#FDBA74; box-shadow:0 0 0 3px rgba(242,107,33,.09); }
+        ::-webkit-scrollbar { width:6px; height:6px; }
+        ::-webkit-scrollbar-thumb { background:#334155; border-radius:6px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white h-[68px] flex items-center px-7" style="border-bottom:1px solid var(--line); position:relative; z-index:10">
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mr-3.5" style="background:linear-gradient(145deg,#F97E32,#D9540E); box-shadow:0 4px 12px -3px rgba(242,107,33,.5)">
+                <i class="fas fa-house-chimney text-lg"></i>
+            </div>
+            <div class="leading-tight">
+                <h1 class="text-[15px] font-bold tracking-tight" style="color:var(--ink)">匠联到家 <span class="text-gray-300 font-normal mx-0.5">/</span> 商家管理中心</h1>
+                <p class="text-[11px] text-gray-400 mt-0.5">皓轩家居旗舰店 <span class="mx-1 text-gray-300">·</span> S-2021-0437</p>
+            </div>
+        </div>
+
+        <div class="ml-12 hd-search flex items-center w-[300px] rounded-lg px-3 py-2">
+            <i class="fas fa-magnifying-glass text-gray-400 text-xs mr-2.5"></i>
+            <input type="text" placeholder="搜索工单、商品、师傅…" class="bg-transparent outline-none text-xs text-gray-700 w-full placeholder-gray-400">
+            <kbd class="text-[10px] text-gray-400 border border-gray-200 rounded px-1.5 py-0.5 bg-white">⌘ K</kbd>
+        </div>
+
+        <div class="ml-auto flex items-center space-x-5">
+            <div class="text-right leading-tight hidden xl:block">
+                <div class="text-[10px] text-gray-400 uppercase tracking-wider">当前位置</div>
+                <div id="crumb" class="text-xs font-medium text-gray-700">工作台 / 经营看板</div>
+            </div>
+            <div class="h-6 w-px bg-gray-200"></div>
+            <button class="relative text-gray-500 hover:text-primary-600 transition-colors" title="消息通知">
+                <i class="fas fa-bell text-[17px]"></i><span class="badge-dot">5</span>
+            </button>
+            <div class="flex items-center">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white mr-2.5 text-[13px] font-semibold" style="background:linear-gradient(145deg,#F97E32,#B8430C); box-shadow:0 2px 8px -2px rgba(242,107,33,.6)">蒋</div>
+                <div class="leading-tight">
+                    <div class="text-[13px] font-semibold" style="color:var(--ink)">蒋明辉</div>
+                    <div class="text-[11px] text-gray-400">运营总监</div>
+                </div>
+                <i class="fas fa-chevron-down text-gray-400 ml-2.5 text-[10px]"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex portal-container">
+        <aside class="w-[236px] sidebar overflow-y-auto flex flex-col" style="border-right:1px solid #1E293B">
+            <div class="px-5 pt-5 pb-3">
+                <div class="text-[10px] text-slate-500 uppercase tracking-[.16em] font-semibold">工作空间</div>
+            </div>
+            <nav class="px-3 pb-2" id="sidebar-nav">
+
+                <div class="group-header px-3 py-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">工作台</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('dashboard/index.html', this)" data-crumb="工作台 / 经营看板" class="nav-item active-nav flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-gauge-high w-5 text-center mr-2.5"></i><span>经营看板</span></a>
+                </div>
+
+                <div class="group-header px-3 py-2 mt-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">服务管理</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('service/list.html', this)" data-crumb="服务管理 / 服务商品" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-square-list w-5 text-center mr-2.5"></i><span>服务商品</span></a>
+                    <a href="#" onclick="loadPage('service/detail.html', this)" data-crumb="服务管理 / 商品详情" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-circle-info w-5 text-center mr-2.5"></i><span>商品详情</span></a>
+                </div>
+
+                <div class="group-header px-3 py-2 mt-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">工单履约</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('order/list.html', this)" data-crumb="工单履约 / 服务工单" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-clipboard-list w-5 text-center mr-2.5"></i><span>服务工单</span></a>
+                    <a href="#" onclick="loadPage('order/detail.html', this)" data-crumb="工单履约 / 工单详情" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-file-circle-check w-5 text-center mr-2.5"></i><span>工单详情</span></a>
+                </div>
+
+                <div class="group-header px-3 py-2 mt-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">师傅管理</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('technician/list.html', this)" data-crumb="师傅管理 / 合作师傅" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-users-gear w-5 text-center mr-2.5"></i><span>合作师傅</span></a>
+                </div>
+
+                <div class="group-header px-3 py-2 mt-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">结算中心</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('settlement/index.html', this)" data-crumb="结算中心 / 结算对账" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-wallet w-5 text-center mr-2.5"></i><span>结算对账</span></a>
+                </div>
+
+                <div class="group-header px-3 py-2 mt-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">客户经营</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('review/index.html', this)" data-crumb="客户经营 / 客户评价" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-star-half-stroke w-5 text-center mr-2.5"></i><span>客户评价</span></a>
+                </div>
+
+                <div class="group-header px-3 py-2 mt-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">店铺管理</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('store/profile.html', this)" data-crumb="店铺管理 / 店铺资料" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-store w-5 text-center mr-2.5"></i><span>店铺资料</span></a>
+                </div>
+
+                <div class="group-header px-3 py-2 mt-2 flex items-center justify-between" onclick="toggleGroup(this)">
+                    <span class="nav-group-title">我的待办</span><i class="fas fa-chevron-down collapse-icon text-[9px]"></i>
+                </div>
+                <div class="nav-children space-y-0.5">
+                    <a href="#" onclick="loadPage('tasks/index.html', this)" data-crumb="我的待办 / 待办任务" class="nav-item flex items-center px-3 py-2.5 rounded-lg"><i class="fas fa-list-check w-5 text-center mr-2.5"></i><span>待办任务</span><span class="ml-auto text-[10px] px-1.5 py-0.5 rounded-md bg-red-500/20 text-red-300 font-semibold">8</span></a>
+                </div>
+            </nav>
+
+            <div class="mt-auto px-4 pb-5 pt-3">
+                <div class="rounded-xl p-3.5" style="background:linear-gradient(145deg,rgba(242,107,33,.16),rgba(242,107,33,.05)); border:1px solid rgba(242,107,33,.18)">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] text-orange-200/70 uppercase tracking-wider font-semibold">店铺服务分</span>
+                        <i class="fas fa-arrow-trend-up text-orange-300 text-[11px]"></i>
+                    </div>
+                    <div class="flex items-baseline mt-1.5">
+                        <span class="text-2xl font-bold text-white tracking-tight">4.92</span>
+                        <span class="text-[10px] text-emerald-300 ml-2 font-medium">优于 96% 同行</span>
+                    </div>
+                    <div class="w-full h-1 rounded-full mt-2.5 bg-white/10"><div class="h-1 rounded-full w-[92%]" style="background:linear-gradient(90deg,#FDBA74,#F26B21)"></div></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-4 portal-container" style="background:var(--canvas)">
+            <iframe id="mainFrame" src="dashboard/index.html?sharecode=SGVWZHKW5V" class="w-full h-full border-0" style="border-radius:14px; box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -16px rgba(16,24,40,.18); border:1px solid var(--line)"></iframe>
+        </main>
+    </div>
+
+    <script>
+        function setCrumb(page) {
+            const el = document.querySelector('.nav-item[onclick*="' + page.split('?')[0] + '"]');
+            if (el && el.dataset.crumb) document.getElementById('crumb').textContent = el.dataset.crumb;
+        }
+        function loadPage(page, el) {
+            document.getElementById('mainFrame').src = window.__withSC(page);
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active-nav'));
+            if (el) el.classList.add('active-nav');
+            setCrumb(page);
+        }
+        function loadPageByPath(page) {
+            document.getElementById('mainFrame').src = window.__withSC(page);
+            let found = false;
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active-nav');
+                const onclick = item.getAttribute('onclick') || '';
+                if (onclick.includes(page.split('?')[0])) { item.classList.add('active-nav'); found = true; }
+            });
+            if (!found && page.startsWith('order/detail')) {
+                const el = document.querySelector('.nav-item[onclick*="order/detail.html"]');
+                if (el) { el.classList.add('active-nav'); el.dataset.crumb = '工单履约 / 工单详情'; }
+            }
+            setCrumb(page);
+        }
+        function toggleGroup(header) {
+            const children = header.nextElementSibling;
+            children.classList.toggle('collapsed');
+            header.querySelector('.collapse-icon')?.classList.toggle('rotated');
+        }
+        window.addEventListener('message', function (e) {
+            if (!e.data || !e.data.type) return;
+            if (e.data.type === 'navigate') {
+                if (/^https?:/.test(e.data.to)) window.open(e.data.to);
+                else loadPageByPath(e.data.to);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-width="standard">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钢信汇 · 钢铁产业互联网平台</title>
+<meta name="description" content="覆盖现货交易、行情数据、供应链服务与招商入驻的一站式钢铁产业互联网平台">
+<meta name="generator" content="b2b-portal-design A2 floor-site 0.8.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20class%3D%22brand__svg%22%20viewBox%3D%220%200%2048%2048%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20role%3D%22img%22%20aria-label%3D%22%E9%92%A2%E4%BF%A1%E6%B1%87%20%E5%93%81%E7%89%8C%E6%A0%87%E8%AF%86%22%3E%0A%20%20%3Cpath%20d%3D%22M14%202.5H34L45.5%2014V34L34%2045.5H14L2.5%2034V14Z%22%20fill%3D%22%230B1220%22%20stroke%3D%22%23F26B21%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M11.5%2014.5H36.5V19H11.5Z%22%20fill%3D%22%23F7FAFF%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M21%2019H27V29H21Z%22%20fill%3D%22%239FB0C9%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M11.5%2029H36.5V33.5H11.5Z%22%20fill%3D%22%23F7FAFF%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M9%2035L18%2027L26.5%2030L38.5%2015%22%20fill%3D%22none%22%20stroke%3D%22%23FFB25A%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%229%22%20cy%3D%2235%22%20r%3D%222.2%22%20fill%3D%22%23FFB25A%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2215%22%20r%3D%223.1%22%20fill%3D%22%23F26B21%22%2F%3E%0A%3C%2Fsvg%3E">
+<meta name="theme-color" content="#0B1220">
+<style>
+:root{
+  --ink:#0B1220; --ink-2:#111D31; --ink-3:#1B2A42;
+  --paper:#F4F6F9; --paper-2:#FFFFFF; --paper-3:#E7ECF3;
+  --text:#16202F; --text-2:#55627A; --text-3:#8A96AA;
+  --light:#F7FAFF; --light-2:#C7D3E4;
+  --accent:#F26B21; --accent-2:#FFB25A; --accent-dark:#C74E12;
+  --up:#D93A3F; --down:#128A4C; --up-on-dark:#FF7A7F; --down-on-dark:#57D68D;
+  --line:#E2E8F2; --line-dark:rgba(255,255,255,.14);
+  --radius:14px; --shadow:0 18px 48px rgba(11,18,32,.13);
+  --maxw-standard:1256px; --maxw-wide:1760px;
+  --maxw:var(--maxw-standard);
+  --gutter:28px; --nav-gap:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+
+/* ---------- 顶部导航：每项一个独立功能楼层 ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;height:72px;display:flex;align-items:center;background:rgba(11,18,32,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark);transition:background .3s ease}
+.nav.solid{background:rgba(11,18,32,.94)}
+.nav__wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:var(--nav-gap)}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0;color:var(--light)}
+.brand__svg{width:38px;height:38px;flex-shrink:0;display:block}
+.brand__word{display:flex;flex-direction:column;gap:2px;line-height:1.12}
+.brand__name{font-size:18px;font-weight:800;letter-spacing:1.6px;white-space:nowrap}
+.brand__en{font-size:9px;font-weight:700;letter-spacing:2.3px;color:var(--accent-2);white-space:nowrap}
+.brand--lg .brand__svg{width:92px;height:92px}
+.brand--lg .brand__name{font-size:28px;letter-spacing:2.4px}
+.brand--lg .brand__en{font-size:11px;letter-spacing:2.2px;margin-top:6px;white-space:normal;line-height:1.45}
+.nav__menu{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav__link{position:relative;padding:9px 15px;font-size:14px;color:var(--light-2);border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.nav__link:hover{color:var(--light);background:rgba(255,255,255,.07)}
+.nav__link.on{color:var(--light);font-weight:700}
+.nav__link.on:after{content:"";position:absolute;left:15px;right:15px;bottom:1px;height:2px;border-radius:2px;background:var(--accent-2)}
+.nav__no{font-size:10px;color:var(--accent-2);font-weight:800;margin-right:5px;letter-spacing:.5px}
+/* 0.8.0 菜单可扩展：≥compactThreshold 项自动压缩；同 group 的连续项用细竖线分组 */
+.nav__full{display:none}
+.nav__menu.nav--compact{gap:1px}
+.nav__menu.nav--compact .nav__link{padding:9px 10px;font-size:13px}
+.nav__menu.nav--compact .nav__no{display:none}
+.nav__link[data-group-start="1"]{box-shadow:inset 1px 0 0 rgba(255,255,255,.18);margin-left:7px;padding-left:16px}
+/* 紧凑模式由构建器按菜单项数加 class，不引入新断点 */
+.nav__cta{padding:9px 17px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.nav__cta:hover{background:var(--accent-dark)}
+.nav__burger{display:none;width:38px;height:38px;border:1px solid var(--line-dark);border-radius:9px;background:transparent;color:var(--light);font-size:19px;cursor:pointer;margin-left:auto}
+
+/* ---------- 0.6.0 版式切换器（≥1100px 才占导航，避免挤压菜单） ---------- */
+.nav__width{display:none;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-dark);border-radius:999px;background:rgba(255,255,255,.06);flex-shrink:0}
+.nav__width-label{font-size:11px;letter-spacing:1px;color:var(--light-2);padding:0 6px;white-space:nowrap}
+.nav__width button{appearance:none;border:0;background:transparent;color:var(--light-2);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.nav__width button:hover{color:var(--light)}
+.nav__width button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (min-width:1100px){.nav__width{display:flex}}
+
+/* ---------- 0.5.0 内容密度组件 ---------- */
+.logo-stage{display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:center}
+.logo-stage__main{display:flex;align-items:center;gap:16px;padding:28px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line-dark)}
+.logo-stage__main .brand__svg{width:76px;height:76px}
+.logo-stage__vars{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.logo-chip{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper-2);font-size:12px;color:var(--text-2)}
+.logo-chip .brand__svg{width:26px;height:26px}
+.logo-chip--dark{background:var(--ink);border-color:var(--line-dark);color:var(--light-2)}
+.logo-chip--mono .brand__svg{filter:grayscale(1)}
+.ticker{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper-2)}
+.ticker__row{display:grid;grid-template-columns:92px 1fr 120px 110px 92px;gap:12px;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line);font-size:13px}
+.ticker__row:last-child{border-bottom:0}
+.ticker__row:hover{background:#F8FAFD}
+.ticker__time{color:var(--text-3);font-size:12px}
+.ticker__state{font-size:12px;font-weight:700;color:var(--down)}
+.ticker__state--wait{color:var(--accent-dark)}
+.chart-switch{display:flex;gap:8px;flex-wrap:wrap}
+.chart-switch button{padding:8px 16px;border-radius:8px;border:1px solid var(--line-dark);background:rgba(255,255,255,.05);color:var(--light-2);font-size:13px;cursor:pointer}
+.chart-switch button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.chart-pane{display:none}
+.chart-pane.on{display:block}
+.calc{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;align-items:end}
+.calc__out{padding:20px 22px;border-radius:var(--radius);background:var(--ink);color:#fff;min-height:104px}
+.calc__out span{display:block;font-size:12px;color:var(--light-2);margin-bottom:6px}
+.calc__out b{font-size:30px;font-weight:900;color:var(--accent-2)}
+.milestone{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.milestone__item{padding:20px 22px;border-left:3px solid var(--accent);background:var(--paper-2);border-radius:0 var(--radius) var(--radius) 0}
+.milestone__y{font-size:12px;font-weight:800;color:var(--accent-dark);letter-spacing:1.4px}
+.milestone__item b{display:block;font-size:16px;margin:6px 0}
+.milestone__item p{font-size:13px;color:var(--text-2)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:6px 12px;border-radius:8px;background:var(--paper-3);font-size:12px;color:var(--text-2)}
+.pill--dark{background:rgba(255,255,255,.07);color:var(--light-2)}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.matrix__item{position:relative;padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper-2)}
+.matrix__item b{display:block;font-size:17px;margin:12px 0 8px}
+.matrix__item p{font-size:13px;color:var(--text-2)}
+.matrix__no{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--accent)}
+.matrix--dark .matrix__item{background:var(--ink-2);border-color:var(--line-dark);color:var(--light)}
+.matrix--dark .matrix__item p{color:var(--light-2)}
+.matrix--dark .matrix__no{color:var(--accent-2)}
+
+/* ---------- 通用按钮 / 文本 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:9px;font-size:15px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--primary{background:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--accent-dark)}
+.btn--ghost{border-color:rgba(255,255,255,.4);color:var(--light);background:rgba(255,255,255,.06)}
+.btn--ghost:hover{background:rgba(255,255,255,.14)}
+.btn--line{border-color:var(--line);color:var(--text);background:var(--paper-2)}
+.btn--line:hover{border-color:var(--accent)}
+.btn--sm{padding:8px 14px;font-size:13px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+.kicker:before{content:"";width:24px;height:2px;background:var(--accent)}
+.kicker--light{color:var(--accent-2)}
+.kicker--light:before{background:var(--accent-2)}
+.h2{font-size:clamp(27px,3.4vw,42px);line-height:1.25;font-weight:800;letter-spacing:-.5px;margin:14px 0 14px}
+.h2 em{font-style:normal;color:var(--accent)}
+.lead{font-size:16px;color:var(--text-2);max-width:660px}
+.lead--light{color:var(--light-2)}
+
+/* ---------- 楼层子 Hero / 首页全屏 Hero ---------- */
+.floor-hero{position:relative;min-height:430px;display:flex;align-items:flex-end;padding:132px 0 62px;overflow:hidden;background:var(--ink)}
+.floor-hero__media,.home-hero__media{position:absolute;inset:0;overflow:hidden}
+.floor-hero__img,.home-hero__img{width:100%;height:100%;object-fit:cover;object-position:center}
+.floor-hero__veil,.home-hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,22,.94) 0%,rgba(6,12,22,.72) 48%,rgba(6,12,22,.38) 100%),linear-gradient(0deg,rgba(6,12,22,.92),transparent 62%)}
+.floor-hero__inner,.home-hero__inner{position:relative;z-index:2;width:100%}
+.floor-hero__no{font-size:82px;line-height:1;font-weight:900;color:rgba(255,255,255,.14);letter-spacing:-4px;margin-bottom:-14px}
+.floor-hero__title{font-size:clamp(30px,4.4vw,54px);font-weight:800;color:#fff;line-height:1.16;letter-spacing:-1px}
+.floor-hero__title em{font-style:normal;color:var(--accent-2)}
+.floor-hero__desc{color:var(--light-2);font-size:16px;max-width:680px;margin-top:14px}
+.crumb{display:flex;gap:9px;align-items:center;font-size:12px;color:var(--light-2);margin-bottom:20px}
+.crumb a:hover{color:var(--accent-2)}
+.home-hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+.home-hero__veil{background:linear-gradient(90deg,rgba(6,12,22,.95) 0%,rgba(6,12,22,.76) 46%,rgba(6,12,22,.34) 100%),linear-gradient(0deg,rgba(6,12,22,.96),transparent 58%)}
+.home-hero__grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:72px 72px;z-index:1}
+.home-hero__title{font-size:clamp(38px,6.2vw,82px);line-height:1.08;font-weight:900;color:#fff;letter-spacing:-2px;max-width:900px}
+.home-hero__title em{font-style:normal;color:var(--accent-2)}
+.home-hero__desc{color:var(--light-2);font-size:clamp(15px,1.5vw,19px);max-width:620px;margin-top:22px}
+.home-hero__btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.home-hero__caps{display:flex;gap:12px;flex-wrap:wrap;margin-top:46px}
+.cap{display:flex;flex-direction:column;gap:2px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);min-width:150px}
+.cap b{color:#fff;font-size:23px;font-weight:800;line-height:1.2}
+.cap span{font-size:12px;color:var(--light-2)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;color:var(--light-2);font-size:11px;letter-spacing:2px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--accent-2),transparent)}
+.fx-anim .home-hero__img{animation:kenburns 22s ease-out both}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+
+/* ---------- 区块 / 卡片 / 图片 ---------- */
+.sec{padding:88px 0}
+.sec--tight{padding:64px 0}
+.sec--dark{background:var(--ink);color:var(--light)}
+.sec--dark .h2{color:#fff}
+.sec--dark .lead{color:var(--light-2)}
+.sec--paper{background:var(--paper-2)}
+.sec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:38px;flex-wrap:wrap}
+.sec__head .h2{margin-bottom:0}
+.grid{display:grid;gap:20px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--4{grid-template-columns:repeat(4,1fr)}
+.grid--5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#CFD9E8}
+.card__body{padding:24px}
+.card__title{font-size:19px;font-weight:800;margin-bottom:8px}
+.card__desc{font-size:14px;color:var(--text-2)}
+.card__meta{font-size:12px;color:var(--text-3);margin-top:14px}
+.card--dark{background:var(--ink-2);border-color:var(--line-dark);color:var(--light)}
+.card--dark .card__desc{color:var(--light-2)}
+.photo-frame{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ink-2),var(--ink-3));border-radius:var(--radius)}
+.photo-frame>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .photo-frame>img{transform:scale(1.06)}
+.photo-frame.img-fallback:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+.photo-frame.img-fallback:after{content:"产业实景图";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--light-2);font-size:12px;letter-spacing:2px;white-space:nowrap}
+.photo-veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,12,22,.86),rgba(6,12,22,.05) 68%);pointer-events:none}
+.photo-caption{position:absolute;left:20px;bottom:18px;z-index:2;color:#fff;font-size:14px;font-weight:700}
+.tag{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;background:rgba(242,107,33,.12);color:var(--accent-dark)}
+.tag--dark{background:rgba(255,178,90,.14);color:var(--accent-2)}
+.tag--muted{background:var(--paper-3);color:var(--text-2)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:12px;border:1px solid var(--line);color:var(--text-2);background:var(--paper-2)}
+.badge--dark{border-color:var(--line-dark);color:var(--light-2);background:rgba(255,255,255,.05)}
+.up{color:var(--up);font-weight:700}
+.down{color:var(--down);font-weight:700}
+.up-dark{color:var(--up-on-dark);font-weight:700}
+.down-dark{color:var(--down-on-dark);font-weight:700}
+
+/* ---------- 数字 / 表格 / 时间轴 / 表单 ---------- */
+.stat{padding:26px 22px;border-radius:var(--radius);background:var(--paper-2);border:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900;line-height:1.15;color:var(--text)}
+.stat span{font-size:13px;color:var(--text-2)}
+.stat small{display:block;font-size:12px;color:var(--text-3);margin-top:8px}
+.stat--dark{background:var(--ink-2);border-color:var(--line-dark)}
+.stat--dark b{color:#fff}
+.stat--dark span{color:var(--light-2)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th{background:var(--paper-3);color:var(--text-2);font-size:12px;letter-spacing:.5px;text-align:left;padding:13px 16px;white-space:nowrap}
+td{padding:15px 16px;border-top:1px solid var(--line);white-space:nowrap}
+tbody tr:hover{background:#F8FAFD}
+td b{font-weight:700}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.filters input,.filters select,.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);font-size:14px;outline:none;color:var(--text)}
+.filters input:focus,.filters select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.filters input{min-width:230px;flex:1}
+.filters select{min-width:150px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:700;color:var(--text-2)}
+.field--full{grid-column:1 / -1}
+.field textarea{min-height:110px;resize:vertical}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.timeline__item{position:relative;padding:24px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
+.timeline__no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:14px;margin-bottom:14px}
+.timeline__item b{display:block;font-size:16px;margin-bottom:6px}
+.timeline__item p{font-size:13px;color:var(--text-2)}
+.checklist{display:grid;gap:10px}
+.checklist li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-2)}
+.checklist li:before{content:"✓";flex-shrink:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(242,107,33,.14);color:var(--accent-dark);font-size:12px;font-weight:800}
+.faq{border-top:1px solid var(--line)}
+.faq__item{border-bottom:1px solid var(--line);padding:18px 0}
+.faq__item b{display:block;font-size:15px;margin-bottom:6px}
+.faq__item p{font-size:14px;color:var(--text-2)}
+
+/* ---------- 楼层导览 / CTA / 页脚 ---------- */
+.floor-card{position:relative;display:flex;flex-direction:column;min-height:330px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--ink)}
+.floor-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.floor-card:hover .floor-card__img{transform:scale(1.07)}
+.floor-card__veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,12,22,.96) 6%,rgba(6,12,22,.5) 62%,rgba(6,12,22,.2))}
+.floor-card__body{position:relative;z-index:2;margin-top:auto;padding:26px;color:#fff}
+.floor-card__no{font-size:12px;letter-spacing:2px;font-weight:800;color:var(--accent-2)}
+.floor-card__title{font-size:25px;font-weight:800;margin:6px 0 8px}
+.floor-card__desc{font-size:13px;color:var(--light-2);line-height:1.6;min-height:42px}
+.floor-card__link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:13px;font-weight:700;color:var(--accent-2)}
+.cta-band{position:relative;padding:100px 0;color:#fff;overflow:hidden;background:var(--ink)}
+.cta-band__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.cta-band__veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,22,.94),rgba(6,12,22,.6))}
+.cta-band__inner{position:relative;z-index:2}
+.footer{background:#080F1B;color:var(--light-2);padding:64px 0 26px}
+.footer__grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px;padding-bottom:44px}
+.footer__title{font-size:13px;font-weight:800;color:#fff;letter-spacing:1px;margin-bottom:16px}
+.footer__links{display:grid;gap:9px;font-size:13px}
+.footer__links a:hover{color:var(--accent-2)}
+.footer__about{font-size:13px;line-height:1.8;max-width:340px}
+.footer__bottom{border-top:1px solid var(--line-dark);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-3)}
+.city-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.city-cloud span{padding:7px 14px;border-radius:20px;border:1px solid var(--line-dark);font-size:13px;color:var(--light-2);background:rgba(255,255,255,.04)}
+.spark{width:100%;height:46px;display:block}
+.bar{height:6px;border-radius:4px;background:var(--paper-3);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+
+/* ---------- 进场动效（隐藏态只挂在 JS 添加的根类下） ---------- */
+.fx-anim .reveal{opacity:0;transform:translateY(26px)}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.fx-anim [data-stagger]>* {opacity:0;transform:translateY(18px)}
+[data-stagger]>* {transition:opacity .55s ease,transform .55s ease}
+[data-stagger]>.in{opacity:1;transform:none}
+.toast{position:fixed;right:24px;bottom:26px;z-index:99;padding:13px 20px;border-radius:10px;background:var(--ink-3);color:#fff;font-size:14px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fx-anim .home-hero__img{animation:none}
+  .fx-anim .reveal,.fx-anim [data-stagger]>* {opacity:1;transform:none}
+  .reveal,[data-stagger]>* {transition:none}
+  .card:hover,.btn:hover,.card:hover .photo-frame>img,.floor-card:hover .floor-card__img{transform:none}
+}
+@media (max-width: 767px){
+  .wrap,.nav__wrap{padding:0 18px}
+  .nav{height:62px}
+  .nav__menu{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 18px;background:rgba(8,15,27,.98);border-bottom:1px solid var(--line-dark)}
+  .nav__menu.open{display:flex}
+  .nav__link{padding:12px 8px;border-bottom:1px solid var(--line-dark)}
+  .nav__menu.open .nav__short{display:none}
+  .nav__menu.open .nav__full{display:inline}
+  .nav__menu.open .nav__no{display:inline}
+  .nav__menu.open .nav__link[data-group-start="1"]{box-shadow:none;margin-left:0;padding-left:8px}
+  .nav__link.on:after{display:none}
+  .nav__cta{margin-top:12px;text-align:center}
+  .nav__burger{display:block}
+  .nav__wrap{gap:12px}
+  .brand__en{display:none}
+  .sec{padding:62px 0}
+  .sec--tight{padding:44px 0}
+  .grid--2,.grid--3,.grid--4,.grid--5,.matrix,.milestone{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .logo-stage{grid-template-columns:1fr;gap:24px}
+  .calc{grid-template-columns:1fr 1fr}
+  .ticker__row{grid-template-columns:1fr 1fr;gap:6px}
+  .footer__grid{grid-template-columns:repeat(2,1fr);gap:28px}
+  .floor-hero{min-height:360px;padding:110px 0 44px}
+  .floor-hero__no{font-size:56px}
+  .home-hero{min-height:88vh}
+  .home-hero__caps{gap:8px}
+  .cap{min-width:120px;padding:11px 14px}
+  .cap b{font-size:19px}
+  .form-grid{grid-template-columns:1fr}
+  .sec__head{margin-bottom:26px}
+}
+@media (max-width: 639px){
+  .grid--2,.grid--3,.grid--4,.grid--5,.timeline,.matrix,.milestone,.calc{grid-template-columns:1fr}
+  .home-hero__title{letter-spacing:-1px}
+  .h2{font-size:27px}
+  .footer__grid{grid-template-columns:1fr}
+  .floor-card{min-height:280px}
+  .btn{padding:12px 20px}
+}
+/* ---------- 0.6.0 两种宽度风格：标准版保持 0.5.0 观感，宽幅版整页放大 ---------- */
+html[data-width="wide"]{
+  /* 94vw 收敛防溢出，但不得比标准版更窄（小视口两种风格自然合流） */
+  --maxw:max(var(--maxw-standard),min(var(--maxw-wide),94vw));
+  --gutter:40px;
+  --nav-gap:38px;
+}
+@media (min-width:768px){
+  html[data-width="wide"] .wrap,html[data-width="wide"] .nav__wrap{padding:0 var(--gutter)}
+  html[data-width="wide"] .sec{padding:112px 0}
+  html[data-width="wide"] .sec--tight{padding:80px 0}
+  html[data-width="wide"] .h2{font-size:clamp(32px,2.9vw,48px)}
+  html[data-width="wide"] .lead{max-width:820px;font-size:17px}
+  html[data-width="wide"] .grid{gap:28px}
+  html[data-width="wide"] .home-hero{min-height:96vh}
+  html[data-width="wide"] .home-hero__title{font-size:clamp(46px,6.6vw,104px);max-width:1180px}
+  html[data-width="wide"] .home-hero__desc{max-width:760px;font-size:clamp(16px,1.3vw,21px)}
+  html[data-width="wide"] .home-hero__caps{gap:16px}
+  html[data-width="wide"] .cap{min-width:178px;padding:17px 24px}
+  html[data-width="wide"] .floor-hero{min-height:500px}
+  html[data-width="wide"] .floor-hero__title{font-size:clamp(36px,4.2vw,64px)}
+  html[data-width="wide"] .floor-hero__desc{max-width:820px;font-size:17px}
+  html[data-width="wide"] .floor-card{min-height:380px}
+  html[data-width="wide"] table{font-size:15px}
+  html[data-width="wide"] .sec__head{margin-bottom:48px}
+}
+
+
+/* ---------- 2F 行情中心深度模块（0.7.0） ---------- */
+.qb-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.qb-tools>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qb-tools input,.qb-tools select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);font-size:14px;min-width:150px;color:var(--text)}
+.qb-tools select{min-width:118px}
+.qb-sum{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text-2)}
+.qb-sum b{font-size:14px;color:var(--text)}
+.qb-table th[data-sort]{cursor:pointer;user-select:none}
+.qb-table th[data-sort]:hover{color:var(--accent-dark)}
+.qb-spark{width:78px;height:24px;display:block}
+.qb-empty{text-align:center;color:var(--text-3);padding:26px}
+.heat th,.heat td{text-align:center;padding:12px 8px;font-size:12px}
+.heat td b{font-size:13px;color:var(--text)}
+.heat th:first-child,.heat td:first-child{text-align:left}
+.corr{display:grid;grid-template-columns:repeat(6,minmax(58px,1fr));gap:4px;min-width:360px}
+.corr span{padding:9px 4px;text-align:center;border-radius:6px;background:var(--paper-3);color:var(--text);font-size:12px}
+.corr span.corr--h{background:transparent;font-weight:700;color:var(--text-2)}
+.cost-chain{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cost-node{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);border-top:3px solid var(--accent)}
+.cost-node b{display:block;font-size:21px;margin:6px 0;color:var(--text)}
+.cost-node small{display:block;color:var(--text-3);font-size:12px}
+.vol-row{display:grid;grid-template-columns:96px 1fr 50px;gap:10px;align-items:center;font-size:13px;color:var(--text-2)}
+.vol-row .bar{margin:0}
+.m-out{font-size:28px;font-weight:800;margin:6px 0;color:var(--down)}
+@media (max-width:767px){.cost-chain{grid-template-columns:repeat(2,1fr)}.qb-tools input,.qb-tools select{flex:1;min-width:0}.corr{font-size:11px}}
+</style>
+</head>
+<body data-page="floor" data-floor="home" data-imagery="floors" data-site="钢信汇" data-nav-count="9" data-floor-count="9" data-floor-ids="home,trade,market,service,join,about,finance,receipt,logistics" data-floor-nos="1F,2F,3F,4F,5F,6F,7F,8F">
+
+<header class="nav" id="nav">
+  <div class="nav__wrap">
+    <a class="brand" href="index.html" aria-label="钢信汇 首页">
+      <svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钢信汇 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M11.5 14.5H36.5V19H11.5Z" fill="#F7FAFF"/>
+  <path d="M21 19H27V29H21Z" fill="#9FB0C9"/>
+  <path d="M11.5 29H36.5V33.5H11.5Z" fill="#F7FAFF"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg>
+      <span class="brand__word"><span class="brand__name">钢信汇</span><span class="brand__en">STEEL INDUSTRIAL INTERNET</span></span>
+    </a>
+    <nav class="nav__menu nav--compact" id="navMenu" aria-label="一级功能楼层导航">
+      <a class="nav__link on" href="index.html" title="首页" aria-current="page"><span class="nav__short">首页</span><span class="nav__full">首页</span></a>
+      <a class="nav__link" href="trade.html" title="现货交易"><span class="nav__no">1F</span><span class="nav__short">现货交易</span><span class="nav__full">现货交易</span></a>
+      <a class="nav__link" href="market.html" title="行情中心"><span class="nav__no">2F</span><span class="nav__short">行情中心</span><span class="nav__full">行情中心</span></a>
+      <a class="nav__link" href="service.html" title="供应链服务"><span class="nav__no">3F</span><span class="nav__short">供应链服务</span><span class="nav__full">供应链服务</span></a>
+      <a class="nav__link" href="join.html" title="招商入驻"><span class="nav__no">4F</span><span class="nav__short">招商入驻</span><span class="nav__full">招商入驻</span></a>
+      <a class="nav__link" href="about.html" title="关于平台"><span class="nav__no">5F</span><span class="nav__short">关于平台</span><span class="nav__full">关于平台</span></a>
+      <a class="nav__link" href="finance.html" title="融资服务" data-group-start="1" data-group="履约与金融"><span class="nav__no">6F</span><span class="nav__short">融资</span><span class="nav__full">融资服务</span></a>
+      <a class="nav__link" href="receipt.html" title="仓单服务"><span class="nav__no">7F</span><span class="nav__short">仓单</span><span class="nav__full">仓单服务</span></a>
+      <a class="nav__link" href="logistics.html" title="物流服务"><span class="nav__no">8F</span><span class="nav__short">物流</span><span class="nav__full">物流服务</span></a>
+    </nav>
+    <div class="nav__width" id="widthSwitch" role="group" aria-label="页面宽度风格">
+      <span class="nav__width-label">版式</span>
+      <button type="button" data-width-mode="standard" aria-pressed="false" title="标准版：内容区 1200">1200</button>
+      <button type="button" data-width-mode="wide" aria-pressed="false" title="宽幅版：内容区 1680">1680</button>
+    </div>
+    <a class="nav__cta" href="join.html">申请入驻</a>
+    <button class="nav__burger" id="navBurger" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- 首页：品牌首屏 + 配置驱动的一级功能楼层导览（      <a class="floor-card" href="trade.html" data-floor-card="trade">
+        <img class="floor-card__img" src="images/u04.webp" alt="集装箱堆场俯拍" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">1F · TRADE</span>
+          <div class="floor-card__title">现货交易</div>
+          <p class="floor-card__desc">产地资源挂牌、实时牌价、批量询价与履约追踪，四大品类一屏筛选。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="market.html" data-floor-card="market">
+        <img class="floor-card__img" src="images/u29.webp" alt="深色数据光轨纹理" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">2F · MARKET</span>
+          <div class="floor-card__title">行情中心</div>
+          <p class="floor-card__desc">盘面速览、期现基差、量仓库存与成本传导，区域热力与波动相关一屏对照，口径可追溯。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="service.html" data-floor-card="service">
+        <img class="floor-card__img" src="images/p16.webp" alt="集装箱货轮与港口岸桥" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">3F · SERVICE</span>
+          <div class="floor-card__title">供应链服务</div>
+          <p class="floor-card__desc">仓储监管、干线物流、产业金融、第三方质检，交付全程可视。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="join.html" data-floor-card="join">
+        <img class="floor-card__img" src="images/u24.webp" alt="现代企业会议空间" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">4F · JOIN</span>
+          <div class="floor-card__title">招商入驻</div>
+          <p class="floor-card__desc">钢厂、贸易商、仓储与加工企业四步开通，权益与资质一次讲清。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="about.html" data-floor-card="about">
+        <img class="floor-card__img" src="images/u01.webp" alt="钢结构施工现场俯拍" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">5F · ABOUT</span>
+          <div class="floor-card__title">关于平台</div>
+          <p class="floor-card__desc">平台实力、合规资质、客户案例与服务网络，可与我们直接联系。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="finance.html" data-floor-card="finance">
+        <img class="floor-card__img" src="images/u31.webp" alt="俯拍办公桌与协作场景" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">6F · FINANCE</span>
+          <div class="floor-card__title">融资服务</div>
+          <p class="floor-card__desc">四类融资产品、额度试算、费率对照与风控闸门，把货权变成可周转的资金。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="receipt.html" data-floor-card="receipt">
+        <img class="floor-card__img" src="images/p10.webp" alt="高架仓库货架通道" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">7F · RECEIPT</span>
+          <div class="floor-card__title">仓单服务</div>
+          <p class="floor-card__desc">仓单列表可筛选、生命周期六节点、字段字典与防伪校验，货权清晰可查。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="logistics.html" data-floor-card="logistics">
+        <img class="floor-card__img" src="images/u15.webp" alt="公路重型卡车正面" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">8F · LOGISTICS</span>
+          <div class="floor-card__title">物流服务</div>
+          <p class="floor-card__desc">三种运输方式对比、运费试算、运单追踪与时效 SLA，干线网络一屏掌握。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a> 由构建器渲染）。 -->
+<section class="home-hero" id="top">
+  <div class="home-hero__media" id="heroMedia">
+    <img class="home-hero__img" src="images/u30.webp" alt="钢铁焊接作业现场，飞溅的火花" loading="eager" onerror="imgFallback(this)">
+  </div>
+  <div class="home-hero__veil"></div>
+  <div class="home-hero__grid"></div>
+  <div class="home-hero__inner">
+    <div class="wrap">
+      <span class="kicker kicker--light">钢铁产业互联网 · 全链路服务平台</span>
+      <h1 class="home-hero__title" style="margin-top:18px">让每一吨钢<br>都有<em>确定的去处</em></h1>
+      <p class="home-hero__desc">从产地资源、实时行情到仓储物流与质量追溯，钢信汇 把分散的钢铁交易环节连成一条可查、可控、可结算的链路。</p>
+      <div class="home-hero__btns">
+        <a class="btn btn--primary" href="trade.html">进入现货交易 <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="about.html">了解平台实力</a>
+      </div>
+      <div class="home-hero__caps" data-stagger>
+        <div class="cap"><b>2,860<span style="font-size:14px"> 家</span></b><span>平台认证采购企业</span></div>
+        <div class="cap"><b>38.6<span style="font-size:14px"> 万吨</span></b><span>年度平台撮合量</span></div>
+        <div class="cap"><b>214<span style="font-size:14px"> 座</span></b><span>合作仓储与加工网点</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><i></i></div>
+</section>
+
+<section class="sec sec--tight sec--paper">
+  <div class="wrap">
+    <div class="grid grid--4" data-stagger>
+      <div class="stat"><b data-count="2,860">0</b><span>认证采购企业</span><small>覆盖 26 个省级区域（演示数据）</small></div>
+      <div class="stat"><b data-count="38.6">0</b><span>年度撮合量 · 万吨</span><small>2026 演示口径，非真实经营数据</small></div>
+      <div class="stat"><b data-count="214">0</b><span>合作仓储网点</span><small>含 17 个自有监管仓</small></div>
+      <div class="stat"><b data-count="99.2">0</b><span>履约准时率 · %</span><small>以平台签收单为统计口径</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="floors">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker">Configurable Functional Floors</span>
+        <h2 class="h2">8 个一级功能楼层，<em>各成一整套业务</em></h2>
+        <p class="lead">顶部菜单的每一项都是一个独立的一级功能页：挂牌交易、行情数据、履约服务、商家入驻、平台背书，再往金融、仓单与物流延伸，各自有完整的数据、工具与操作入口。菜单与导览卡均由站点配置生成，新增一级功能无需改页面。</p>
+      </div>
+      <a class="btn btn--line" href="about.html">查看平台全貌 →</a>
+    </div>
+    <div class="grid grid--3" data-stagger>
+      <a class="floor-card" href="trade.html" data-floor-card="trade">
+        <img class="floor-card__img" src="images/u04.webp" alt="集装箱堆场俯拍" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">1F · TRADE</span>
+          <div class="floor-card__title">现货交易</div>
+          <p class="floor-card__desc">产地资源挂牌、实时牌价、批量询价与履约追踪，四大品类一屏筛选。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="market.html" data-floor-card="market">
+        <img class="floor-card__img" src="images/u29.webp" alt="深色数据光轨纹理" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">2F · MARKET</span>
+          <div class="floor-card__title">行情中心</div>
+          <p class="floor-card__desc">盘面速览、期现基差、量仓库存与成本传导，区域热力与波动相关一屏对照，口径可追溯。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="service.html" data-floor-card="service">
+        <img class="floor-card__img" src="images/p16.webp" alt="集装箱货轮与港口岸桥" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">3F · SERVICE</span>
+          <div class="floor-card__title">供应链服务</div>
+          <p class="floor-card__desc">仓储监管、干线物流、产业金融、第三方质检，交付全程可视。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="join.html" data-floor-card="join">
+        <img class="floor-card__img" src="images/u24.webp" alt="现代企业会议空间" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">4F · JOIN</span>
+          <div class="floor-card__title">招商入驻</div>
+          <p class="floor-card__desc">钢厂、贸易商、仓储与加工企业四步开通，权益与资质一次讲清。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="about.html" data-floor-card="about">
+        <img class="floor-card__img" src="images/u01.webp" alt="钢结构施工现场俯拍" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">5F · ABOUT</span>
+          <div class="floor-card__title">关于平台</div>
+          <p class="floor-card__desc">平台实力、合规资质、客户案例与服务网络，可与我们直接联系。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="finance.html" data-floor-card="finance">
+        <img class="floor-card__img" src="images/u31.webp" alt="俯拍办公桌与协作场景" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">6F · FINANCE</span>
+          <div class="floor-card__title">融资服务</div>
+          <p class="floor-card__desc">四类融资产品、额度试算、费率对照与风控闸门，把货权变成可周转的资金。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="receipt.html" data-floor-card="receipt">
+        <img class="floor-card__img" src="images/p10.webp" alt="高架仓库货架通道" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">7F · RECEIPT</span>
+          <div class="floor-card__title">仓单服务</div>
+          <p class="floor-card__desc">仓单列表可筛选、生命周期六节点、字段字典与防伪校验，货权清晰可查。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <a class="floor-card" href="logistics.html" data-floor-card="logistics">
+        <img class="floor-card__img" src="images/u15.webp" alt="公路重型卡车正面" loading="lazy" onerror="imgFallback(this)">
+        <span class="floor-card__veil"></span>
+        <div class="floor-card__body">
+          <span class="floor-card__no">8F · LOGISTICS</span>
+          <div class="floor-card__title">物流服务</div>
+          <p class="floor-card__desc">三种运输方式对比、运费试算、运单追踪与时效 SLA，干线网络一屏掌握。</p>
+          <span class="floor-card__link">进入楼层 →</span>
+        </div>
+      </a>
+      <div class="floor-card" style="background:linear-gradient(150deg,var(--ink-3),var(--ink))">
+        <div class="floor-card__body">
+          <span class="floor-card__no">ALL FLOORS · ONE ACCOUNT</span>
+          <div class="floor-card__title">一个账号，贯通全链路</div>
+          <p class="floor-card__desc">挂牌、询价、行情、仓单、结算共用一套主数据，跨楼层不重复录单。</p>
+          <a class="floor-card__link" href="join.html">申请开通 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dark">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker kicker--light">From Mill To Site</span>
+        <h2 class="h2">把<em>产线到工地</em>之间的每一环连起来</h2>
+      </div>
+    </div>
+    <div class="grid grid--2" style="align-items:center;gap:48px">
+      <div class="photo-frame reveal" style="height:400px;border-radius:18px">
+        <img src="images/u06.webp" alt="工厂自动化产线与输送设备" loading="lazy" onerror="imgFallback(this)">
+        <span class="photo-veil"></span>
+        <span class="photo-caption">源头直连 · 钢厂产线资源同步</span>
+      </div>
+      <div class="reveal">
+        <h3 style="font-size:24px;font-weight:800;color:#fff;margin-bottom:14px">资源不是"挂出来"就算数</h3>
+        <p class="lead lead--light">每一笔挂牌资源绑定产地批次、质保书与仓库垛位；下单后自动进入仓单与物流节点，状态变化实时回写到交易页。</p>
+        <ul class="checklist" style="margin-top:22px">
+          <li>批次 / 炉号 / 质保书与资源一一对应，可逐条追溯</li>
+          <li>仓单、质检、运输节点共用同一业务单据编号</li>
+          <li>异常自动挂起并推送，避免"钱货两不清"</li>
+        </ul>
+        <a class="btn btn--primary" style="margin-top:26px" href="trade.html">查看在售资源 →</a>
+      </div>
+    </div>
+    <div class="grid grid--2" style="align-items:center;gap:48px;margin-top:56px">
+      <div class="reveal">
+        <h3 style="font-size:24px;font-weight:800;margin-bottom:14px">交付靠网络，不靠运气</h3>
+        <p class="lead">214 个合作仓储与加工网点、38 条稳定干线，配合平台监管仓与第三方质检，把跨区域交付拆成可核验的标准节点。</p>
+        <ul class="checklist" style="margin-top:22px">
+          <li>监管仓库存每日盘点，账实差异自动预警</li>
+          <li>干线在途位置与预计到达时间同步给采购方</li>
+          <li>质检报告电子化归档，争议可回溯到原始样本</li>
+        </ul>
+        <a class="btn btn--primary" style="margin-top:26px" href="service.html">了解履约服务 →</a>
+      </div>
+      <div class="photo-frame reveal" style="height:400px;border-radius:18px">
+        <img src="images/u03.webp" alt="集装箱货轮靠泊与岸桥作业" loading="lazy" onerror="imgFallback(this)">
+        <span class="photo-veil"></span>
+        <span class="photo-caption">港口直发 · 跨区域干线协同</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker">Customer Stories</span>
+        <h2 class="h2">他们把<em>采购与交付</em>搬上了平台</h2>
+        <p class="lead">以下案例均为演示虚构，用于说明不同角色在平台上的典型用法。</p>
+      </div>
+      <a class="btn btn--line" href="about.html">全部案例 →</a>
+    </div>
+    <div class="grid grid--3" data-stagger>
+      <a class="card reveal" href="about.html">
+        <div class="photo-frame" style="height:210px;border-radius:0"><img src="images/u21.webp" alt="矿石与碎石特写" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">原料端</span><div class="card__title" style="margin-top:12px">华东某特钢企业</div><p class="card__desc">把原料招标与批次质检搬到线上，对账周期由 9 天压缩到 2 天。</p><div class="card__meta">演示案例 · 数据虚构</div></div>
+      </a>
+      <a class="card reveal" href="about.html">
+        <div class="photo-frame" style="height:210px;border-radius:0"><img src="images/p10.webp" alt="高架仓库货架通道" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">仓储端</span><div class="card__title" style="margin-top:12px">环渤海某监管仓</div><p class="card__desc">接入平台仓单后，垛位与账实差异自动核对，月度盘点人力下降四成。</p><div class="card__meta">演示案例 · 数据虚构</div></div>
+      </a>
+      <a class="card reveal" href="about.html">
+        <div class="photo-frame" style="height:210px;border-radius:0"><img src="images/u12.webp" alt="炼化装置与管廊全景" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">制造端</span><div class="card__title" style="margin-top:12px">沿江某装备制造集团</div><p class="card__desc">多基地集采统一走平台，价格口径与合同模板一次对齐。</p><div class="card__meta">演示案例 · 数据虚构</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 0.5.0 首页增补模块：能力矩阵 / 链路动态 / 行业方案 / 品牌标识。由 build_floor_site.py 插到 CTA 前。 -->
+<section class="sec sec--dark">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker kicker--light">Platform Capability Matrix</span>
+        <h2 class="h2">六项平台能力，<em>每项都能单独落地</em></h2>
+        <p class="lead lead--light">不是把功能堆在首页当图标，而是每一项都对应一个功能楼层、一套业务单据和一组可核验的数据口径。</p>
+      </div>
+      <a class="btn btn--ghost" href="about.html">平台全貌 →</a>
+    </div>
+    <div class="matrix matrix--dark" data-stagger>
+      <a class="matrix__item" href="trade.html"><span class="matrix__no">01 / RESOURCE</span><b>产地资源挂牌</b><p>批次、炉号、质保书与垛位绑定，资源状态随仓单实时回写。</p><span class="floor-card__link" style="margin-top:14px">进入 1F →</span></a>
+      <a class="matrix__item" href="market.html"><span class="matrix__no">02 / INDEX</span><b>价格指数与研读</b><p>分品种、分区域、分周期口径，涨红跌绿，异动可追溯到样本来源。</p><span class="floor-card__link" style="margin-top:14px">进入 2F →</span></a>
+      <a class="matrix__item" href="service.html"><span class="matrix__no">03 / WAREHOUSE</span><b>仓单与监管</b><p>合作仓每日盘点，账实差异自动挂起，仓单可直接用于后续结算。</p><span class="floor-card__link" style="margin-top:14px">进入 3F →</span></a>
+      <a class="matrix__item" href="service.html"><span class="matrix__no">04 / LOGISTICS</span><b>干线与在途可视</b><p>38 条稳定干线，节点时间回传，预计到达与签收状态同步采购方。</p><span class="floor-card__link" style="margin-top:14px">进入 3F →</span></a>
+      <a class="matrix__item" href="join.html"><span class="matrix__no">05 / SETTLEMENT</span><b>对账与账期</b><p>业务单据共用编号，多基地集采一次对账，账期规则按入驻类型配置。</p><span class="floor-card__link" style="margin-top:14px">进入 4F →</span></a>
+      <a class="matrix__item" href="about.html"><span class="matrix__no">06 / QUALITY</span><b>质检与追溯</b><p>第三方报告电子化归档，争议可回溯到原始样本与采样时间。</p><span class="floor-card__link" style="margin-top:14px">进入 5F →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker">Live Chain · Demo Feed</span>
+        <h2 class="h2">链路上的<em>一天</em></h2>
+        <p class="lead">以下为演示虚构的业务动态，用于说明资源、行情、仓单、履约之间的状态如何串起来。</p>
+      </div>
+      <span class="badge">演示数据 · 非真实成交</span>
+    </div>
+    <div class="ticker reveal">
+      <div class="ticker__row"><span class="ticker__time">09:12</span><b>热轧卷板 Q235B 3.0mm · 华东库</b><span>1,240 吨</span><span>1F 挂牌</span><span class="ticker__state">已匹配</span></div>
+      <div class="ticker__row"><span class="ticker__time">09:38</span><b>螺纹钢 HRB400E 20mm · 华北产区</b><span>860 吨</span><span>2F 行情</span><span class="ticker__state">价格更新</span></div>
+      <div class="ticker__row"><span class="ticker__time">10:05</span><b>监管仓垛位复核 · 批次 B-2026-118</b><span>32 垛</span><span>3F 仓单</span><span class="ticker__state">账实一致</span></div>
+      <div class="ticker__row"><span class="ticker__time">11:24</span><b>干线在途节点回传 · 济南至武汉</b><span>18 车</span><span>3F 履约</span><span class="ticker__state ticker__state--wait">在途</span></div>
+      <div class="ticker__row"><span class="ticker__time">13:50</span><b>第三方质检报告归档 · 镀锌板卷</b><span>6 份</span><span>5F 追溯</span><span class="ticker__state">已归档</span></div>
+      <div class="ticker__row"><span class="ticker__time">15:16</span><b>加工企业入驻资质复核通过</b><span>1 家</span><span>4F 入驻</span><span class="ticker__state">已开通</span></div>
+    </div>
+    <div class="grid grid--4" data-stagger style="margin-top:22px">
+      <div class="stat"><b data-count="1,860">0</b><span>今日在架资源 · 批次</span><small>演示口径，非真实库存</small></div>
+      <div class="stat"><b data-count="326">0</b><span>今日询价单 · 笔</span><small>含批量询价与比价单</small></div>
+      <div class="stat"><b data-count="47">0</b><span>在途运单 · 车次</span><small>节点回传率 100%（演示）</small></div>
+      <div class="stat"><b data-count="0.8">0</b><span>平均响应 · 小时</span><small>从询价到首轮报价</small></div>
+    </div>
+    <div class="reveal" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:24px">
+      <p class="lead" style="margin:0">这些数字分散在不同楼层，但在平台侧共用一套主数据。点开任一楼层，看到的都是同一笔业务的不同切面。</p>
+      <a class="btn btn--line" href="market.html">看行情口径 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker">Industry Solutions</span>
+        <h2 class="h2">不同角色，<em>同一条链路</em></h2>
+        <p class="lead">基建、装备制造与能源工程对规格、交期与质检的要求完全不同，平台按场景组织资源与服务。</p>
+      </div>
+    </div>
+    <div class="grid grid--3" data-stagger>
+      <a class="card" href="trade.html">
+        <div class="photo-frame" style="height:200px;border-radius:0"><img src="images/u01.webp" alt="钢结构施工现场俯拍" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">基建工程</span><div class="card__title" style="margin-top:12px">多标段集中采购</div><p class="card__desc">按项目标段拆分资源与交期，质保书随车同行，签收单自动回写对账。</p><div class="card__meta">适用：建材 / 型材 / 线材</div></div>
+      </a>
+      <a class="card" href="service.html">
+        <div class="photo-frame" style="height:200px;border-radius:0"><img src="images/u06.webp" alt="工厂自动化产线与输送设备" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">装备制造</span><div class="card__title" style="margin-top:12px">多基地齐套交付</div><p class="card__desc">按生产排程锁定规格批次，监管仓前置备货，跨基地统一价格口径。</p><div class="card__meta">适用：板材 / 管材 / 特钢</div></div>
+      </a>
+      <a class="card" href="market.html">
+        <div class="photo-frame" style="height:200px;border-radius:0"><img src="images/u12.webp" alt="炼化装置与管廊全景" loading="lazy" onerror="imgFallback(this)"></div>
+        <div class="card__body"><span class="tag">能源工程</span><div class="card__title" style="margin-top:12px">长周期价格管理</div><p class="card__desc">结合区域价差与多周期走势制定采购窗口，锁定批次后按节点分批提货。</p><div class="card__meta">适用：管材 / 板材 / 型材</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dark">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <span class="kicker kicker--light">Brand Mark</span>
+        <h2 class="h2">一个标识，<em>讲清平台做什么</em></h2>
+      </div>
+      <a class="btn btn--ghost" href="about.html">关于平台 →</a>
+    </div>
+    <div class="logo-stage">
+      <div class="logo-stage__main reveal">
+        <div class="brand brand--lg">
+          <svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钢信汇 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M11.5 14.5H36.5V19H11.5Z" fill="#F7FAFF"/>
+  <path d="M21 19H27V29H21Z" fill="#9FB0C9"/>
+  <path d="M11.5 29H36.5V33.5H11.5Z" fill="#F7FAFF"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg>
+          <span class="brand__word"><span class="brand__name">钢信汇</span><span class="brand__en">STEEL INDUSTRIAL INTERNET</span></span>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 style="font-size:23px;font-weight:800;color:#fff;margin-bottom:12px">钢材截面做底座，数据链路做主线</h3>
+        <p class="lead lead--light">切角工业徽章里是一段工字钢截面：上下翼缘与腹板代表产业底座；贯穿其上的橙色折线把资源、行情、履约串成一条线，两端节点是供需双方。</p>
+        <ul class="checklist" style="margin-top:20px">
+          <li>切角八边形 —— 工业构件轮廓，不用圆角卡片</li>
+          <li>三道浅色横条 —— 工字钢截面，缩到 24px 仍可辨</li>
+          <li>上行折线与双节点 —— 产业互联与价值流向</li>
+          <li>纯内联 SVG —— 无外链图片、无字体依赖、深浅底通用</li>
+        </ul>
+        <div class="logo-stage__vars">
+          <span class="logo-chip"><svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钢信汇 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M11.5 14.5H36.5V19H11.5Z" fill="#F7FAFF"/>
+  <path d="M21 19H27V29H21Z" fill="#9FB0C9"/>
+  <path d="M11.5 29H36.5V33.5H11.5Z" fill="#F7FAFF"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg> 主标 · 深色底</span>
+          <span class="logo-chip logo-chip--dark"><svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钢信汇 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M11.5 14.5H36.5V19H11.5Z" fill="#F7FAFF"/>
+  <path d="M21 19H27V29H21Z" fill="#9FB0C9"/>
+  <path d="M11.5 29H36.5V33.5H11.5Z" fill="#F7FAFF"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg> 反白场景</span>
+          <span class="logo-chip logo-chip--mono"><svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钢信汇 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M11.5 14.5H36.5V19H11.5Z" fill="#F7FAFF"/>
+  <path d="M21 19H27V29H21Z" fill="#9FB0C9"/>
+  <path d="M11.5 29H36.5V33.5H11.5Z" fill="#F7FAFF"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg> 单色印刷</span>
+          <span class="logo-chip"><svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钢信汇 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M11.5 14.5H36.5V19H11.5Z" fill="#F7FAFF"/>
+  <path d="M21 19H27V29H21Z" fill="#9FB0C9"/>
+  <path d="M11.5 29H36.5V33.5H11.5Z" fill="#F7FAFF"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg> 24px 小尺寸</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <img class="cta-band__img" src="images/u04.webp" alt="集装箱堆场俯拍" loading="lazy" onerror="imgFallback(this)">
+  <div class="cta-band__veil"></div>
+  <div class="cta-band__inner wrap reveal">
+    <span class="kicker kicker--light">Start With One Order</span>
+    <h2 class="h2" style="color:#fff;max-width:760px">从一笔资源开始，<em style="font-style:normal;color:var(--accent-2)">把整条链路接进来</em></h2>
+    <p class="lead lead--light">无论是找货、看行情、找仓，还是把自家资源挂上来，都可以从对应的功能楼层直接进入。</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">
+      <a class="btn btn--primary" href="trade.html">去现货交易 →</a>
+      <a class="btn btn--ghost" href="join.html">申请入驻</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="brand" style="margin-bottom:16px">
+          <svg class="brand__svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钢信汇 品牌标识">
+  <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0B1220" stroke="#F26B21" stroke-width="2"/>
+  <path d="M11.5 14.5H36.5V19H11.5Z" fill="#F7FAFF"/>
+  <path d="M21 19H27V29H21Z" fill="#9FB0C9"/>
+  <path d="M11.5 29H36.5V33.5H11.5Z" fill="#F7FAFF"/>
+  <path d="M9 35L18 27L26.5 30L38.5 15" fill="none" stroke="#FFB25A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="35" r="2.2" fill="#FFB25A"/>
+  <circle cx="38.5" cy="15" r="3.1" fill="#F26B21"/>
+</svg>
+          <span class="brand__word"><span class="brand__name">钢信汇</span><span class="brand__en">STEEL INDUSTRIAL INTERNET</span></span>
+        </div>
+        <p class="footer__about">让每一吨钢，都有确定的去处。本页面为展示原型，全部企业信息、数据、案例均为演示虚构，不构成任何真实商业背书。</p>
+        <div class="city-cloud"><span>济南</span><span>唐山</span><span>上海</span><span>无锡</span><span>武汉</span><span>成都</span></div>
+      </div>
+      <div>
+        <div class="footer__title">功能楼层</div>
+        <div class="footer__links">          <a href="index.html">首页</a>
+          <a href="trade.html">1F 现货交易</a>
+          <a href="market.html">2F 行情中心</a>
+          <a href="service.html">3F 供应链服务</a>
+          <a href="join.html">4F 招商入驻</a>
+          <a href="about.html">5F 关于平台</a>
+          <a href="finance.html">6F 融资服务</a>
+          <a href="receipt.html">7F 仓单服务</a>
+          <a href="logistics.html">8F 物流服务</a></div>
+      </div>
+      <div>
+        <div class="footer__title">平台服务</div>
+        <div class="footer__links">
+          <a href="trade.html">资源挂牌</a><a href="market.html">价格指数</a>
+          <a href="service.html">仓储与物流</a><a href="service.html">质检与金融</a><a href="join.html">商家入驻</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">联系我们</div>
+        <div class="footer__links">
+          <a href="about.html">平台介绍</a><a href="about.html">合规资质</a>
+          <a href="about.html">客户案例</a><a href="about.html#contact">联系表单</a>
+          <span>400-000-0000（演示号码）</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 钢信汇（山东）产业互联网有限公司（演示虚构主体）</span>
+      <span>鲁ICP备2026000000号-1（演示占位） · 演示原型，非真实备案</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 真实行业照片库：由 build_floor_site.py 从 assets/imagery-manifest.json 注入，禁止手写外链 */
+var PHOTOS = {
+  "p02": {
+    "base": "images/p02.webp",
+    "subject": "苹果园枝头成熟果实"
+  },
+  "p03": {
+    "base": "images/p03.webp",
+    "subject": "红苹果堆叠特写"
+  },
+  "p04": {
+    "base": "images/p04.webp",
+    "subject": "水产市场鲜鱼摊位"
+  },
+  "p05": {
+    "base": "images/p05.webp",
+    "subject": "猪舍内的生猪"
+  },
+  "p07": {
+    "base": "images/p07.webp",
+    "subject": "牧场草地上的仔猪"
+  },
+  "p08": {
+    "base": "images/p08.webp",
+    "subject": "奶牛养殖场"
+  },
+  "p09": {
+    "base": "images/p09.webp",
+    "subject": "冷冻展示柜 / 冷柜"
+  },
+  "p10": {
+    "base": "images/p10.webp",
+    "subject": "高架仓库货架通道"
+  },
+  "p11": {
+    "base": "images/p11.webp",
+    "subject": "仓库装卸月台与叉车"
+  },
+  "p12": {
+    "base": "images/p12.webp",
+    "subject": "仓库工人搬运托盘"
+  },
+  "p13": {
+    "base": "images/p13.webp",
+    "subject": "仓储作业区全景"
+  },
+  "p14": {
+    "base": "images/p14.webp",
+    "subject": "渔网与蟹 / 渔港作业"
+  },
+  "p15": {
+    "base": "images/p15.webp",
+    "subject": "海上养殖鱼排俯拍"
+  },
+  "p16": {
+    "base": "images/p16.webp",
+    "subject": "集装箱货轮与港口岸桥全景"
+  },
+  "u01": {
+    "base": "images/u01.webp",
+    "subject": "钢结构施工现场俯拍，橙色工装工人"
+  },
+  "u03": {
+    "base": "images/u03.webp",
+    "subject": "集装箱货轮靠泊 + 岸桥"
+  },
+  "u04": {
+    "base": "images/u04.webp",
+    "subject": "集装箱堆场俯拍"
+  },
+  "u06": {
+    "base": "images/u06.webp",
+    "subject": "工厂自动化产线 / 输送设备"
+  },
+  "u07": {
+    "base": "images/u07.webp",
+    "subject": "大豆 / 谷物颗粒特写"
+  },
+  "u08": {
+    "base": "images/u08.webp",
+    "subject": "玉米幼苗与农田"
+  },
+  "u09": {
+    "base": "images/u09.webp",
+    "subject": "手在土壤中移栽幼苗"
+  },
+  "u10": {
+    "base": "images/u10.webp",
+    "subject": "夕阳下的高压输电线路"
+  },
+  "u11": {
+    "base": "images/u11.webp",
+    "subject": "日落时分的风力发电场"
+  },
+  "u12": {
+    "base": "images/u12.webp",
+    "subject": "炼化 / 化工装置全景（烟囱与管廊）"
+  },
+  "u15": {
+    "base": "images/u15.webp",
+    "subject": "公路重型卡车正面"
+  },
+  "u18": {
+    "base": "images/u18.webp",
+    "subject": "育苗盆中的幼苗俯拍"
+  },
+  "u19": {
+    "base": "images/u19.webp",
+    "subject": "太阳能光伏板与蓝天"
+  },
+  "u20": {
+    "base": "images/u20.webp",
+    "subject": "光伏阵列俯拍"
+  },
+  "u21": {
+    "base": "images/u21.webp",
+    "subject": "矿石 / 碎石特写"
+  },
+  "u24": {
+    "base": "images/u24.webp",
+    "subject": "现代企业办公 / 会议空间"
+  },
+  "u25": {
+    "base": "images/u25.webp",
+    "subject": "工程师在设备前检测"
+  },
+  "u27": {
+    "base": "images/u27.webp",
+    "subject": "绿色田野 / 规模化种植"
+  },
+  "u28": {
+    "base": "images/u28.webp",
+    "subject": "山间公路与运输车辆"
+  },
+  "u29": {
+    "base": "images/u29.webp",
+    "subject": "深色科技光轨纹理（数据区背景）"
+  },
+  "u30": {
+    "base": "images/u30.webp",
+    "subject": "焊接作业飞溅的火花（暗调）"
+  },
+  "u31": {
+    "base": "images/u31.webp",
+    "subject": "俯拍办公桌与协作场景"
+  },
+  "u32": {
+    "base": "images/u32.webp",
+    "subject": "成熟麦田 / 麦穗特写"
+  }
+};
+function imgUrl(base,w){
+  if(!base) return '';
+  return /^https?:/i.test(base) ? base + (base.indexOf('?')>=0?'&':'?') + 'w=' + w : base;
+}
+function imgFallback(el){
+  var box = el.closest ? el.closest('.photo-frame, .floor-card, .cta-band, .floor-hero__media, .home-hero__media') : null;
+  if(!box && el.parentNode && el.parentNode.classList) box = el.parentNode;
+  if(box && box.classList) box.classList.add('img-fallback');
+  el.style.display='none';
+  el.removeAttribute('onerror');
+}
+function showToast(msg,type){
+  var t=document.getElementById('toast'); if(!t) return;
+  var fg = type === 'warning' ? '#3A2600' : '#FFFFFF';
+  t.style.background = type === 'warning' ? '#FFC757' : '#1B2A42';
+  t.style.color = fg;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce) document.documentElement.classList.add('fx-anim');
+function initReveal(){
+  var nodes = document.querySelectorAll('.reveal, [data-stagger]');
+  if(reduce || !('IntersectionObserver' in window)){
+    nodes.forEach(function(n){ n.classList.add('in'); });
+    document.querySelectorAll('[data-stagger]>*').forEach(function(c){ c.classList.add('in'); });
+    document.querySelectorAll('[data-count]').forEach(function(c){ c.textContent = c.getAttribute('data-count'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if(e.target.hasAttribute('data-stagger')){
+        Array.prototype.forEach.call(e.target.children,function(c,i){
+          setTimeout(function(){ c.classList.add('in'); }, i*90);
+        });
+      }
+      e.target.querySelectorAll('[data-count]').forEach(function(c){ countUp(c); });
+      io.unobserve(e.target);
+    });
+  },{threshold:.12});
+  nodes.forEach(function(n){ io.observe(n); });
+}
+function countUp(el){
+  if(el._done) return; el._done=true;
+  var target = parseFloat(el.getAttribute('data-count').replace(/,/g,''));
+  var dec = (el.getAttribute('data-count').split('.')[1]||'').length;
+  var start = performance.now(), dur = 1200;
+  function step(now){
+    var p = Math.min((now-start)/dur,1), v = target*(1-Math.pow(1-p,3));
+    el.textContent = v.toLocaleString('zh-CN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function initNav(){
+  var nav=document.getElementById('nav'), burger=document.getElementById('navBurger'), menu=document.getElementById('navMenu');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY>40); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(burger) burger.addEventListener('click',function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  });
+  if(menu) menu.addEventListener('click',function(e){
+    if(e.target.closest('a')){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  });
+}
+function initWidgets(){
+  // 行情多周期切换：只切 class，不引第三方图表库
+  var sw = document.getElementById('periodSwitch');
+  if(sw) sw.addEventListener('click',function(e){
+    var b = e.target.closest('button[data-period]'); if(!b) return;
+    sw.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    var id = b.getAttribute('data-period');
+    document.querySelectorAll('.chart-pane').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-period')===id); });
+  });
+  // 供应链费用试算：纯演示口径，不产生任何真实报价
+  var tons = document.getElementById('calcTons'), km = document.getElementById('calcKm'), out = document.getElementById('calcOut');
+  function calc(){
+    if(!tons || !km || !out) return;
+    var t = Math.max(0, parseFloat(tons.value) || 0), k = Math.max(0, parseFloat(km.value) || 0);
+    var v = Math.round(t * 18 + k * t * 0.42 + 260);
+    out.textContent = '¥ ' + v.toLocaleString('zh-CN');
+  }
+  if(tons) tons.addEventListener('input',calc);
+  if(km) km.addEventListener('change',calc);
+  calc();
+  // 订阅类表单与询价按钮复用同一 toast，避免"按钮是死的"
+  document.querySelectorAll('.js-subscribe').forEach(function(form){
+    form.addEventListener('submit',function(e){ e.preventDefault(); showToast('订阅已登记（演示原型，不会真实发送）','success'); form.reset(); });
+  });
+}
+function initForms(){
+  document.querySelectorAll('.js-form').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name = form.querySelector('[name="company"]');
+      var label = name && name.value ? name.value : '您的';
+      showToast(label + ' 的申请已提交（演示原型，不会真实发送）','success');
+      form.reset();
+    });
+  });
+  document.querySelectorAll('.js-inquiry').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      showToast('询价单已生成，客户经理将在演示流程中联系您','success');
+    });
+  });
+  var input=document.getElementById('resourceFilter');
+  var sel=document.getElementById('categoryFilter');
+  // 关键词与品类必须叠加生效：两个控件共用一次判定，避免后触发者覆盖前一个条件
+  function applyFilters(){
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var cat = sel ? sel.value : '';
+    document.querySelectorAll('#resourceTable tbody tr').forEach(function(tr){
+      var okText = !q || tr.textContent.toLowerCase().indexOf(q)>=0;
+      var okCat = !cat || tr.getAttribute('data-cat')===cat;
+      tr.style.display = (okText && okCat) ? '' : 'none';
+    });
+  }
+  if(input) input.addEventListener('input',applyFilters);
+  if(sel) sel.addEventListener('change',applyFilters);
+}
+/* 0.6.0 两种宽度风格：URL 参数 > localStorage > 构建默认值，切换后跨页记忆 */
+var WIDTH_MODES=['standard','wide'];
+function setWidth(mode,persist){
+  if(WIDTH_MODES.indexOf(mode)<0) mode='standard';
+  document.documentElement.setAttribute('data-width',mode);
+  document.querySelectorAll('#widthSwitch button[data-width-mode]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-width-mode')===mode?'true':'false');
+  });
+  if(persist){ try{ localStorage.setItem('b2bWidthMode',mode); }catch(e){} }
+}
+function initWidth(){
+  var q='',saved='';
+  try{ q=new URLSearchParams(location.search).get('width')||''; }catch(e){}
+  try{ saved=localStorage.getItem('b2bWidthMode')||''; }catch(e){}
+  setWidth(q||saved||'standard',false);
+  var sw=document.getElementById('widthSwitch');
+  if(sw) sw.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-width-mode]'); if(!b) return;
+    var m=b.getAttribute('data-width-mode');
+    setWidth(m,true);
+    try{ var u=new URL(location.href); u.searchParams.set('width',m); history.replaceState(null,'',u.toString()); }catch(err){}
+    showToast(m==='wide'?'已切换宽幅版（1680）':'已切换标准版（1200）');
+  });
+}
+initWidth(); initNav(); initReveal(); initWidgets(); initForms();
+</script>
+</body>
+</html>

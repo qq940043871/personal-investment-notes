@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>匠联到家 · 服务中心</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* sharecode 透传：从当前链接读取，注入到所有站内跳转（支持分享链接参数变化） */
+(function () {
+  var m = location.search.match(/[?&]sharecode=([^&]+)/);
+  window.__SC = m ? m[1] : '';
+  function attach() {
+    if (!window.__SC) return;
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (/^(https?:|#|javascript:|mailto:|data:)/.test(h) || h.indexOf('sharecode=') >= 0) return;
+      a.setAttribute('href', h + (h.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + window.__SC);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', attach);
+})();
+</script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { primary: { 50:'#FFF5ED',100:'#FFE8D6',200:'#FFCFAE',400:'#FF9A55',500:'#F97C35',600:'#F26B21',700:'#D85412' },
+        ink: { 900:'#0C1626',800:'#16243A',700:'#24344C',500:'#5C6B80' } },
+      fontFamily: { sans: ['Inter','Noto Sans SC','system-ui','sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; background: #F5F7FA; color: #16243A; margin: 0; }
+  .shell { min-height: 100vh; display: flex; flex-direction: column; }
+  .topbar { height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px,5vw,72px); background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid #E6EBF2; position: sticky; top: 0; z-index: 10; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .brand-mark { width: 36px; height: 36px; }
+  .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -.5px; }
+  .brand-name span { color: #F26B21; }
+  .tag { font-size: 11px; color: #5C6B80; border: 1px solid #DCE3ED; border-radius: 999px; padding: 4px 10px; background: #fff; }
+  .hero { flex: 1; padding: clamp(48px,8vh,96px) clamp(24px,5vw,72px) 40px; max-width: 1180px; margin: 0 auto; width: 100%; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #F26B21; background: #FFF5ED; border: 1px solid #FFE0C8; border-radius: 999px; padding: 7px 14px; }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #F26B21; }
+  .hero h1 { font-size: clamp(32px,5vw,52px); font-weight: 800; letter-spacing: -1.8px; line-height: 1.18; margin: 24px 0 16px; }
+  .hero h1 em { font-style: normal; color: #F26B21; }
+  .lead { font-size: 16px; line-height: 1.85; color: #5C6B80; max-width: 620px; margin: 0 0 44px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 22px; }
+  .entry { position: relative; display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #E4EAF2; border-radius: 18px; padding: 32px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 32px -24px rgba(16,24,40,.28); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+  .entry:hover { transform: translateY(-4px); border-color: #FFCFAE; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 24px 48px -28px rgba(242,107,33,.35); }
+  .entry.dark { background: linear-gradient(145deg,#0C1626 0%,#16243A 100%); border-color: #24344C; color: #F7FAFF; }
+  .entry.dark:hover { border-color: #F26B21; }
+  .entry::after { content: ''; position: absolute; right: -70px; top: -70px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle,rgba(242,107,33,.16),transparent 68%); pointer-events: none; }
+  .entry.dark::after { background: radial-gradient(circle,rgba(242,107,33,.28),transparent 68%); }
+  .entry-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+  .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #FFF1E6; color: #F26B21; font-size: 23px; }
+  .entry.dark .icon { background: rgba(242,107,33,.16); color: #FF9A55; }
+  .arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #E4EAF2; display: grid; place-items: center; color: #8B98AC; font-size: 16px; transition: transform .22s ease, background .22s ease; }
+  .entry:hover .arrow { transform: translateX(4px); background: #F26B21; border-color: #F26B21; color: #fff; }
+  .entry h2 { font-size: 24px; font-weight: 800; letter-spacing: -.6px; margin: 0 0 8px; }
+  .entry .sub { font-size: 13px; color: #F26B21; font-weight: 700; margin-bottom: 14px; }
+  .entry.dark .sub { color: #FF9A55; }
+  .entry p { font-size: 14px; line-height: 1.75; color: #5C6B80; margin: 0 0 22px; }
+  .entry.dark p { color: #A9B8CC; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 11px; padding: 5px 10px; border-radius: 7px; background: #F5F7FA; color: #5C6B80; border: 1px solid #E9EEF5; }
+  .entry.dark .chip { background: rgba(255,255,255,.06); color: #C5D1E0; border-color: rgba(255,255,255,.1); }
+  .foot { padding: 24px clamp(24px,5vw,72px) 36px; text-align: center; font-size: 12px; color: #8B98AC; }
+  @media (max-width:640px) { .hero { padding-top: 40px; } .entry { padding: 24px; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="index.html?sharecode=SGVWZHKW5V">
+      <svg class="brand-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="匠联到家">
+        <path d="M14 2.5H34L45.5 14V34L34 45.5H14L2.5 34V14Z" fill="#0C1626" stroke="#F26B21" stroke-width="2"/>
+        <path d="M10 22L24 11L38 22" fill="none" stroke="#F7FAFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15 21V35H33V21" fill="none" stroke="#F7FAFF" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M9 38L18 30L26 33L38.5 16" fill="none" stroke="#F26B21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="38.5" cy="16" r="3" fill="#F26B21"/>
+      </svg>
+      <span class="brand-name">匠联<span>到家</span></span>
+    </a>
+    <span class="tag">全国家居售后服务平台 · 服务中心</span>
+  </header>
+
+  <main class="hero">
+    <span class="eyebrow">JIANGLIAN DAOJIA · SERVICE HUB</span>
+    <h1>一个平台，<em>两种进入方式</em></h1>
+    <p class="lead">面向客户的服务能力与履约保障在这里展示；面向合作商家的经营管理工作在这里完成。请选择您要进入的入口。</p>
+
+    <div class="grid">
+      <a class="entry" href="site/index.html?sharecode=SGVWZHKW5V">
+        <div class="entry-top">
+          <div class="icon">⌂</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="sub">CLIENTS · 对外宣传站</div>
+        <h2>服务与客户入口</h2>
+        <p>了解全品类家居安装维修服务、履约保障、服务网络与商家合作政策，查看服务运营数据与真实案例。</p>
+        <div class="chips">
+          <span class="chip">服务品类</span><span class="chip">服务数据中心</span><span class="chip">履约服务</span>
+          <span class="chip">商家入驻</span><span class="chip">师傅网络</span><span class="chip">配送网络</span>
+        </div>
+      </a>
+
+      <a class="entry dark" href="admin/index.html?sharecode=SGVWZHKW5V">
+        <div class="entry-top">
+          <div class="icon">▦</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="sub">MERCHANTS · 商家端</div>
+        <h2>商家管理中心</h2>
+        <p>皓轩家居旗舰店的经营后台：经营看板、服务商品、工单履约、合作师傅、结算对账、客户评价与店铺管理。</p>
+        <div class="chips">
+          <span class="chip">经营看板</span><span class="chip">工单履约</span><span class="chip">合作师傅</span>
+          <span class="chip">结算对账</span><span class="chip">客户评价</span><span class="chip">待办任务</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="foot">匠联到家 · 全国家居售后服务平台　|　本站为原型演示，品牌与业务数据均为虚构</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B 交易平台 · 四层架构与一致性设计</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #EEF1F5;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+    color: #243043;
+    -webkit-font-smoothing: antialiased;
+    padding: 26px 20px 40px;
+  }
+  .sheet {
+    width: 1740px; max-width: 100%; margin: 0 auto;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(24,39,65,.10), 0 2px 6px rgba(24,39,65,.06);
+    padding: 26px 28px 22px;
+  }
+  .hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid #E7EBF1; }
+  .hd h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: .5px; color: #1B2739; }
+  .hd h1 em { font-style: normal; color: #C0504D; }
+  .hd .sub { margin-top: 8px; font-size: 13px; color: #5B6878; }
+  .hd .sub b { color: #2C6FBE; font-weight: 700; }
+  .hd .sub i { font-style: normal; color: #98A3B2; padding: 0 4px; }
+  .legend { flex: 0 0 auto; border: 1px solid #E1E6ED; border-radius: 10px; background: #FAFBFD; padding: 10px 14px; }
+  .legend .lg-title { font-size: 11px; font-weight: 700; color: #8B96A5; letter-spacing: 1px; margin-bottom: 7px; }
+  .legend .lg-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+  .legend .lg-row span.k { font-size: 11.5px; color: #5B6878; }
+  .lang { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 4px; letter-spacing: .4px; }
+  .lang.c { background: #C0504D; } .lang.java { background: #C2803A; } .lang.het { background: #2C5F8A; }
+  .stack { padding-top: 18px; }
+  .band { display: flex; border: 1.6px solid var(--line); background: var(--bg); border-radius: 14px; padding: 13px 16px 13px 0; position: relative; }
+  .rail { flex: 0 0 54px; display: flex; align-items: center; justify-content: center; }
+  .rail i { font-style: normal; writing-mode: vertical-rl; font-size: 19px; font-weight: 800; color: #fff; background: var(--rail); border-radius: 8px; padding: 16px 8px; letter-spacing: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.14); }
+  .bd { flex: 1; min-width: 0; }
+  .bd-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .bd-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--rail); letter-spacing: .3px; }
+  .bd-head p { margin: 0; font-size: 12px; color: #6B7787; }
+  .bd-head .pin { margin-left: auto; font-size: 11px; color: #8B96A5; border: 1px dashed var(--line); border-radius: 6px; padding: 3px 9px; background: #fff; }
+  .row { display: grid; gap: 12px; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .c5 { grid-template-columns: repeat(5, 1fr); }
+  .c6 { grid-template-columns: repeat(6, 1fr); }
+  .c7 { grid-template-columns: 1.25fr 1.05fr .95fr 1.15fr 1.05fr .95fr 1.1fr; }
+  .c4b { grid-template-columns: 1.15fr 1.35fr 1.15fr 1.25fr; }
+  .gap-lg { margin-top: 14px; }
+  .card { position: relative; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 15px 12px 13px; text-align: center; }
+  .card h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: #22303F; line-height: 1.4; }
+  .card .tech { margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--c); }
+  .card .desc { margin-top: 8px; font-size: 12.5px; color: #4A5568; line-height: 1.8; }
+  .card .badge { position: absolute; left: 7px; top: 7px; font-size: 10px; font-weight: 700; color: #fff; background: #2C5F8A; padding: 2px 6px; border-radius: 4px; letter-spacing: .3px; }
+  .card.has-tag { padding-top: 27px; }
+  .card .mini { margin-top: 7px; font-size: 11.5px; color: #6B7787; line-height: 1.7; }
+  .c-amber  { --c:#D8A94A; --cbg:#FEFAF0; }
+  .c-blue   { --c:#4A88CE; --cbg:#F3F8FE; }
+  .c-purple { --c:#8871C9; --cbg:#F8F5FE; }
+  .c-coral  { --c:#D16B65; --cbg:#FEF7F6; }
+  .c-teal   { --c:#2E9E8F; --cbg:#F1FAF8; }
+  .c-gold   { --c:#C2803A; --cbg:#FDF8F0; }
+  .c-sky    { --c:#4AA3D8; --cbg:#F2F9FD; }
+  .c-red    { --c:#C0504D; --cbg:#FDF3F2; }
+  .c-grey   { --c:#9AA3AF; --cbg:#F7F8FA; }
+  .flows { padding: 9px 0 9px 54px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; position: relative; }
+  .flows::before { content: "⇅"; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 17px; color: #AEB9C7; line-height: 1; }
+  .flows .cap { font-size: 11px; font-weight: 700; color: #98A3B2; letter-spacing: .8px; margin-right: 2px; }
+  .fl { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #3C4959; background: #fff; border: 1.4px solid var(--c); border-radius: 999px; padding: 3px 11px; }
+  .fl.dash { border-style: dashed; }
+  .fl b { color: var(--c); font-weight: 800; font-size: 12.5px; }
+  .bar { margin-top: 12px; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 13px 18px; display: flex; align-items: center; gap: 20px; }
+  .bar h3 { margin: 0; font-size: 15px; font-weight: 800; color: #9E3B36; white-space: nowrap; letter-spacing: .3px; }
+  .bar p { margin: 0; font-size: 12.5px; color: #4A5568; line-height: 1.7; }
+  .zones { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 0; align-items: stretch; }
+  .zone { display: flex; flex-direction: column; padding: 0 14px 0 0; }
+  .zone + .zone { border-left: 2px dashed #E0AFA8; padding-left: 14px; }
+  .zone:last-child { padding-right: 0; }
+  .zone h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: #B0574F; letter-spacing: .3px; }
+  .zone .box { flex: 1; border: 1.4px dashed #D89289; background: #FDF1EF; border-radius: 8px; padding: 12px 13px; font-size: 12px; color: #4A5568; line-height: 1.8; display: flex; align-items: center; }
+  .zone .box b { color: #9E3B36; font-weight: 700; }
+  .floating { text-align: center; margin: 9px 0; }
+  .floating span { display: inline-block; font-size: 11.5px; color: #9E3B36; background: #fff; border: 1px solid #E2B9B3; border-radius: 999px; padding: 3px 12px; }
+  .notes { margin-top: 20px; border-top: 2px solid #E7EBF1; padding-top: 14px; }
+  .notes p { margin: 0 0 8px; font-size: 12px; color: #56626F; line-height: 1.85; }
+  .notes p:last-child { margin-bottom: 0; }
+  .notes b { color: #1B2739; font-weight: 800; }
+  .notes i { font-style: normal; color: #98A3B2; padding: 0 4px; }
+  @media (max-width: 1800px) { body { padding: 16px 12px 32px; overflow-x: auto; } }
+  .skill-badge { position: fixed; top: 20px; right: 20px; font-size: 11px; color: #8B96A5; background: #fff; border: 1px solid #E1E6ED; border-radius: 8px; padding: 6px 12px; z-index: 99; }
+</style>
+</head>
+<body>
+<div class="skill-badge">visual-arch-diagram · v0.1.0</div>
+<div class="sheet">
+
+  <div class="hd">
+    <div>
+      <h1>B2B 大宗商品交易平台 · <em>四层架构图</em></h1>
+      <div class="sub">
+        四层异构 <i>·</i> C 撮合 + Java 中台 + DS 防腐层 + midservice 网关 <i>·</i> 画布 1740px → 导出 2× = 3720px
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lg-title">图 例</div>
+      <div class="lg-row"><span class="lang c">C</span><span class="k">撮合内核（单线程内存）</span></div>
+      <div class="lg-row"><span class="lang java">Java</span><span class="k">业务微服务中台</span></div>
+      <div class="lg-row"><span class="lang het">DS</span><span class="k">数据交换防腐层</span></div>
+      <div class="lg-row"><span style="display:inline-block;width:30px;height:0;border-top:2px solid #7C8CA0"></span><span class="k">同步调用</span><span style="display:inline-block;width:30px;height:0;border-top:2px dashed #7C8CA0"></span><span class="k">异步 / 事件</span></div>
+    </div>
+  </div>
+
+  <div class="stack">
+
+    <!-- 一 · 接入层 -->
+    <div class="band" style="--rail:#B8860B;--line:#E4CB84;--bg:#FEFAF0;">
+      <div class="rail"><i>一</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>接入层</h2>
+          <p>三端入口 + 机构 API · 全部强制登录</p>
+          <span class="pin">无公开门户</span>
+        </div>
+        <div class="row c6">
+          <div class="card c-amber"><h3>Web 门户</h3><div class="tech">浏览器</div><div class="desc">找货 · 询价<br>行情查看</div></div>
+          <div class="card c-amber"><h3>移动端 APP</h3><div class="tech">iOS / Android</div><div class="desc">移动下单<br>审批 · 跟踪</div></div>
+          <div class="card c-amber"><h3>小程序</h3><div class="tech">微信 / 支付宝</div><div class="desc">轻量查询<br>快速询价</div></div>
+          <div class="card c-amber"><h3>供应商门户</h3><div class="tech">独立入口</div><div class="desc">挂牌 · 履约<br>对账 · 结算</div></div>
+          <div class="card c-amber"><h3>运营后台</h3><div class="tech">管理端</div><div class="desc">合同管理<br>报表 · 配置</div></div>
+          <div class="card c-amber"><h3>数据大屏</h3><div class="tech">监控中心</div><div class="desc">实时监控<br>告警 · 态势</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">流向</span>
+      <span class="fl" style="--c:#B8860B">各端 <b>→</b> 统一网关（鉴权 · 限流）</span>
+      <span class="fl dash" style="--c:#B8860B">行情推送 <b>⇠</b> 客户端（长连接）</span>
+    </div>
+
+    <!-- 二 · 网关层 -->
+    <div class="band" style="--rail:#2C6FBE;--line:#A9C9EA;--bg:#F3F8FE;">
+      <div class="rail"><i>二</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>网关层</h2>
+          <p>midservice 管"请求怎么进" + midmon 管"系统怎么样"</p>
+          <span class="pin">N 实例集群 · 一致性分流红线</span>
+        </div>
+        <div class="row c4">
+          <div class="card c-blue"><h3>协议号校验</h3><div class="tech">第一道关</div><div class="desc">接口注册<br>版本路由</div></div>
+          <div class="card c-blue"><h3>鉴权</h3><div class="tech">OAuth2 / CAS</div><div class="desc">统一身份<br>字段级权限</div></div>
+          <div class="card c-blue"><h3>入参白名单</h3><div class="tech">压力参数校验</div><div class="desc">分页默认 100<br>SQL 红线 ≤ 200</div></div>
+          <div class="card c-blue"><h3>分级限流</h3><div class="tech">令牌桶 · 熔断</div><div class="desc">接口限流<br>降级开关</div></div>
+        </div>
+        <div class="row c4 gap-lg">
+          <div class="card c-blue"><h3>输出白名单</h3><div class="tech">两级脱敏</div><div class="desc">敏感字段过滤<br>日志脱敏</div></div>
+          <div class="card c-blue"><h3>等保拦截</h3><div class="tech">合规审计</div><div class="desc">敏感操作拦截<br>审计留痕</div></div>
+          <div class="card c-blue"><h3>midmon 观测</h3><div class="tech">多实例可观测</div><div class="desc">调用链追踪<br>慢接口告警</div></div>
+          <div class="card c-blue"><h3>统一开放网关</h3><div class="tech">外联网关</div><div class="desc">应用注册制<br>签名 · 防重放</div></div>
+        </div>
+        <div class="bar c-blue">
+          <h3>一致性分流红线</h3>
+          <p>弱一致（可旧、可延迟）→ Redis 直返不穿透 <i>│</i> 强一致（金额/持仓/成交）→ 绝不过缓存</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">网关内</span>
+      <span class="fl" style="--c:#2C6FBE">协议号 <b>→</b> 鉴权 <b>→</b> 白名单 <b>→</b> 限流 <b>→</b> 脱敏</span>
+      <span class="fl dash" style="--c:#2C6FBE">midmon <b>⇄</b> 服务实例（双向心跳）</span>
+    </div>
+
+    <!-- 三 · 数据交换层 -->
+    <div class="band" style="--rail:#2E9E8F;--line:#A9D8CF;--bg:#F1FAF8;">
+      <div class="rail"><i>三</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>数据交换层（DS 防腐层）</h2>
+          <p>C ↔ Java 异构桥接 · 协议聚合 · 一致性派发</p>
+          <span class="pin">TCP 私有帧 ↔ Hessian over HTTP</span>
+        </div>
+        <div class="row c4">
+          <div class="card c-teal has-tag">
+            <span class="lang het">DS</span>
+            <h3>协议聚合器</h3>
+            <div class="tech">32B 定长头 + TLV</div>
+            <div class="desc">C 侧 Socket 帧 ↔ Java 侧 Hessian<br>统一 header / body / signature / traceId</div>
+          </div>
+          <div class="card c-teal has-tag">
+            <span class="lang het">DS</span>
+            <h3>一致性派发</h3>
+            <div class="tech">本地事务 + 待发送表</div>
+            <div class="desc">业务数据变更与待发送记录<br>同一事务原子写入</div>
+          </div>
+          <div class="card c-teal has-tag">
+            <span class="lang het">DS</span>
+            <h3>阶梯重试引擎</h3>
+            <div class="tech">1s → 2s → 4s → 8s</div>
+            <div class="desc">批次号原子认领整批<br>幂等键去重 · 超限转人工</div>
+          </div>
+          <div class="card c-teal has-tag">
+            <span class="lang het">DS</span>
+            <h3>外部生态适配</h3>
+            <div class="tech">9+ 外部系统</div>
+            <div class="desc">银行 / ERP / WMS / 税务<br>电子签章 / OCR / 企查查</div>
+          </div>
+        </div>
+        <div class="row c4b gap-lg">
+          <div class="card c-teal"><h3>Kafka 事件总线</h3><div class="tech">outbox + 消费幂等</div><div class="desc">本地消息表 → 事件发布<br>消费端去重</div></div>
+          <div class="card c-teal"><h3>Canal + 缓存</h3><div class="tech">Binlog 订阅</div><div class="desc">DB 变更 → Redis 失效<br>读接口五判据加缓存</div></div>
+          <div class="card c-teal"><h3>定时对账</h3><div class="tech">内存态 ↔ DB ↔ 下游</div><div class="desc">差异报警<br>兜底的兜底</div></div>
+          <div class="card c-teal"><h3>镜像落盘 WAL</h3><div class="tech">C 核心一致性兜底</div><div class="desc">先落地再改内存<br>异步回写 + 死信队列</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">交换层</span>
+      <span class="fl" style="--c:#2E9E8F">DS <b>⇄</b> C 核心（Socket 帧）</span>
+      <span class="fl" style="--c:#2E9E8F">DS <b>⇄</b> Java 微服务（Hessian）</span>
+      <span class="fl dash" style="--c:#2E9E8F">DS <b>→</b> 外部系统（适配器）</span>
+    </div>
+
+    <!-- 四 · 业务层 -->
+    <div class="band" style="--rail:#C0504D;--line:#EBC0BE;--bg:#FEF7F6;">
+      <div class="rail"><i>四</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>业务层</h2>
+          <p>Java 微服务中台（12+ 微服务 · 九大业务域）+ C 单线程内存撮合内核</p>
+          <span class="pin">C 负责快 · Java 负责稳</span>
+        </div>
+        <div class="row c4b">
+          <div class="card c-coral has-tag">
+            <span class="lang c">C</span>
+            <h3>撮合内核</h3>
+            <div class="tech">单线程内存 · 无 GC</div>
+            <div class="desc">委托 · 成交 · 持仓<br>纳秒级确定性时延</div>
+          </div>
+          <div class="card c-gold has-tag">
+            <span class="lang java">Java</span>
+            <h3>合同中心</h3>
+            <div class="tech">状态机 + 配置化</div>
+            <div class="desc">签收模式 · 交收顺序<br>差异收敛为配置模板</div>
+          </div>
+          <div class="card c-gold has-tag">
+            <span class="lang java">Java</span>
+            <h3>资金模块</h3>
+            <div class="tech">Saga + Redis 锁</div>
+            <div class="desc">出入金 · 对账<br>幂等键去重</div>
+          </div>
+          <div class="card c-gold has-tag">
+            <span class="lang java">Java</span>
+            <h3>仓单模块</h3>
+            <div class="tech">质押 · 过户</div>
+            <div class="desc">电子仓单实时校验<br>重复质押事故 0</div>
+          </div>
+        </div>
+        <div class="row c7 gap-lg">
+          <div class="card c-blue"><h3>交易服务</h3><div class="tech">下单 · 撤单</div><div class="desc">指令状态机<br>待审批 → 成交</div></div>
+          <div class="card c-blue"><h3>风控服务</h3><div class="tech">事前 + 事中</div><div class="desc">额度校验<br>分级预警</div></div>
+          <div class="card c-blue"><h3>清算服务</h3><div class="tech">盘后结算</div><div class="desc">盈亏计算<br>费用分摊</div></div>
+          <div class="card c-blue"><h3>匹配服务</h3><div class="tech">期现匹配</div><div class="desc">比例 · 敞口<br>期货对冲</div></div>
+          <div class="card c-blue"><h3>报价服务</h3><div class="tech">询比价 · 点价</div><div class="desc">RFQ 撮合<br>对接现货系统</div></div>
+          <div class="card c-blue"><h3>报表服务</h3><div class="tech">多维钻取</div><div class="desc">敞口 · 盈亏<br>经营分析</div></div>
+          <div class="card c-blue"><h3>通知服务</h3><div class="tech">短信 · 站内信</div><div class="desc">交易通知<br>告警推送</div></div>
+        </div>
+        <div class="row c4b gap-lg">
+          <div class="card c-blue"><h3>开户 / 资质</h3><div class="mini">3 路并行核验 + 结果缓存 · 95% 客户无需人工</div></div>
+          <div class="card c-blue"><h3>支付中心</h3><div class="mini">渠道路由 + 对账 · 业务只发指令、收事件</div></div>
+          <div class="card c-blue"><h3>公共能力中台</h3><div class="mini">文档转换 / 翻译 / 审批流 / OCR 统一封装</div></div>
+          <div class="card c-blue"><h3>视频网关</h3><div class="mini">RTSP / RTMP · 服务端一路拉取向多客户端分发</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">业务内</span>
+      <span class="fl" style="--c:#C0504D">合同中心 <b>→</b> 资金 + 仓单（异步派发）</span>
+      <span class="fl dash" style="--c:#C0504D">资金 <b>⇄</b> 仓单（事件驱动）</span>
+      <span class="cap">落库</span>
+      <span class="fl" style="--c:#C0504D">业务层 <b>→</b> MySQL（共实例分 schema · 主从读写分离）</span>
+    </div>
+
+    <!-- 数据层 -->
+    <div class="band" style="--rail:#C97B70;--line:#EBC6C0;--bg:#FDF4F2;">
+      <div class="rail"><i>底</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>数据层</h2>
+          <p>共实例分 schema · 主从读写分离 + 半同步复制 · 信创适配</p>
+        </div>
+        <div class="floating"><span>外部双向数据流（报单 / 回报 / 行情）</span></div>
+        <div class="zones">
+          <div class="zone"><h4>业务数据区</h4><div class="box"><b>MySQL</b> · 计划 / 指令 / 匹配 / 清算 / 报表</div></div>
+          <div class="zone"><h4>资金与持仓数据区</h4><div class="box"><b>MySQL</b> · 账户 / 持仓 / 资金 / 成交</div></div>
+          <div class="zone"><h4>主数据与审计数据区</h4><div class="box"><b>MySQL</b> · 主数据 / 交易参数 / 组织 · 日志与接口调用</div></div>
+        </div>
+        <div class="row c3 gap-lg">
+          <div class="card c-blue"><h3>Redis</h3><div class="tech">独立缓存服务封装</div><div class="desc">热点数据缓存<br>会话保持</div></div>
+          <div class="card c-blue"><h3>MinIO</h3><div class="tech">对象存储</div><div class="desc">镜像文件<br>文档 · 图片</div></div>
+          <div class="card c-blue"><h3>Kafka</h3><div class="tech">outbox + 消费幂等</div><div class="desc">事件发布<br>削峰填谷</div></div>
+        </div>
+        <div class="bar c-coral">
+          <h3>统一数据库（信创）</h3>
+          <p>业务口径账 + 资金口径账 + 行情时序数据，两套账同源成交数据驱动</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 确认收货一致性场景 -->
+  <div class="notes">
+    <p><b>① 确认收货数据一致性（三段式）：</b>同步段（合同状态 + 待发送表同一本地事务）→ 异步段（DS 派发资金 + 仓单，批次号原子认领，幂等键去重，阶梯重试 1s→2s→4s→8s）→ 兜底段（超限转人工 + 告警 + 界面手动重试）。</p>
+    <p><b>② 四条核心不变量：</b>业务数据变更与待发送记录写入同一本地事务 <i>│</i> 远程调用一律在事务提交之后 <i>│</i> 远程调用必带业务幂等键且下游按幂等键去重 <i>│</i> 每次派发先取全局唯一批次号，整批共享。</p>
+    <p><b>③ 五道防线：</b>本地事务（写单据 + 写待发送表）→ 同步指令超时 + 幂等键 → C 核心镜像落盘 → 异步回写幂等 upsert + 阶梯重试 → 定时对账（内存态 ↔ DB 态 ↔ 下游态，差异报警）。</p>
+    <p><b>④ 选型原则：</b>核心用 C（性能与一致性）<i>│</i> 业务用 Java（治理与集成）<i>│</i> 桥接用 DS（防腐层）<i>│</i> 网关用 midservice（十道关核心六关）。只保证"最终被确认"，不保证"两次调用同时成功"。</p>
+  </div>
+
+</div>
+</body>
+</html>

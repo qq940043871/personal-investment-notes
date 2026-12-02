@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mids→DS 长连接空闲被 LB 回收 · 生产问题排障报告</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#0f1526; --card:#131a2e; --card2:#171f36;
+    --bd:#24304d; --bd2:#2f3d5e;
+    --tx:#e2e8f0; --tx2:#94a3b8; --tx3:#64748b;
+    --cy:#38bdf8; --gr:#34d399; --am:#fbbf24; --rd:#f87171; --pu:#a78bfa;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, rgba(56,189,248,.10), transparent 60%),
+      radial-gradient(900px 460px at 88% 0%, rgba(167,139,250,.09), transparent 60%),
+      var(--bg);
+    color:var(--tx);
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:32px 20px 72px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  .hdr{
+    border:1px solid var(--bd); border-radius:16px; padding:26px 28px;
+    background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(167,139,250,.06)),var(--card);
+    position:relative; overflow:hidden;
+  }
+  .hdr::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+    background:linear-gradient(90deg,var(--cy),var(--pu),var(--am))}
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--cy);text-transform:uppercase;font-weight:700}
+  h1{font-size:27px;margin:10px 0 12px;line-height:1.35;letter-spacing:.3px}
+  .sub{color:var(--tx2);font-size:14px}
+  .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--bd2);
+    background:rgba(255,255,255,.03);color:var(--tx2)}
+  .chip b{color:var(--tx);font-weight:600}
+  .sev{padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
+  .sev.P0{color:var(--rd);border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.12)}
+  .st{padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
+  .st.done{color:var(--gr);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
+  section{margin-top:26px}
+  h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px;letter-spacing:.5px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+    border-radius:8px;background:rgba(56,189,248,.13);color:var(--cy);font-size:13px;
+    font-weight:700;border:1px solid rgba(56,189,248,.28)}
+  h3{font-size:14px;margin:18px 0 9px;color:var(--tx2);letter-spacing:.4px}
+  p{font-size:14px;color:var(--tx)}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:18px 20px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .kpi{background:var(--card2);border:1px solid var(--bd);border-radius:11px;padding:14px 16px}
+  .kpi .k{font-size:11px;color:var(--tx3);letter-spacing:.12em;text-transform:uppercase}
+  .kpi .v{font-size:19px;font-weight:700;margin-top:5px;letter-spacing:.3px}
+  .kpi .v.rd{color:var(--rd)} .kpi .v.am{color:var(--am)}
+  .kpi .v.gr{color:var(--gr)} .kpi .v.cy{color:var(--cy)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+  th{background:rgba(56,189,248,.06);color:var(--cy);font-size:12px;letter-spacing:.08em;
+     text-transform:uppercase;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td.mono,code{font-family:var(--mono);font-size:12px}
+  .link{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;background:var(--card);
+    border:1px solid var(--bd);border-radius:13px;padding:18px 16px;overflow-x:auto}
+  .hop{display:flex;align-items:center;gap:8px;padding:0 6px}
+  .node{min-width:152px;background:var(--card2);border:1px solid var(--bd2);border-radius:10px;
+    padding:11px 13px;text-align:center}
+  .node .lv{font-size:10px;color:var(--tx3);letter-spacing:.16em}
+  .node .nm{font-size:13px;font-weight:600;margin-top:3px}
+  .node .mt{font-size:11px;color:var(--tx3);margin-top:3px;font-family:var(--mono)}
+  .node.ok{border-color:rgba(52,211,153,.4)}
+  .node.bad{border-color:var(--rd);background:rgba(248,113,113,.12)}
+  .node.bad .nm{color:var(--rd)}
+  .arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:104px;color:var(--tx3);font-size:11px}
+  .arrow .bar{width:92px;height:2px;background:var(--bd2);margin-bottom:5px}
+  .arrow.bad{color:var(--rd)} .arrow.bad .bar{background:var(--rd);height:3px}
+  .arrow .lbl{font-size:11px;letter-spacing:.02em}
+  .arrow .lb{margin-top:5px;font-family:var(--mono);font-size:10px;color:var(--tx3);
+    padding:2px 7px;border:1px solid var(--bd);border-radius:5px;white-space:nowrap;
+    background:rgba(255,255,255,.02)}
+  .arrow.bad .lb{color:var(--rd);border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1)}
+  .inst{font-size:11px;color:var(--tx3);font-family:var(--mono)}
+  .tl{border-left:2px solid var(--bd2);margin-left:10px;padding-left:20px}
+  .tl .it{position:relative;padding:8px 0 14px}
+  .tl .it::before{content:"";position:absolute;left:-27px;top:15px;width:11px;height:11px;
+    border-radius:50%;background:var(--bd2);border:2px solid var(--bg)}
+  .tl .it.hot::before{background:var(--rd);box-shadow:0 0 0 4px rgba(248,113,113,.16)}
+  .tl .it.good::before{background:var(--gr)}
+  .tl .t{font-family:var(--mono);font-size:12px;color:var(--cy)}
+  .tl .d{font-size:13.5px;margin-top:2px}
+  .ev{background:#080d18;border:1px solid var(--bd);border-radius:11px;overflow:hidden;margin-top:12px}
+  .ev .cap{padding:9px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--bd);
+    font-size:12px;color:var(--tx2);display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .ev .cap b{color:var(--tx);font-weight:600}
+  .ev pre{padding:14px;overflow-x:auto;font-family:var(--mono);font-size:12px;
+    line-height:1.65;color:#cbd5e1;white-space:pre}
+  .ev pre .c{color:var(--cy)}
+  .ev pre .o{color:#a5b4fc}
+  .ev pre .m{color:var(--tx3)}
+  .callout{border-left:3px solid var(--cy);background:rgba(56,189,248,.07);
+    border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;margin-top:12px}
+  .callout.warn{border-color:var(--am);background:rgba(251,191,36,.08)}
+  .callout.bad{border-color:var(--rd);background:rgba(248,113,113,.08)}
+  .callout.good{border-color:var(--gr);background:rgba(52,211,153,.08)}
+  .callout b{color:#fff}
+  ul{margin:6px 0 0 20px;font-size:13.5px} li{margin:4px 0}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;
+    border:1px solid var(--bd2);color:var(--tx2);margin-right:5px}
+  .tag.P0{color:var(--rd);border-color:rgba(248,113,113,.45)}
+  .tag.P1{color:var(--am);border-color:rgba(251,191,36,.45)}
+  .tag.P2{color:var(--cy);border-color:rgba(56,189,248,.45)}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--bd);
+    color:var(--tx3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .skill-badge{position:fixed;top:20px;right:20px;font-size:11px;color:var(--tx3);
+    background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;z-index:99}
+</style>
+</head>
+<body>
+<div class="skill-badge">dev-prod-triage · v1.2.0</div>
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="eyebrow">Production Incident Report · 交易核心系统</div>
+    <h1>Mids→DS 长连接空闲被客户侧 LB 回收，导致批量读取超时</h1>
+    <div class="sub">客户端 APP 下单接口 read timeout 批量爆发，DS 侧无入向日志，约 12% 请求受影响</div>
+    <div class="chips">
+      <span class="sev P0">P0</span>
+      <span class="st done">已闭环</span>
+      <span class="chip">事件单号 <b>INC-2026-0930-001</b></span>
+      <span class="chip">报告人 <b>hasWhere</b></span>
+      <span class="chip">报告时间 <b>2026-09-30 21:30</b></span>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>事件摘要</h2>
+    <div class="grid g4">
+      <div class="kpi"><div class="k">起始时间</div><div class="v cy">09-30 14:02</div></div>
+      <div class="kpi"><div class="k">持续时间</div><div class="v am">47 分钟</div></div>
+      <div class="kpi"><div class="k">影响面</div><div class="v rd">约 12% 请求 / 3 家机构</div></div>
+      <div class="kpi"><div class="k">恢复时间</div><div class="v gr">14:49</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>现象</h3>
+        <ul>
+          <li>客户端现象：APP 下单接口 read timeout，报错 "Socket read timeout after 30000ms"</li>
+          <li>服务端现象：DS 侧无该流水号入向日志，Mids 出向计数正常</li>
+          <li>持续性：间歇性爆发，交易低谷期（14:00-14:30）集中出现</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>影响与业务口径</h3>
+        <ul>
+          <li>受影响功能：现货下单、撤单、行情订阅</li>
+          <li>受影响机构：华东某特钢集团、中信泰富、首钢股份</li>
+          <li>无资金风险（下单被拒，未成交），需对账补单</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>链路定界结论</h2>
+    <div class="link">
+      <div class="hop">
+        <div class="node ok"><div class="lv">L0</div><div class="nm">客户端</div><div class="mt">APP/小程序/Web</div></div>
+        <div class="arrow bad"><div class="bar"></div><div class="lbl">① 故障跳</div><div class="lb">F5 · idle 300s</div></div>
+      </div>
+      <div class="hop">
+        <div class="node ok"><div class="lv">L1</div><div class="nm">Mids 集群</div><div class="mt">in 24022 / out 24019</div><div class="inst">4 实例</div></div>
+        <div class="arrow"><div class="bar"></div><div class="lbl">② OK</div><div class="lb">Nginx · keepalive 120s</div></div>
+      </div>
+      <div class="hop">
+        <div class="node ok"><div class="lv">L2</div><div class="nm">DS 集群</div><div class="mt">in 0 / out —</div><div class="inst">6 实例</div></div>
+        <div class="arrow"><div class="bar"></div><div class="lbl">③ OK</div><div class="lb">K8s Svc</div></div>
+      </div>
+      <div class="hop">
+        <div class="node ok"><div class="lv">L3</div><div class="nm">后端集群</div><div class="mt">in —</div><div class="inst">8 实例</div></div>
+        <div class="arrow"><div class="bar"></div><div class="lbl">④ —</div><div class="lb">NAT / 专线</div></div>
+      </div>
+      <div class="hop">
+        <div class="node ok"><div class="lv">L4</div><div class="nm">第三方</div><div class="mt">—</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>LB 链与实例级分布（集群场景必填）</h3>
+      <table>
+        <tr><th style="width:16%">实例 / 跳</th><th style="width:14%">请求数</th><th style="width:14%">错误数</th><th style="width:16%">P99 耗时</th><th>状态</th></tr>
+        <tr><td class="mono">mids-01</td><td>12034</td><td>12</td><td>180ms</td><td>正常</td></tr>
+        <tr><td class="mono">mids-02</td><td>11988</td><td style="color:var(--rd)">2841</td><td style="color:var(--rd)">30s</td><td style="color:var(--rd)"><b>异常（单实例）</b></td></tr>
+        <tr><td class="mono">mids-03/04</td><td>24011</td><td>9</td><td>176ms</td><td>正常</td></tr>
+      </table>
+      <div class="callout warn">
+        <b>提醒：</b>聚合成功率会把单实例故障稀释成"偶发抖动"。写报告前必须按实例（<code>$upstream_addr</code> / 网关 backend 字段 / Pod）分组核对一次。
+      </div>
+    </div>
+    <div class="callout bad" style="margin-top:14px">
+      <b>定界结论：</b>故障发生在 <b>L0 → L1</b> 这一跳（客户端 → Mids 之间的客户侧 F5）。判据：同一 traceId <code>trace-20260930-1402-a3f8</code> 在 L1 出向计数 = 1，L2 入向计数 = 0；L2 侧连接表中不存在该四元组。
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>排除过程（写清凭什么排除）</h3>
+      <table>
+        <tr><th style="width:18%">层 / LB</th><th style="width:14%">结论</th><th>判据</th></tr>
+        <tr><td>LB① 客户 F5</td><td><b style="color:var(--rd)">故障点</b></td><td>idle timeout 实测 300s，心跳周期 300s，静默探测 305s 后连接失效</td></tr>
+        <tr><td>LB② 自家 Nginx</td><td>排除</td><td>keepalive 120s，但连接根本没活到这一级；error.log 无 upstream timed out</td></tr>
+        <tr><td>L0 客户端</td><td>排除</td><td>客户端日志显示报文已发出，write 返回正常；多版本客户端均复现</td></tr>
+        <tr><td>L1 Mids</td><td>排除</td><td>Mids out 计数正常，耗时 P99 = 180ms</td></tr>
+        <tr><td>L2 DS</td><td><b style="color:var(--rd)">故障点</b></td><td>入向计数为 0，且 ss 无对应连接</td></tr>
+        <tr><td>L3 后端</td><td>未触发</td><td>无入向日志</td></tr>
+        <tr><td>L4 第三方</td><td>未触发</td><td>无出向报文</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>根因</h2>
+    <div class="card">
+      <h3>根因陈述（一句话）</h3>
+      <p>客户侧 F5 的 idle timeout = 300s，而应用层心跳周期 = 300s 且 TCP keepalive 为默认 7200s，空闲连接被 F5 静默回收，客户端侧连接进入半开状态，写入成功但读取永久超时。</p>
+      <h3>机制解释</h3>
+      <p>中间设备删除会话表项时不通知两端；客户端 socket 仍为 ESTABLISHED，write() 只保证数据进入内核发送缓冲区，因此发送"成功"；报文到达 F5 后无会话表项被丢弃；服务端从未收到，日志干净。</p>
+      <h3>为什么现在才暴露</h3>
+      <p>09-28 上线后长连接复用策略变更，交易低谷期空闲时间变长，首次触发 F5 idle 超时阈值。</p>
+    </div>
+    <div class="callout warn">
+      <b>疑似项（证据不足，未确认为根因）：</b>不排除 conntrack 表满的叠加影响，需补采 nf_conntrack_count 峰值。
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>证据链</h2>
+    <div class="ev">
+      <div class="cap"><b>证据 1 · 客户端连接表：连接仍 ESTABLISHED 但已无流量</b><span>10.0.0.8 · 14:05:12</span></div>
+<pre><span class="c">$ ss -tnpi '( dport = :9000 )' | grep 10.0.0.8</span>
+<span class="o">ESTAB  0  0  10.0.0.5:51234  10.0.0.8:9000
+  cubic wscale:7,7 rto:204 rtt:0.6/0.3 ato:40 mss:1448 rcvmss:1448
+  retrans:0/12  lastrcv:182341  <span class="m"># 距上次收包已 182 秒</span></span></pre>
+    </div>
+    <div class="ev">
+      <div class="cap"><b>证据 2 · 服务端连接表：查无此连接（半开连接实锤）</b><span>10.0.0.9 · 14:05:20</span></div>
+<pre><span class="c">$ ss -tnp | grep 10.0.0.5</span>
+<span class="o">(空)</span>
+<span class="m"># 客户端 ESTAB 存在、服务端无对应连接 → 中间设备已回收会话</span></pre>
+    </div>
+    <div class="ev">
+      <div class="cap"><b>证据 3 · 两端抓包对账</b><span>14:06</span></div>
+<pre><span class="c">$ tcpdump -i any -nn -s0 host 10.0.0.8 and port 9000 -w /tmp/incident/cli.pcap</span>
+<span class="o">客户端 pcap：14:05:31.221 IP 10.0.0.5.51234 > 10.0.0.8.9000: Flags [P.], seq 1024:1180
+服务端 pcap：无对应 seq（同一时间窗内无任何来自 10.0.0.5 的报文）</span>
+<span class="m"># 判定：报文出了客户端网卡，未到达服务端内核</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>时间线</h2>
+    <div class="card">
+      <div class="tl">
+        <div class="it"><div class="t">14:02</div><div class="d">客户端超时告警触发，P99 从 200ms 升至 30s</div></div>
+        <div class="it hot"><div class="t">14:05</div><div class="d">登录服务器取证：ss 双向比对，确认半开连接</div></div>
+        <div class="it"><div class="t">14:20</div><div class="d">止血：客户端心跳周期 300s → 60s 热更新</div></div>
+        <div class="it good"><div class="t">14:49</div><div class="d">超时率回落至基线，业务恢复</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>止血动作与验证</h2>
+    <div class="card">
+      <table>
+        <tr><th style="width:16%">时间</th><th style="width:26%">动作</th><th style="width:14%">类型</th><th>验证结果</th></tr>
+        <tr><td>14:20</td><td>心跳周期调整为 60s</td><td>配置热更</td><td>超时率 12% → 0.3%</td></tr>
+        <tr><td>14:35</td><td>F5 idle timeout 300s → 900s</td><td>基础设施</td><td>连接重建次数下降 87%</td></tr>
+      </table>
+      <div class="callout good"><b>未采用重启。</b>重启会丢失现场，且半开连接会重建，属掩盖而非修复。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span>后续加固项</h2>
+    <div class="card">
+      <table>
+        <tr><th style="width:8%">优先级</th><th style="width:34%">动作</th><th style="width:16%">负责人</th><th style="width:14%">期限</th><th>验收标准</th></tr>
+        <tr><td><span class="tag P0">P0</span></td><td>全链路长连接心跳与 idle timeout 对齐（心跳 &lt; idle/2）</td><td>@平台组</td><td>10-08</td><td>各层配置表 + 压测报告</td></tr>
+        <tr><td><span class="tag P0">P0</span></td><td>补齐半开连接指标：连接数 / 心跳成功率 / 重连次数</td><td>@SRE</td><td>10-10</td><td>面板 + 告警规则上线</td></tr>
+        <tr><td><span class="tag P1">P1</span></td><td>超时配置全链路对齐（上游 &gt; 下游，connect 与 read 分离）</td><td>@架构组</td><td>10-15</td><td>配置清单评审通过</td></tr>
+        <tr><td><span class="tag P1">P1</span></td><td>第三方调用出向/回执对账，区分"没发出/没回/回了失败"</td><td>@交易组</td><td>10-20</td><td>对账任务上线</td></tr>
+        <tr><td><span class="tag P2">P2</span></td><td>排障手册与 collect.sh 纳入运维标准动作</td><td>@SRE</td><td>10-25</td><td>wiki 页面 + 演练一次</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span>流程复盘</h2>
+    <div class="grid g3">
+      <div class="card"><h3>做得好</h3><ul><li>先定界后下钻，没在错误的层浪费时间</li><li>按实例分组核对，聚合数据没骗人</li></ul></div>
+      <div class="card"><h3>卡住的地方</h3><ul><li>服务端 conntrack 指标缺失，多花 20 分钟</li><li>F5 配置不透明，需客户配合才能改</li></ul></div>
+      <div class="card"><h3>下次改进</h3><ul><li>现场保全脚本纳入标准动作，故障第一时间自动跑</li><li>LB 链 idle timeout 巡检纳入月度任务</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>交易核心系统 · 生产问题排障报告 · 由 dev-prod-triage skill 生成</span>
+    <span>2026-09-30 · 报告人 hasWhere</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务商品 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style> body{background:#F5F6F8;} .card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f0f1f3;} </style>
+
+    <!-- Atelier 设计增强层 -->
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; --brand:#F26B21; }
+        html, body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { letter-spacing:-.02em; color:var(--ink); }
+        h1 { font-size:25px !important; font-weight:700 !important; }
+        h2 { font-size:16px !important; font-weight:700 !important; }
+        p.text-gray-500, p.text-sm { color:var(--mut) !important; }
+
+        .card {
+            border-radius:14px !important;
+            border:1px solid var(--line) !important;
+            box-shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 28px -20px rgba(16,24,40,.22) !important;
+            transition:box-shadow .22s ease, transform .22s ease !important;
+        }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05), 0 18px 36px -20px rgba(16,24,40,.28) !important; }
+
+        /* 统计卡图标：圆 → 柔和方角 */
+        .card .rounded-full.p-3 { border-radius:12px !important; }
+        .card h3 { font-size:27px !important; letter-spacing:-.035em; font-weight:700 !important; font-variant-numeric:tabular-nums; }
+
+        /* 表格 */
+        thead th {
+            background:#FAFBFC !important; font-size:10.5px !important; font-weight:600 !important;
+            text-transform:uppercase; letter-spacing:.07em; color:#667085 !important;
+            border-bottom:1px solid var(--line) !important; padding-top:13px !important; padding-bottom:13px !important;
+        }
+        tbody td { border-color:#F1F3F6 !important; font-size:13px !important; color:var(--ink2) !important; }
+        tbody tr { transition:background .15s ease; }
+        tbody tr:hover { background:#FFF9F5 !important; }
+
+        /* 筛选/输入 */
+        input, select { border-radius:9px !important; border-color:#E4E8ED !important; font-size:13px !important; background:#fff !important; }
+        input:focus, select:focus { border-color:#FDBA74 !important; box-shadow:0 0 0 3px rgba(242,107,33,.10) !important; outline:none !important; }
+
+        /* 主按钮 */
+        button[class*="bg-primary-500"] {
+            border-radius:9px !important; font-weight:600 !important;
+            background:linear-gradient(180deg,#F97E32,#EA5A0B) !important;
+            box-shadow:0 1px 2px rgba(217,83,14,.35), 0 6px 14px -6px rgba(217,83,14,.55) !important;
+        }
+        button[class*="bg-primary-500"]:hover { filter:brightness(.97); }
+
+        /* 状态徽章加圆点 */
+        span[class*="bg-green-100"]::before, span[class*="bg-yellow-100"]::before,
+        span[class*="bg-red-100"]::before, span[class*="bg-gray-100"]::before {
+            content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+            margin-right:5px; vertical-align:middle;
+        }
+        span[class*="bg-green-100"]::before { background:#10B981; }
+        span[class*="bg-yellow-100"]::before { background:#F59E0B; }
+        span[class*="bg-red-100"]::before { background:#EF4444; }
+        span[class*="bg-gray-100"]::before { background:#98A2B3; }
+
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:7px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    
+        /* 统计卡重排：图标在上 / 数字在下（:has 精确命中统计卡，不误伤详情信息卡） */
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center {
+            flex-direction:column !important; align-items:flex-start !important; gap:13px;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center > .ml-4 {
+            margin-left:0 !important; width:100%;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) h3 {
+            margin-top:3px !important;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) .p-3.rounded-full {
+            width:42px; height:42px; padding:0; display:flex; align-items:center; justify-content:center;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+        }
+</style>
+</head>
+<body class="p-6">
+    <!-- 标题栏 -->
+    <div class="flex flex-wrap items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">服务商品</h1>
+            <p class="text-sm text-gray-500 mt-1">皓轩家居旗舰店 · 一口价服务目录 · 登录人 蒋明辉 · 运营总监</p>
+        </div>
+        <button onclick="go('service/detail.html')" class="mt-3 sm:mt-0 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md shadow-sm"><i class="fas fa-plus mr-1.5"></i>新建服务</button>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary-50 text-primary-600"><i class="fas fa-box-open text-xl"></i></div>
+                <div class="ml-4"><p class="text-gray-500 text-sm">在售商品</p><h3 class="text-2xl font-bold text-gray-800">21</h3><p class="text-xs text-gray-400 mt-0.5">占全部商品 <span class="text-primary-600 font-medium">80.8%</span></p></div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-50 text-yellow-600"><i class="fas fa-hourglass-half text-xl"></i></div>
+                <div class="ml-4"><p class="text-gray-500 text-sm">待审核</p><h3 class="text-2xl font-bold text-gray-800">3</h3><p class="text-xs text-gray-400 mt-0.5">其中 <span class="text-yellow-700 font-medium">2 单今日提交</span></p></div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-red-50 text-red-600"><i class="fas fa-arrow-down text-xl"></i></div>
+                <div class="ml-4"><p class="text-gray-500 text-sm">已下架</p><h3 class="text-2xl font-bold text-gray-800">2</h3><p class="text-xs text-gray-400 mt-0.5">可随时重新上架</p></div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-50 text-green-600"><i class="fas fa-arrow-up text-xl"></i></div>
+                <div class="ml-4"><p class="text-gray-500 text-sm">本月新增</p><h3 class="text-2xl font-bold text-gray-800">4</h3><p class="text-xs text-gray-400 mt-0.5">较上月 <span class="text-green-600 font-medium">+1</span></p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="card p-4 mb-5 flex flex-wrap items-end gap-4">
+        <div class="flex-1 min-w-[240px]">
+            <label for="kw" class="block text-xs text-gray-500 mb-1.5">商品编码 / 服务名称</label>
+            <input id="kw" type="text" placeholder="输入商品编码或服务名称" oninput="renderTable()" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+        </div>
+        <div class="w-40">
+            <label for="statusFilter" class="block text-xs text-gray-500 mb-1.5">商品状态</label>
+            <select id="statusFilter" onchange="renderTable()" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <option value="">全部状态</option>
+                <option value="上架中">上架中</option>
+                <option value="待审核">待审核</option>
+                <option value="已下架">已下架</option>
+            </select>
+        </div>
+        <div class="w-48">
+            <label for="catFilter" class="block text-xs text-gray-500 mb-1.5">服务品类</label>
+            <select id="catFilter" onchange="renderTable()" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <option value="">全部品类</option>
+                <option value="F01">F01 灯具安装</option>
+                <option value="F02">F02 卫浴安装</option>
+                <option value="F03">F03 家具安装</option>
+                <option value="F04">F04 智能锁安装</option>
+                <option value="F05">F05 晾衣架安装</option>
+                <option value="F06">F06 窗帘安装</option>
+                <option value="F07">F07 浴霸安装</option>
+                <option value="F08">F08 家电清洗</option>
+                <option value="F09">F09 墙面修补</option>
+                <option value="F10">F10 地板保养</option>
+            </select>
+        </div>
+        <button onclick="renderTable()" class="px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md"><i class="fas fa-magnifying-glass mr-1.5"></i>查询</button>
+        <button onclick="resetFilter()" class="px-4 py-2 bg-white border border-gray-200 text-gray-600 hover:text-gray-800 text-sm rounded-md">重置</button>
+    </div>
+
+    <!-- 商品表格 -->
+    <div class="card overflow-hidden mb-4">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-gray-500 text-xs">
+                    <tr>
+                        <th class="px-4 py-3 text-left font-medium whitespace-nowrap">商品编码</th>
+                        <th class="px-4 py-3 text-left font-medium">服务名称 / 规格</th>
+                        <th class="px-4 py-3 text-left font-medium">一口价</th>
+                        <th class="px-4 py-3 text-left font-medium">材料成本</th>
+                        <th class="px-4 py-3 text-left font-medium">累计销量</th>
+                        <th class="px-4 py-3 text-left font-medium">状态</th>
+                        <th class="px-4 py-3 text-left font-medium">最近更新</th>
+                        <th class="px-4 py-3 text-left font-medium">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="goodsBody" class="divide-y divide-gray-100"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 分页 -->
+    <div class="card px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <p id="pageInfo" class="text-xs text-gray-500">显示第 1 到 15 条，共 26 条</p>
+        <div class="flex items-center gap-1 text-sm">
+            <button class="px-2.5 py-1 border border-gray-200 rounded text-gray-400 cursor-not-allowed"><i class="fas fa-chevron-left"></i></button>
+            <button class="px-3 py-1 rounded bg-primary-500 text-white font-medium">1</button>
+            <button class="px-3 py-1 rounded border border-gray-200 text-gray-600 hover:border-primary-200">2</button>
+            <button class="px-2.5 py-1 border border-gray-200 rounded text-gray-600 hover:border-primary-200"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg bg-gray-800 text-white text-sm shadow-lg"><i class="fas fa-circle-check mr-2 text-green-400"></i><span id="toastText"></span></div>
+
+    <script>
+        function go(path) { window.parent.postMessage({ type:'navigate', to:window.__withSC(path) }, '*'); }
+        function showToast(msg) {
+            document.getElementById('toastText').textContent = msg;
+            const t = document.getElementById('toast');
+            t.classList.remove('hidden');
+            setTimeout(function () { t.classList.add('hidden'); }, 2600);
+        }
+
+        // 本页数据
+        const badge = {
+            '上架中': 'bg-green-100 text-green-800',
+            '待审核': 'bg-yellow-100 text-yellow-800',
+            '已下架': 'bg-red-100 text-red-800'
+        };
+        const goods = [
+            { code:'FW-2026-0214', cat:'F01', name:'灯具安装', spec:'客厅吊灯 · 含接线固定', price:128, cost:52,  sales:386,  status:'上架中', updated:'2026-11-24' },
+            { code:'FW-2026-0203', cat:'F07', name:'浴霸安装', spec:'灯暖型 · 含接线',       price:138, cost:68,  sales:214,  status:'待审核', updated:'2026-11-25' },
+            { code:'FW-2026-0221', cat:'F02', name:'卫浴安装', spec:'智能马桶 · 含角阀软管', price:218, cost:118, sales:512,  status:'上架中', updated:'2026-11-22' },
+            { code:'FW-2026-0208', cat:'F03', name:'家具安装', spec:'衣柜 · 每延米',         price:88,  cost:36,  sales:674,  status:'上架中', updated:'2026-11-20' },
+            { code:'FW-2026-0217', cat:'F04', name:'智能锁安装', spec:'指纹锁 · 含开孔校正', price:168, cost:82,  sales:298,  status:'上架中', updated:'2026-11-23' },
+            { code:'FW-2026-0205', cat:'F05', name:'晾衣架安装', spec:'手摇式 · 含打孔',     price:98,  cost:46,  sales:431,  status:'上架中', updated:'2026-11-18' },
+            { code:'FW-2026-0224', cat:'F06', name:'窗帘安装', spec:'每窗 · 含轨道',         price:78,  cost:30,  sales:856,  status:'上架中', updated:'2026-11-24' },
+            { code:'FW-2026-0211', cat:'F08', name:'家电清洗', spec:'空调挂机 · 拆洗消毒',   price:108, cost:48,  sales:623,  status:'上架中', updated:'2026-11-21' },
+            { code:'FW-2026-0202', cat:'F09', name:'墙面修补', spec:'局部 · 每处',           price:68,  cost:28,  sales:357,  status:'上架中', updated:'2026-11-19' },
+            { code:'FW-2026-0219', cat:'F10', name:'地板保养', spec:'实木 · 每平方米',       price:18,  cost:7,   sales:1042, status:'上架中', updated:'2026-11-16' },
+            { code:'FW-2026-0207', cat:'F01', name:'灯具安装', spec:'客厅吊灯 · 含接线固定', price:128, cost:52,  sales:275,  status:'上架中', updated:'2026-11-24' },
+            { code:'FW-2026-0215', cat:'F02', name:'卫浴安装', spec:'智能马桶 · 含角阀软管', price:218, cost:118, sales:189,  status:'待审核', updated:'2026-11-25' },
+            { code:'FW-2026-0222', cat:'F04', name:'智能锁安装', spec:'指纹锁 · 含开孔校正', price:168, cost:82,  sales:143,  status:'待审核', updated:'2026-11-26' },
+            { code:'FW-2026-0209', cat:'F08', name:'家电清洗', spec:'空调挂机 · 拆洗消毒',   price:108, cost:48,  sales:268,  status:'已下架', updated:'2026-11-15' },
+            { code:'FW-2026-0220', cat:'F03', name:'家具安装', spec:'衣柜 · 每延米',         price:88,  cost:36,  sales:402,  status:'上架中', updated:'2026-11-17' }
+        ];
+
+        function renderTable() {
+            const kw = document.getElementById('kw').value.trim().toLowerCase();
+            const st = document.getElementById('statusFilter').value;
+            const ct = document.getElementById('catFilter').value;
+            const rows = goods.filter(function (g) {
+                const hitKw = !kw || (g.code + g.name + g.spec).toLowerCase().indexOf(kw) > -1;
+                return hitKw && (!st || g.status === st) && (!ct || g.cat === ct);
+            });
+            document.getElementById('goodsBody').innerHTML = rows.map(function (g) {
+                return `
+                <tr class="hover:bg-gray-50/70 transition-colors">
+                    <td class="px-4 py-3 font-mono text-xs text-gray-700 whitespace-nowrap">${g.code}</td>
+                    <td class="px-4 py-3">
+                        <p class="font-medium text-gray-800">${g.name}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">${g.spec}</p>
+                    </td>
+                    <td class="px-4 py-3 text-gray-800 font-medium whitespace-nowrap">¥${g.price}</td>
+                    <td class="px-4 py-3 text-gray-500 whitespace-nowrap">¥${g.cost}</td>
+                    <td class="px-4 py-3 text-gray-700">${g.sales}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs ${badge[g.status]}">${g.status}</span></td>
+                    <td class="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">${g.updated}</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-xs">
+                        <button onclick="go('service/detail.html?no=${g.code}')" class="text-primary-600 hover:text-primary-700 font-medium mr-2.5">查看</button>
+                        <button onclick="go('service/detail.html?no=${g.code}')" class="text-gray-600 hover:text-gray-800 mr-2.5">编辑</button>
+                        <button onclick="toggleStatus('${g.code}')" class="text-gray-500 hover:text-primary-600">${g.status === '上架中' ? '下架' : '上架'}</button>
+                    </td>
+                </tr>`;
+            }).join('');
+            document.getElementById('pageInfo').textContent = '显示第 1 到 ' + rows.length + ' 条，共 26 条';
+        }
+
+        function resetFilter() {
+            document.getElementById('kw').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('catFilter').value = '';
+            renderTable();
+        }
+
+        function toggleStatus(code) {
+            const g = goods.find(function (x) { return x.code === code; });
+            if (!g) return;
+            if (g.status === '上架中') { g.status = '已下架'; } else { g.status = '上架中'; }
+            g.updated = '2026-11-26';
+            renderTable();
+            showToast(code + ' 已' + (g.status === '上架中' ? '上架' : '下架') + '，操作记录已同步');
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>

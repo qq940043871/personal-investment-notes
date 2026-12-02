@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交易撮合流水线 · visual-diagram-suite</title>
+<style>
+:root{
+  --ink:#1F2937; --ink2:#4B5563; --ink3:#8A93A0;
+  --line:#E3E7EE; --paper:#FFFFFF; --canvas:#F1F4F9;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--canvas);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); padding:22px 26px 26px;
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{
+  width:1740px; max-width:100%; margin:0 auto; background:var(--paper);
+  border-radius:16px; padding:30px 30px 22px;
+  box-shadow:0 10px 34px rgba(23,42,77,.10), 0 2px 8px rgba(23,42,77,.05);
+}
+.hd{border-bottom:1.6px solid var(--line); padding-bottom:15px; margin-bottom:24px;}
+.hd h1{font-size:25px; margin:0 0 8px; letter-spacing:.4px; font-weight:800;}
+.hd .sub{font-size:13px; color:var(--ink2); margin:0; line-height:1.6;}
+.hd .sub b{color:#2C6FBE; font-weight:800;}
+.hd .legend{display:flex; flex-wrap:wrap; gap:9px 20px; margin-top:14px;}
+.lg{display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--ink2); font-weight:600;}
+.lg .sw{width:26px; height:0; border-top-width:2px; border-top-style:solid;}
+.lg .sw.dash{border-top-style:dashed;}
+.flow{
+  position:relative; display:flex; gap:58px; padding:0 10px;
+}
+.col{flex:1 1 0; display:flex; flex-direction:column; gap:40px; position:relative;}
+.col-io{flex:0 0 136px;}
+.stage-head{
+  height:30px; display:flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:800; letter-spacing:.5px; color:var(--ink2);
+  border-bottom:2px solid var(--line); padding-bottom:6px; margin-bottom:4px;
+}
+.stage-head .no{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; border-radius:6px; color:#fff; font-size:11px; font-weight:800;
+}
+.stage-head.io{border-bottom-style:dashed; color:var(--ink3);}
+.node{
+  border:1.6px solid var(--c); background:var(--cbg); border-radius:10px;
+  padding:14px 12px; text-align:center; position:relative;
+}
+.node h4{margin:0; font-size:14px; font-weight:700; color:#22303F; line-height:1.4;}
+.node .nt{margin-top:5px; font-size:11px; font-weight:700; color:var(--c);}
+.node .nd{margin-top:7px; font-size:12px; color:var(--ink2); line-height:1.7;}
+.node.n-io{border-style:dashed; border-radius:999px; padding:10px 16px;}
+.node.n-io h4{font-size:13px;}
+.k-blue  {--c:#2C6FBE; --cbg:#F3F8FE;}
+.k-teal  {--c:#2E9E8F; --cbg:#F1FAF8;}
+.k-purple{--c:#7C5CBF; --cbg:#F8F5FE;}
+.k-amber {--c:#C98A1F; --cbg:#FEFAF0;}
+.k-coral {--c:#D16B65; --cbg:#FEF7F6;}
+.k-gold  {--c:#C2803A; --cbg:#FDF8F0;}
+.k-sky   {--c:#4AA3D8; --cbg:#F2F9FD;}
+.k-red   {--c:#C0504D; --cbg:#FDF3F2;}
+.k-grey  {--c:#8A93A0; --cbg:#F7F8FA;}
+svg.edges{position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible;}
+svg.edges path{fill:none; stroke-width:2;}
+svg.edges path.main{stroke:#2C6FBE;}
+svg.edges path.seq{stroke:#9AA3AF; stroke-width:1.5;}
+svg.edges path.async{stroke:#2E9E8F; stroke-dasharray:6 4;}
+svg.edges path.fail{stroke:#C0504D; stroke-dasharray:6 4;}
+svg.edges path.back{stroke:#C2803A; stroke-dasharray:6 4;}
+svg.edges .lbl{
+  font-size:11px; fill:var(--ink2); font-weight:600;
+  paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round;
+}
+.notes{margin-top:20px; border-top:2px solid var(--line); padding-top:14px;}
+.notes p{margin:0 0 8px; font-size:12px; color:#56626F; line-height:1.85;}
+.notes b{color:#1B2739; font-weight:800;}
+.notes i{font-style:normal; color:#98A3B2; padding:0 4px;}
+.skill-badge{position:fixed;top:20px;right:20px;font-size:11px;color:#8A93A0;background:#fff;border:1px solid #E3E7EE;border-radius:8px;padding:6px 12px;z-index:99}
+@media(max-width:1200px){.flow{flex-direction:column;gap:20px}.col-io{flex:0 0 auto}}
+</style>
+</head>
+<body>
+<div class="skill-badge">visual-diagram-suite · v0.2.0</div>
+<div class="sheet">
+
+  <div class="hd">
+    <h1>交易撮合流水线 · <span style="color:#C0504D">5 阶段 12 节点</span></h1>
+    <div class="sub">
+      采购商下单 → 风控校验 → 撮合匹配 → 成交确认 → 清算结算<br>
+      <b>5</b> 阶段 <i>·</i> <b>12</b> 节点 <i>·</i> <b>11</b> 条连线 <i>·</i> 坐标全部由脚本自动路由
+    </div>
+    <div class="legend">
+      <div class="lg"><span class="sw" style="border-color:#2C6FBE"></span>主流程</div>
+      <div class="lg"><span class="sw" style="border-color:#2E9E8F;border-style:dashed"></span>异步派发</div>
+      <div class="lg"><span class="sw" style="border-color:#C0504D;border-style:dashed"></span>异常分支</div>
+      <div class="lg"><span class="sw" style="border-color:#C2803A;border-style:dashed"></span>回退 / 重试</div>
+    </div>
+  </div>
+
+  <div class="flow" id="flow">
+    <!-- 输入端点 -->
+    <div class="col col-io">
+      <div class="stage-head io">输入</div>
+      <div class="node n-io k-grey" data-node="src">
+        <h4>采购商</h4>
+        <div class="nt">发起询价</div>
+      </div>
+    </div>
+
+    <!-- 阶段 1：风控校验 -->
+    <div class="col">
+      <div class="stage-head"><span class="no k-blue" style="background:#2C6FBE">1</span>风控校验</div>
+      <div class="node k-blue" data-node="s1a">
+        <h4>额度校验</h4>
+        <div class="nt">事前风控</div>
+        <div class="nd">账户余额<br>持仓限额</div>
+      </div>
+      <div class="node k-blue" data-node="s1b">
+        <h4>合规审查</h4>
+        <div class="nt">黑名单 · 白名单</div>
+        <div class="nd">机构资质<br>交易权限</div>
+      </div>
+    </div>
+
+    <!-- 阶段 2：撮合匹配 -->
+    <div class="col">
+      <div class="stage-head"><span class="no k-teal" style="background:#2E9E8F">2</span>撮合匹配</div>
+      <div class="node k-teal" data-node="s2a">
+        <h4>报价匹配</h4>
+        <div class="nt">询比价引擎</div>
+        <div class="nd">供应商报价<br>价格排序</div>
+      </div>
+      <div class="node k-teal" data-node="s2b">
+        <h4>期现匹配</h4>
+        <div class="nt">敞口计算</div>
+        <div class="nd">期货对冲<br>比例匹配</div>
+      </div>
+    </div>
+
+    <!-- 阶段 3：成交确认 -->
+    <div class="col">
+      <div class="stage-head"><span class="no k-purple" style="background:#7C5CBF">3</span>成交确认</div>
+      <div class="node k-purple" data-node="s3a">
+        <h4>成交回报</h4>
+        <div class="nt">交易所确认</div>
+        <div class="nd">成交编号<br>成交价格</div>
+      </div>
+      <div class="node k-purple" data-node="s3b">
+        <h4>持仓更新</h4>
+        <div class="nt">账务重做</div>
+        <div class="nd">持仓变动<br>资金冻结</div>
+      </div>
+    </div>
+
+    <!-- 阶段 4：清算结算 -->
+    <div class="col">
+      <div class="stage-head"><span class="no k-amber" style="background:#C98A1F">4</span>清算结算</div>
+      <div class="node k-amber" data-node="s4a">
+        <h4>盘后清算</h4>
+        <div class="nt">日终结算</div>
+        <div class="nd">盈亏计算<br>费用分摊</div>
+      </div>
+      <div class="node k-amber" data-node="s4b">
+        <h4>资金划拨</h4>
+        <div class="nt">银企直连</div>
+        <div class="nd">出入金<br>对账文件</div>
+      </div>
+    </div>
+
+    <!-- 输出端点 -->
+    <div class="col col-io">
+      <div class="stage-head io">输出</div>
+      <div class="node n-io k-grey" data-node="dst">
+        <h4>结算完成</h4>
+        <div class="nt">交易闭环</div>
+      </div>
+    </div>
+
+    <svg class="edges" id="edges"></svg>
+  </div>
+
+  <div class="notes">
+    <p><b>① 连线类型：</b>主流程实线蓝 <i>│</i> 异步派发虚线青 <i>│</i> 异常分支虚线红 <i>│</i> 回退重做虚线橙（自动走底部通道）。</p>
+    <p><b>② 自动路由：</b>跨列走三次贝塞尔曲线，同列走肘形折线，回退线走最底部公共通道——坐标全部由脚本按节点实际位置计算，改节点名不会错位。</p>
+    <p><b>③ 导出：</b>画布 1740px → 2× 导出 3720px 高清 PNG，直接插入 Word / PPT。</p>
+  </div>
+
+</div>
+
+<script>
+var EDGES = [
+  { from: 'src',  to: 's1a', kind: 'main' },
+  { from: 's1a',  to: 's1b', kind: 'seq' },
+  { from: 's1b',  to: 's2a', kind: 'main' },
+  { from: 's1b',  to: 's2b', kind: 'main' },
+  { from: 's2a',  to: 's3a', kind: 'main' },
+  { from: 's2b',  to: 's3b', kind: 'main' },
+  { from: 's3a',  to: 's3b', kind: 'seq' },
+  { from: 's3b',  to: 's4a', kind: 'main' },
+  { from: 's3b',  to: 's4b', kind: 'main', label: '异步划拨' },
+  { from: 's4a',  to: 's4b', kind: 'seq' },
+  { from: 's4b',  to: 'dst', kind: 'main' },
+  { from: 's3a',  to: 's2a', kind: 'back', label: '驳回重询价' }
+];
+
+function drawEdges(){
+  var svg=document.getElementById('edges');
+  var flow=document.getElementById('flow');
+  var fRect=flow.getBoundingClientRect();
+  svg.setAttribute('viewBox','0 0 '+fRect.width+' '+fRect.height);
+  svg.innerHTML='';
+  var labels=[];
+
+  EDGES.forEach(function(e){
+    var a=document.querySelector('[data-node="'+e.from+'"]');
+    var b=document.querySelector('[data-node="'+e.to+'"]');
+    if(!a||!b) return;
+    var ar=a.getBoundingClientRect(), br=b.getBoundingClientRect();
+    var ax=ar.left+ar.width/2-fRect.left, ay=ar.top+ar.height/2-fRect.top;
+    var bx=br.left+br.width/2-fRect.left, by=br.top+br.height/2-fRect.top;
+
+    // Same column: vertical connection (bottom → top)
+    if(Math.abs(ax-bx)<5){
+      var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      var ay2=ar.bottom-fRect.top, by2=br.top-fRect.top;
+      path.setAttribute('d','M'+ax+','+ay2+' L'+bx+','+by2);
+      path.setAttribute('class', e.kind);
+      svg.appendChild(path);
+      if(e.label){
+        var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+        t.setAttribute('x',(ax+bx)/2+8); t.setAttribute('y',(ay2+by2)/2);
+        t.setAttribute('class','lbl'); t.setAttribute('text-anchor','start');
+        t.textContent=e.label;
+        svg.appendChild(t);
+      }
+      return;
+    }
+
+    // Back edge: route below with bottom arc
+    if(e.kind==='back'){
+      var ax2=ar.left-fRect.left, bx2=br.right-fRect.left;
+      var bottomY=Math.max(ar.bottom, br.bottom)-fRect.top+30;
+      var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d',
+        'M'+ax2+','+ay+' C'+(ax2-20)+','+(bottomY)+' '+(bx2+20)+','+(bottomY)+' '+bx2+','+by
+      );
+      path.setAttribute('class', e.kind);
+      svg.appendChild(path);
+      if(e.label){
+        var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+        t.setAttribute('x',(ax2+bx2)/2); t.setAttribute('y',bottomY+14);
+        t.setAttribute('class','lbl'); t.setAttribute('text-anchor','middle');
+        t.textContent=e.label;
+        svg.appendChild(t);
+      }
+      return;
+    }
+
+    // Cross column: right-center → left-center with cubic bezier
+    var ax2=ar.right-fRect.left, bx2=br.left-fRect.left;
+    var dx=Math.abs(bx2-ax2)*0.45;
+    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',
+      'M'+ax2+','+ay+' C'+(ax2+dx)+','+ay+' '+(bx2-dx)+','+by+' '+bx2+','+by
+    );
+    path.setAttribute('class', e.kind);
+    svg.appendChild(path);
+    if(e.label){
+      var len=path.getTotalLength();
+      var pt=path.getPointAtLength(len*0.5);
+      labels.push({x:pt.x, y:pt.y-6, text:e.label});
+    }
+  });
+
+  labels.forEach(function(l){
+    var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',l.x); t.setAttribute('y',l.y);
+    t.setAttribute('class','lbl'); t.setAttribute('text-anchor','middle');
+    t.textContent=l.text;
+    svg.appendChild(t);
+  });
+}
+
+window.addEventListener('load', function(){
+  setTimeout(drawEdges, 100);
+  window.addEventListener('resize', drawEdges);
+});
+</script>
+</body>
+</html>

@@ -22,3 +22,10 @@ _fmt_analysis.txt
 
 # 格式化工具的原文备份（本地留档，不入库）
 tools/backup/
+
+# docx 生成流水线中间产物（stage1/stage2/working 草稿与脚本）
+output/
+
+# 简历诊断临时辅助文件（含完整手机号，不入库）
+01-个人简历/_extract_html_text.py
+01-个人简历/_html提取正文.txt

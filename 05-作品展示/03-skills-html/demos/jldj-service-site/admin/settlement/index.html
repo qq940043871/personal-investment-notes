@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结算对账 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style> body{background:#F5F6F8;} .card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f0f1f3;} </style>
+
+    <!-- Atelier 设计增强层 -->
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; --brand:#F26B21; }
+        html, body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { letter-spacing:-.02em; color:var(--ink); }
+        h1 { font-size:25px !important; font-weight:700 !important; }
+        h2 { font-size:16px !important; font-weight:700 !important; }
+        p.text-gray-500, p.text-sm { color:var(--mut) !important; }
+
+        .card {
+            border-radius:14px !important;
+            border:1px solid var(--line) !important;
+            box-shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 28px -20px rgba(16,24,40,.22) !important;
+            transition:box-shadow .22s ease, transform .22s ease !important;
+        }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05), 0 18px 36px -20px rgba(16,24,40,.28) !important; }
+
+        /* 统计卡图标：圆 → 柔和方角 */
+        .card .rounded-full.p-3 { border-radius:12px !important; }
+        .card h3 { font-size:27px !important; letter-spacing:-.035em; font-weight:700 !important; font-variant-numeric:tabular-nums; }
+
+        /* 表格 */
+        thead th {
+            background:#FAFBFC !important; font-size:10.5px !important; font-weight:600 !important;
+            text-transform:uppercase; letter-spacing:.07em; color:#667085 !important;
+            border-bottom:1px solid var(--line) !important; padding-top:13px !important; padding-bottom:13px !important;
+        }
+        tbody td { border-color:#F1F3F6 !important; font-size:13px !important; color:var(--ink2) !important; }
+        tbody tr { transition:background .15s ease; }
+        tbody tr:hover { background:#FFF9F5 !important; }
+
+        /* 筛选/输入 */
+        input, select { border-radius:9px !important; border-color:#E4E8ED !important; font-size:13px !important; background:#fff !important; }
+        input:focus, select:focus { border-color:#FDBA74 !important; box-shadow:0 0 0 3px rgba(242,107,33,.10) !important; outline:none !important; }
+
+        /* 主按钮 */
+        button[class*="bg-primary-500"] {
+            border-radius:9px !important; font-weight:600 !important;
+            background:linear-gradient(180deg,#F97E32,#EA5A0B) !important;
+            box-shadow:0 1px 2px rgba(217,83,14,.35), 0 6px 14px -6px rgba(217,83,14,.55) !important;
+        }
+        button[class*="bg-primary-500"]:hover { filter:brightness(.97); }
+
+        /* 状态徽章加圆点 */
+        span[class*="bg-green-100"]::before, span[class*="bg-yellow-100"]::before,
+        span[class*="bg-red-100"]::before, span[class*="bg-gray-100"]::before {
+            content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+            margin-right:5px; vertical-align:middle;
+        }
+        span[class*="bg-green-100"]::before { background:#10B981; }
+        span[class*="bg-yellow-100"]::before { background:#F59E0B; }
+        span[class*="bg-red-100"]::before { background:#EF4444; }
+        span[class*="bg-gray-100"]::before { background:#98A2B3; }
+
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:7px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    
+        /* 统计卡重排：图标在上 / 数字在下（:has 精确命中统计卡，不误伤详情信息卡） */
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center {
+            flex-direction:column !important; align-items:flex-start !important; gap:13px;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center > .ml-4 {
+            margin-left:0 !important; width:100%;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) h3 {
+            margin-top:3px !important;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) .p-3.rounded-full {
+            width:42px; height:42px; padding:0; display:flex; align-items:center; justify-content:center;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+        }
+</style>
+</head>
+<body class="p-6">
+    <!-- 标题栏 -->
+    <div class="flex flex-wrap items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">结算对账</h1>
+            <p class="text-sm text-gray-500 mt-1">皓轩家居旗舰店 · 店铺编码 S-2021-0437 · 结算截至 2026年11月26日</p>
+        </div>
+        <button onclick="document.getElementById('withdrawModal').classList.remove('hidden')" class="px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md shadow-sm mt-3 sm:mt-0"><i class="fas fa-arrow-up-from-bracket mr-1.5"></i>申请提现</button>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary-50 text-primary-600"><i class="fas fa-wallet text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">可提现余额</p>
+                    <h3 class="text-2xl font-bold text-gray-800 tabular-nums">¥86,420.50</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">招商银行上海分行 · 尾号 8871</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-50 text-green-600"><i class="fas fa-circle-check text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">本月已结算</p>
+                    <h3 class="text-2xl font-bold text-gray-800 tabular-nums">¥186,420</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">较上月 <span class="text-green-600 font-medium">+13.2%</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-50 text-yellow-600"><i class="fas fa-hourglass-half text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">待结算</p>
+                    <h3 class="text-2xl font-bold text-gray-800 tabular-nums">¥42,680</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">4 笔结算单审核中</p>
+                </div>
+            </div>
+        </div>
+        <div class="card p-5">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary-50 text-primary-600"><i class="fas fa-sack-dollar text-xl"></i></div>
+                <div class="ml-4">
+                    <p class="text-gray-500 text-sm">累计结算</p>
+                    <h3 class="text-2xl font-bold text-gray-800 tabular-nums">¥2,847,530</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">自 2021 年 5 月入驻起</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结算趋势图 -->
+    <div class="card p-5 mb-6">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h2 class="text-base font-bold text-gray-800">近 6 个月结算金额</h2>
+                <p class="text-xs text-gray-400 mt-0.5">口径：按结算单到账月份统计 · 单位：元</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs bg-primary-50 text-primary-700 border border-primary-100"><i class="fas fa-chart-column mr-1.5"></i>11 月已结算 ¥186,420</span>
+        </div>
+        <div class="h-64 pt-3 border-t border-gray-100"><canvas id="settlementChart"></canvas></div>
+    </div>
+
+    <!-- 结算单列表 -->
+    <div class="card overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h2 class="text-base font-bold text-gray-800">结算单明细</h2>
+                <p class="text-xs text-gray-400 mt-1">已结算 9 笔 · 待结算 4 笔 · 已驳回 2 笔</p>
+            </div>
+            <span class="text-xs text-gray-400"><i class="fas fa-circle-info mr-1"></i>到账日期以银行实际入账为准</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[1000px]">
+                <thead class="bg-gray-50 text-gray-500 text-xs">
+                    <tr>
+                        <th class="text-left font-medium px-5 py-3">结算单号</th>
+                        <th class="text-right font-medium px-4 py-3">关联工单数</th>
+                        <th class="text-left font-medium px-4 py-3">结算周期</th>
+                        <th class="text-right font-medium px-4 py-3">结算金额（元）</th>
+                        <th class="text-left font-medium px-4 py-3">状态</th>
+                        <th class="text-left font-medium px-4 py-3">到账日期</th>
+                        <th class="text-left font-medium px-5 py-3">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="settleRows" class="divide-y divide-gray-100"></tbody>
+            </table>
+        </div>
+        <div class="px-5 py-3 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-xs text-gray-500">显示第 1 到 15 条，共 38 条</span>
+            <div class="flex items-center space-x-2">
+                <button onclick="toast('当前已是第一页')" class="px-3 py-1.5 text-xs border border-gray-200 rounded-md text-gray-500 hover:border-primary-200 hover:text-primary-600">上一页</button>
+                <button onclick="toast('当前已展示本月全部结算单')" class="px-3 py-1.5 text-xs border border-gray-200 rounded-md text-gray-500 hover:border-primary-200 hover:text-primary-600">下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提现确认弹窗 -->
+    <div id="withdrawModal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-xl">
+            <div class="flex items-center mb-4">
+                <div class="p-2.5 rounded-full bg-primary-50 text-primary-600 mr-3"><i class="fas fa-arrow-up-from-bracket"></i></div>
+                <h3 class="text-lg font-bold text-gray-800">确认提现</h3>
+            </div>
+            <p class="text-sm text-gray-600 leading-7">确定提现 ¥86,420.50 至招商银行上海分行 6222 **** **** 8871 吗？到账约 1-2 个工作日。</p>
+            <div class="flex justify-end space-x-3 mt-6">
+                <button onclick="document.getElementById('withdrawModal').classList.add('hidden')" class="px-4 py-2 text-sm border border-gray-200 rounded-md text-gray-600 hover:bg-gray-50">取消</button>
+                <button onclick="confirmWithdraw()" class="px-4 py-2 text-sm bg-primary-500 hover:bg-primary-600 text-white rounded-md shadow-sm">确认提现</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-gray-800 text-white text-sm px-5 py-3 rounded-lg shadow-lg"><i class="fas fa-circle-info mr-2 text-primary-300"></i><span id="toastText"></span></div>
+
+    <script>
+        function toast(msg) {
+            document.getElementById('toastText').textContent = msg;
+            document.getElementById('toast').classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(function () { document.getElementById('toast').classList.add('hidden'); }, 2800);
+        }
+        function confirmWithdraw() {
+            document.getElementById('withdrawModal').classList.add('hidden');
+            toast('提现申请已提交，¥86,420.50 预计 1-2 个工作日到账');
+        }
+        function settleAction(act, no) {
+            const tips = {
+                '查看': '结算单 ' + no + ' 明细已打开，可核对关联工单与材料费凭证',
+                '下载': '结算单 ' + no + ' 对账单正在生成，完成后将自动下载',
+                '复核': '结算单 ' + no + ' 已提交平台复核，请留意审核结果'
+            };
+            toast(tips[act]);
+        }
+
+        // 本页数据
+        const settlements = [
+            { no:'JS-2026-0420', orders:8, period:'2026-11-01 ~ 2026-11-15', amount:28600.00, status:'已结算', paid:'2026-11-17' },
+            { no:'JS-2026-0423', orders:5, period:'2026-11-01 ~ 2026-11-15', amount:19450.00, status:'已结算', paid:'2026-11-18' },
+            { no:'JS-2026-0425', orders:9, period:'2026-11-01 ~ 2026-11-15', amount:32180.00, status:'已结算', paid:'2026-11-18' },
+            { no:'JS-2026-0428', orders:3, period:'2026-11-01 ~ 2026-11-15', amount:12840.00, status:'已结算', paid:'2026-11-19' },
+            { no:'JS-2026-0431', orders:7, period:'2026-11-01 ~ 2026-11-15', amount:24360.00, status:'已结算', paid:'2026-11-19' },
+            { no:'JS-2026-0434', orders:4, period:'2026-11-16 ~ 2026-11-25', amount:21500.00, status:'已结算', paid:'2026-11-26' },
+            { no:'JS-2026-0436', orders:6, period:'2026-11-16 ~ 2026-11-25', amount:15720.00, status:'已结算', paid:'2026-11-26' },
+            { no:'JS-2026-0439', orders:5, period:'2026-11-01 ~ 2026-11-15', amount:17890.00, status:'已结算', paid:'2026-11-20' },
+            { no:'JS-2026-0441', orders:4, period:'2026-11-01 ~ 2026-11-15', amount:13880.00, status:'已结算', paid:'2026-11-20' },
+            { no:'JS-2026-0444', orders:3, period:'2026-11-16 ~ 2026-11-25', amount:12480.00, status:'待结算', paid:'—' },
+            { no:'JS-2026-0447', orders:2, period:'2026-11-16 ~ 2026-11-25', amount:9650.00,  status:'待结算', paid:'—' },
+            { no:'JS-2026-0449', orders:4, period:'2026-11-16 ~ 2026-11-25', amount:13200.00, status:'待结算', paid:'—' },
+            { no:'JS-2026-0451', orders:2, period:'2026-11-16 ~ 2026-11-25', amount:7350.00,  status:'待结算', paid:'—' },
+            { no:'JS-2026-0453', orders:2, period:'2026-11-01 ~ 2026-11-15', amount:5620.00,  status:'已驳回', paid:'—' },
+            { no:'JS-2026-0455', orders:1, period:'2026-11-01 ~ 2026-11-15', amount:3180.00,  status:'已驳回', paid:'—' }
+        ];
+
+        const statusStyle = {
+            '已结算': 'bg-green-100 text-green-800',
+            '待结算': 'bg-yellow-100 text-yellow-800',
+            '已驳回': 'bg-red-100 text-red-800'
+        };
+        const money = function (v) { return v.toLocaleString('zh-CN', { minimumFractionDigits:2, maximumFractionDigits:2 }); };
+
+        document.getElementById('settleRows').innerHTML = settlements.map(function (s) {
+            return `
+            <tr class="hover:bg-gray-50/70 transition-colors">
+                <td class="px-5 py-3 font-medium text-gray-800 whitespace-nowrap tabular-nums">${s.no}</td>
+                <td class="px-4 py-3 text-right tabular-nums text-gray-600">${s.orders}</td>
+                <td class="px-4 py-3 text-gray-500 tabular-nums whitespace-nowrap">${s.period}</td>
+                <td class="px-4 py-3 text-right font-semibold text-gray-800 tabular-nums whitespace-nowrap">${money(s.amount)}</td>
+                <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${statusStyle[s.status]}">${s.status}</span></td>
+                <td class="px-4 py-3 text-gray-500 tabular-nums whitespace-nowrap">${s.paid}</td>
+                <td class="px-5 py-3">
+                    <div class="flex items-center space-x-2.5 whitespace-nowrap">
+                        <button onclick="settleAction('查看','${s.no}')" class="text-xs text-primary-600 hover:text-primary-700 font-medium">查看</button>
+                        <span class="text-gray-200">|</span>
+                        <button onclick="settleAction('下载','${s.no}')" class="text-xs text-primary-600 hover:text-primary-700 font-medium">下载</button>
+                        <span class="text-gray-200">|</span>
+                        <button onclick="settleAction('复核','${s.no}')" class="text-xs text-primary-600 hover:text-primary-700 font-medium">复核</button>
+                    </div>
+                </td>
+            </tr>`;
+        }).join('');
+
+        window.addEventListener('load', function () {
+            new Chart(document.getElementById('settlementChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['6月','7月','8月','9月','10月','11月'],
+                    datasets: [{
+                        label: '结算金额（元）',
+                        data: [128400, 142600, 138900, 172300, 164800, 186420],
+                        backgroundColor: ['#FFCCAA','#FFAD7A','#FFCCAA','#FFAD7A','#FFCCAA','#F26B21'],
+                        borderRadius: 4,
+                        maxBarThickness: 64
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return '结算金额 ¥' + c.parsed.y.toLocaleString('zh-CN'); } } } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color:'#f3f4f6' }, ticks: { color:'#9ca3af', font:{size:11}, callback: function (v) { return (v / 10000) + '万'; } } },
+                        x: { grid: { display:false }, ticks: { color:'#9ca3af', font:{size:11} } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>领导要的大屏，为什么 10 分钟还出不来？——聊聊数据大屏 Skill 的自我修养 · hasWhere 的可视化技能作品集</title>
+<style>
+:root { --ink:#1c2430; --sub:#5b6b7c; --accent:#0a7ea4; --line:#e4e9ef; --bg:#f6f8fa; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.85; }
+.topbar { background:#0d1420; color:#dfe7ef; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; }
+.topbar a { color:#7fd0ea; text-decoration:none; font-size:14px; }
+.topbar b { font-size:15px; }
+main { max-width:760px; margin:0 auto; background:#fff; padding:56px 48px 72px; min-height:100vh; box-shadow:0 0 24px rgba(13,20,32,.06); }
+h1 { font-size:26px; line-height:1.45; margin-bottom:10px; }
+h2 { font-size:20px; margin:40px 0 14px; padding-left:12px; border-left:4px solid var(--accent); }
+h3 { font-size:17px; margin:28px 0 10px; }
+p { margin:14px 0; }
+blockquote { margin:20px 0; padding:10px 18px; background:#f0f6f9; border-left:4px solid var(--accent); color:var(--sub); font-size:14.5px; }
+ul,ol { padding-left:26px; margin:12px 0; }
+li { margin:6px 0; }
+code { background:#eef2f6; border-radius:4px; padding:2px 7px; font-size:13.5px; font-family:Consolas,Menlo,monospace; }
+pre { background:#0d1420; color:#d8e4ee; border-radius:10px; padding:18px 20px; overflow-x:auto; margin:18px 0; }
+pre code { background:none; color:inherit; padding:0; font-size:13px; line-height:1.7; }
+hr { border:0; border-top:1px solid var(--line); margin:36px 0 24px; }
+em { color:var(--sub); }
+strong { color:#0b3a52; }
+footer { text-align:center; color:var(--sub); font-size:13px; padding:28px 0 40px; }
+footer a { color:var(--accent); text-decoration:none; }
+@media (max-width:640px) { main { padding:36px 22px 56px; } }
+</style>
+</head>
+<body>
+<div class="topbar"><b>hasWhere · 可视化技能作品集</b><a href="../index.html">← 返回作品集</a></div>
+<main>
+<h1>领导要的大屏，为什么 10 分钟还出不来？——聊聊数据大屏 Skill 的自我修养</h1>
+<blockquote>
+<p>作者：hasWhere ｜ 约 7 分钟读完</p>
+</blockquote>
+<h2>大屏开发的"三宗罪"</h2>
+<p>如果你做过数据大屏，下面这三件事你至少中过一条：</p>
+<p><strong>第一宗罪：从 ECharts 官网示例开始改。</strong> 官网的例子都是"理想面板"——尺寸刚好、数据刚好、背景纯白。真到 1920×1080 三栏布局里，地图被裁切、KPI 挤成两行、排行条互相压字，改配置改到怀疑人生。</p>
+<p><strong>第二宗罪：联网依赖。</strong> 页面里一行 <code>&lt;script src="cdn..."&gt;</code>，演示当天客户内网断网，整屏白板，社死现场。</p>
+<p><strong>第三宗罪：没有验收标准。</strong> "差不多能看了"就交付，第二天领导把浏览器缩小一点，面板溢出，回到解放前。</p>
+<p>我做 visual-echarts-dashboard 这个 Skill，就是冲着这三宗罪去的。</p>
+<h2>骨架先行，配置驱动</h2>
+<p>Skill 的核心是一个<strong>打磨过 N 轮的骨架</strong>（dashboard-skeleton）：三栏栅格、面板体系、KPI 卡、地图管线全部预制。AI 拿到用户需求后，不是从零写 ECharts option，而是填配置：</p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;智慧物流园区 · 全景运营大屏&quot;,
+  &quot;kpis&quot;: [
+    { &quot;label&quot;: &quot;今日吞吐量&quot;, &quot;value&quot;: 12846, &quot;unit&quot;: &quot;吨&quot;, &quot;trend&quot;: 5.2 }
+  ],
+  &quot;layout&quot;: {
+    &quot;center&quot;: [
+      { &quot;id&quot;: &quot;map&quot;, &quot;type&quot;: &quot;map&quot;, &quot;title&quot;: &quot;全国布局&quot; },
+      { &quot;id&quot;: &quot;flow&quot;, &quot;type&quot;: &quot;sankey&quot;, &quot;title&quot;: &quot;供应链流向&quot; }
+    ]
+  },
+  &quot;mock&quot;: { &quot;rankMax&quot;: 10, &quot;categoryCount&quot;: 10 }
+}
+</code></pre>
+<p>用户说"前 10 名"？<code>rankMax: 10</code>，完事。中栏要放 4 块面板？写 4 个对象，行高按 weight 自动分配。KPI 要统一万元？所有卡片全量换算，不存在"改了两枚忘了三枚"。</p>
+<p><strong>关键设计：用户指定的任何名次数量、版式和指标口径，都必须是纯配置可达的。</strong> 骨架里不留写死的参数——这条规矩是实战教训换来的（有一次评审，就是排名上限写死 8、地图缩放写死 172%，被用户需求怼得体无完肤）。</p>
+<h2>地图自适应：一次教训换来的公式</h2>
+<p>大屏里最难伺候的是中国地图。ECharts 的 <code>layoutSize</code> 语义非常反直觉：<code>X%</code> 意思是"地图外接正方形边长 = X% × 0.953 × 面板短边"，还要跟地图 bbox 做 contain 适配。写死一个 172%，换个面板尺寸就是裁切或留白。</p>
+<p>现在的骨架会在<strong>运行时实测面板尺寸 + 实时计算 GeoJSON 的 bbox 宽高比</strong>，动态算出 layoutSize。换分辨率、换面板比例、换自定义底图，地图都自动撑满不裁切。<code>aspectScale</code> 永远锁 1——想靠拉大它去"填满"面板，只会把海南压扁。</p>
+<h2>交付标准：断网冒烟门禁</h2>
+<p>每个产物打包前都要过一道无头浏览器冒烟：</p>
+<ul>
+<li>0 页面报错（pageerror）</li>
+<li>0 资源加载失败</li>
+<li>逐面板检查溢出</li>
+<li>截图像素健全性校验（别笑，真的有页面渲染出全黑还能"看起来正常"）</li>
+</ul>
+<p>ECharts 5.5 直接内联进产物，加上内置的中国省界 GeoJSON，<strong>断网 100% 可渲染</strong>。生成的单文件 1.4MB 左右，微信发过去都能打开。</p>
+<h2>演示走一波</h2>
+<p>作品集里放了两套主题：</p>
+<ul>
+<li><strong>智慧物流园区 · 全景运营大屏</strong>：中栏地图 + 桑基流向 + 结构环形图 + 负荷仪表盘，左栏 KPI 六连</li>
+<li><strong>区域仓储中心 · 库存监控大屏</strong>：仓储行业预设，品类排行、库区告警齐活</li>
+</ul>
+<p>打开就能玩，不用注册不用登录——单文件 HTML 的底气。</p>
+<h2>写在最后</h2>
+<p>数据大屏不是玄学，是工程。把版式、地图、KPI、验收标准这些"重复劳动"固化进骨架，AI 才能腾出手处理真正需要判断力的部分：你的业务指标该怎么讲故事。</p>
+<p>下一篇拆 3D 三兄弟——数字孪生、三维场景、数字沙盘是怎么做到"断网也能跑 Three.js"的。</p>
+<hr />
+<p><em>作者 hasWhere。本文提到的技能已上线作品集网站，演示页直接可点。</em></p>
+<hr>
+<footer>本文是 <a href="../index.html">可视化 Skill 四件套作品集</a> 的一部分 · 作者 hasWhere</footer>
+</main>
+</body>
+</html>

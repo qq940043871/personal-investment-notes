@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+(function(){
+  var sc = (location.search.match(/[?&]sharecode=([^&]+)/) || [])[1] || '';
+  window.__SC = sc;
+  window.__withSC = function(u){
+    if(!u || /^(https?:|data:|javascript:|mailto:|#)/.test(u)) return u;
+    var target = sc || 'SGVWZHKW5V';
+    if(u.indexOf('sharecode=') >= 0)
+      return u.replace(/([?&])sharecode=[^&#]*/, '$1sharecode=' + target);
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + target;
+  };
+  function sweep(){
+    document.querySelectorAll('[href],[src]').forEach(function(el){
+      ['href','src'].forEach(function(k){
+        var v = el.getAttribute(k);
+        if(v) el.setAttribute(k, window.__withSC(v));
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店铺资料 · 匠联到家商家中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            primary: { 50:'#FFF4EC',100:'#FFE6D4',200:'#FFCCAA',300:'#FFAD7A',400:'#FA8A47',500:'#F26B21',600:'#D9540E',700:'#B8430C',800:'#93350F',900:'#782D12' }
+        }}}}
+    </script>
+    <style> body{background:#F5F6F8;} .card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f0f1f3;} .fld{width:100%;margin-top:.375rem;padding:.5rem .75rem;font-size:.875rem;border:1px solid #e5e7eb;border-radius:.375rem;outline:none;} .fld:focus{border-color:#F26B21;box-shadow:0 0 0 2px rgba(242,107,33,.18);} </style>
+
+    <!-- Atelier 设计增强层 -->
+    <style id="atelier">
+        :root { --ink:#101828; --ink2:#344054; --mut:#667085; --line:#E9EDF2; --canvas:#F6F7F9; --brand:#F26B21; }
+        html, body { font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif !important; }
+        body { background:var(--canvas) !important; -webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { letter-spacing:-.02em; color:var(--ink); }
+        h1 { font-size:25px !important; font-weight:700 !important; }
+        h2 { font-size:16px !important; font-weight:700 !important; }
+        p.text-gray-500, p.text-sm { color:var(--mut) !important; }
+
+        .card {
+            border-radius:14px !important;
+            border:1px solid var(--line) !important;
+            box-shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 28px -20px rgba(16,24,40,.22) !important;
+            transition:box-shadow .22s ease, transform .22s ease !important;
+        }
+        .card:hover { box-shadow:0 2px 6px rgba(16,24,40,.05), 0 18px 36px -20px rgba(16,24,40,.28) !important; }
+
+        /* 统计卡图标：圆 → 柔和方角 */
+        .card .rounded-full.p-3 { border-radius:12px !important; }
+        .card h3 { font-size:27px !important; letter-spacing:-.035em; font-weight:700 !important; font-variant-numeric:tabular-nums; }
+
+        /* 表格 */
+        thead th {
+            background:#FAFBFC !important; font-size:10.5px !important; font-weight:600 !important;
+            text-transform:uppercase; letter-spacing:.07em; color:#667085 !important;
+            border-bottom:1px solid var(--line) !important; padding-top:13px !important; padding-bottom:13px !important;
+        }
+        tbody td { border-color:#F1F3F6 !important; font-size:13px !important; color:var(--ink2) !important; }
+        tbody tr { transition:background .15s ease; }
+        tbody tr:hover { background:#FFF9F5 !important; }
+
+        /* 筛选/输入 */
+        input, select { border-radius:9px !important; border-color:#E4E8ED !important; font-size:13px !important; background:#fff !important; }
+        input:focus, select:focus { border-color:#FDBA74 !important; box-shadow:0 0 0 3px rgba(242,107,33,.10) !important; outline:none !important; }
+
+        /* 主按钮 */
+        button[class*="bg-primary-500"] {
+            border-radius:9px !important; font-weight:600 !important;
+            background:linear-gradient(180deg,#F97E32,#EA5A0B) !important;
+            box-shadow:0 1px 2px rgba(217,83,14,.35), 0 6px 14px -6px rgba(217,83,14,.55) !important;
+        }
+        button[class*="bg-primary-500"]:hover { filter:brightness(.97); }
+
+        /* 状态徽章加圆点 */
+        span[class*="bg-green-100"]::before, span[class*="bg-yellow-100"]::before,
+        span[class*="bg-red-100"]::before, span[class*="bg-gray-100"]::before {
+            content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+            margin-right:5px; vertical-align:middle;
+        }
+        span[class*="bg-green-100"]::before { background:#10B981; }
+        span[class*="bg-yellow-100"]::before { background:#F59E0B; }
+        span[class*="bg-red-100"]::before { background:#EF4444; }
+        span[class*="bg-gray-100"]::before { background:#98A2B3; }
+
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-thumb { background:#D6DCE5; border-radius:7px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+    
+        /* 统计卡重排：图标在上 / 数字在下（:has 精确命中统计卡，不误伤详情信息卡） */
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center {
+            flex-direction:column !important; align-items:flex-start !important; gap:13px;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) > .flex.items-center > .ml-4 {
+            margin-left:0 !important; width:100%;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) h3 {
+            margin-top:3px !important;
+        }
+        .card.p-5:has(> .flex.items-center > .p-3.rounded-full) .p-3.rounded-full {
+            width:42px; height:42px; padding:0; display:flex; align-items:center; justify-content:center;
+            box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+        }
+</style>
+</head>
+<body class="p-6">
+    <!-- 标题栏 -->
+    <div class="flex flex-wrap items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">店铺资料</h1>
+            <p class="text-sm text-gray-500 mt-1">皓轩家居旗舰店 · 编码 S-2021-0437 · 登录人 蒋明辉 · 运营总监</p>
+        </div>
+        <div class="flex items-center gap-3 mt-3 sm:mt-0">
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs bg-primary-50 text-primary-700 border border-primary-100"><i class="fas fa-circle-check mr-1.5"></i>店铺状态正常 · 服务分 4.92</span>
+            <button onclick="saveProfile()" class="px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md shadow-sm"><i class="fas fa-floppy-disk mr-1.5"></i>保存变更</button>
+        </div>
+    </div>
+
+    <div id="saveTip" class="hidden mb-5 px-4 py-3 rounded-md bg-green-50 text-green-700 text-sm border border-green-100"><i class="fas fa-circle-check mr-2"></i>店铺资料已保存，资质与区域变更将同步至平台备案。</div>
+
+    <div class="flex flex-col md:flex-row gap-5">
+        <!-- 左标签导航 -->
+        <aside class="md:w-56 flex-shrink-0">
+            <div class="card p-4 mb-4 flex items-center">
+                <div class="w-11 h-11 rounded-lg bg-primary-500 text-white flex items-center justify-center text-lg font-bold">皓</div>
+                <div class="ml-3 min-w-0"><p class="text-sm font-semibold text-gray-800 truncate">皓轩家居旗舰店</p><p class="text-xs text-gray-400 mt-0.5">入驻于 2021-05-18</p></div>
+            </div>
+            <div class="card p-2">
+                <nav id="profileNav">
+                    <button onclick="switchPanel('basic',this)" class="nav-btn w-full flex items-center px-4 py-2.5 text-sm text-primary-600 bg-primary-50 font-medium rounded-md text-left"><i class="fas fa-shop mr-2.5 w-4"></i>基础信息</button>
+                    <button onclick="switchPanel('cert',this)" class="nav-btn w-full flex items-center px-4 py-2.5 text-sm text-gray-600 rounded-md text-left hover:bg-gray-50"><i class="fas fa-file-certificate mr-2.5 w-4"></i>资质证照</button>
+                    <button onclick="switchPanel('area',this)" class="nav-btn w-full flex items-center px-4 py-2.5 text-sm text-gray-600 rounded-md text-left hover:bg-gray-50"><i class="fas fa-map-location-dot mr-2.5 w-4"></i>服务区域</button>
+                    <button onclick="switchPanel('account',this)" class="nav-btn w-full flex items-center px-4 py-2.5 text-sm text-gray-600 rounded-md text-left hover:bg-gray-50"><i class="fas fa-building-columns mr-2.5 w-4"></i>结算账户</button>
+                    <button onclick="switchPanel('decor',this)" class="nav-btn w-full flex items-center px-4 py-2.5 text-sm text-gray-600 rounded-md text-left hover:bg-gray-50"><i class="fas fa-paintbrush mr-2.5 w-4"></i>店铺装修</button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- 右内容面板 -->
+        <section class="flex-1 min-w-0">
+            <!-- 基础信息 -->
+            <div id="panel-basic" class="card p-6 profile-panel">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-base font-bold text-gray-800">基础信息</h2>
+                    <span class="text-xs text-gray-400">服务分 4.92 · 经营正常</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div><label class="block text-xs text-gray-500">店铺名称</label><input class="fld" value="皓轩家居旗舰店"></div>
+                    <div><label class="block text-xs text-gray-500">店铺编码</label><input class="fld bg-gray-50 text-gray-500" value="S-2021-0437" readonly></div>
+                    <div class="md:col-span-2"><label class="block text-xs text-gray-500">经营主体</label><input class="fld" value="皓轩家居服务（上海）有限公司"></div>
+                    <div><label class="block text-xs text-gray-500">法定代表人</label><input class="fld" value="蒋明辉"></div>
+                    <div><label class="block text-xs text-gray-500">入驻时间</label><input class="fld" value="2021-05-18"></div>
+                    <div><label class="block text-xs text-gray-500">服务分</label><input class="fld bg-gray-50 text-gray-500" value="4.92" readonly></div>
+                    <div><label class="block text-xs text-gray-500">联系电话</label><input class="fld" value="021-****3721"></div>
+                    <div class="md:col-span-2"><label class="block text-xs text-gray-500">联系地址</label><input class="fld" value="上海市浦东新区张江路 88 号"></div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-gray-500">店铺简介</label>
+                        <textarea class="fld" rows="4">皓轩家居旗舰店专注上海家庭家居售后服务，覆盖灯具安装、卫浴安装、家具安装、智能锁安装、家电清洗等十大品类。坚持一口价透明报价、原厂配件与 365 天质保，由钻石/金牌师傅上门履约，服务分稳定保持在 4.92 以上。</textarea>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-100"><button onclick="saveProfile()" class="px-5 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-md">保存基础信息</button></div>
+            </div>
+
+            <!-- 资质证照 -->
+            <div id="panel-cert" class="card p-6 profile-panel hidden">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-base font-bold text-gray-800">资质证照</h2>
+                    <span class="text-xs text-gray-400">共 5 项 · 1 项待续期</span>
+                </div>
+                <div class="mb-5 px-4 py-3 rounded-lg bg-yellow-50 border border-yellow-100 text-sm text-yellow-800">
+                    <i class="fas fa-triangle-exclamation mr-2"></i>「家装服务备案」将于 2026-12-05 到期，距今 9 天，请及时提交续期材料。
+                </div>
+                <div class="space-y-3" id="certList"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6 pt-5 border-t border-gray-100">
+                    <div><label class="block text-xs text-gray-500">续期负责人</label><input class="fld" value="蒋明辉"></div>
+                    <div><label class="block text-xs text-gray-500">提前提醒天数</label><input class="fld" type="number" value="15"></div>
+                </div>
+            </div>
+
+            <!-- 服务区域 -->
+            <div id="panel-area" class="card p-6 profile-panel hidden">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-base font-bold text-gray-800">服务区域</h2>
+                    <span class="text-xs text-gray-400">上海市 16 区 · 全部已开通</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-4">已开通区域在商品详情页展示，可对客户下单进行范围校验。</p>
+                <div class="flex flex-wrap gap-2.5" id="districtList"></div>
+                <div class="mt-6 pt-5 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div><label class="block text-xs text-gray-500">覆盖说明</label><input class="fld" value="全上海市 16 区均可上门，核心城区支持 24 小时预约"></div>
+                    <div><label class="block text-xs text-gray-500">远程加价起算里程</label><input class="fld" value="30 公里"></div>
+                </div>
+            </div>
+
+            <!-- 结算账户 -->
+            <div id="panel-account" class="card p-6 profile-panel hidden">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-base font-bold text-gray-800">结算账户</h2>
+                    <span class="text-xs text-gray-400">可提现余额 ¥86,420.50</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div><label class="block text-xs text-gray-500">开户行</label><input class="fld" value="招商银行上海分行"></div>
+                    <div><label class="block text-xs text-gray-500">银行账号</label><input class="fld" value="6222 **** **** 8871"></div>
+                    <div class="md:col-span-2"><label class="block text-xs text-gray-500">账户户名</label><input class="fld" value="皓轩家居服务（上海）有限公司"></div>
+                    <div>
+                        <label class="block text-xs text-gray-500">账户类型</label>
+                        <select class="fld"><option selected>对公结算账户</option><option>个体工商户账户</option></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">结算周期</label>
+                        <select class="fld"><option selected>完工验收后 T+3 工作日</option><option>完工验收后 T+7 工作日</option></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">开票类型</label>
+                        <select class="fld"><option selected>增值税普通发票</option><option>增值税专用发票</option></select>
+                    </div>
+                    <div><label class="block text-xs text-gray-500">财务联系人</label><input class="fld" value="蒋明辉"></div>
+                </div>
+                <div class="mt-6 p-4 rounded-lg bg-primary-50 border border-primary-100 text-sm text-primary-800"><i class="fas fa-circle-info mr-2"></i>结算单一经生成将按上述周期打款，账户变更需平台复核后生效。</div>
+            </div>
+
+            <!-- 店铺装修 -->
+            <div id="panel-decor" class="card p-6 profile-panel hidden">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-base font-bold text-gray-800">店铺装修</h2>
+                    <span class="text-xs text-gray-400">当前风格 · 简约专业</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs text-gray-500">主题色</label>
+                        <div class="flex items-center mt-1.5 gap-3">
+                            <input type="color" value="#F26B21" class="w-11 h-9 rounded border border-gray-200 cursor-pointer bg-white">
+                            <input class="fld !mt-0 flex-1" value="#F26B21 · 品牌橙">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500">店铺风格</label>
+                        <select class="fld"><option selected>简约专业风</option><option>温暖家居风</option><option>高效工具风</option></select>
+                    </div>
+                    <div class="md:col-span-2"><label class="block text-xs text-gray-500">店招标语</label><input class="fld" value="匠人选匠工 · 到家更安心"></div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-gray-500">服务承诺</label>
+                        <textarea class="fld" rows="3">一口价透明报价 · 365 天质保 · 准时履约赔付 · 师傅持证上岗</textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs text-gray-500">店铺公告</label>
+                        <textarea class="fld" rows="3">本月灯具安装与家电清洗组合下单享优先派单，具体价格以各商品页一口价为准；夜间服务请提前 4 小时预约。</textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg bg-gray-800 text-white text-sm shadow-lg"><i class="fas fa-circle-check mr-2 text-green-400"></i><span id="toastText"></span></div>
+
+    <script>
+        function saveProfile() {
+            document.getElementById('saveTip').classList.remove('hidden');
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = '店铺资料已保存 · 操作人 蒋明辉 · 2026-11-26';
+            t.classList.remove('hidden');
+            setTimeout(function () { t.classList.add('hidden'); }, 2600);
+        }
+        const navIdle = 'nav-btn w-full flex items-center px-4 py-2.5 text-sm text-gray-600 rounded-md text-left hover:bg-gray-50';
+        const navActive = 'nav-btn w-full flex items-center px-4 py-2.5 text-sm text-primary-600 bg-primary-50 font-medium rounded-md text-left';
+        function switchPanel(name, btn) {
+            document.querySelectorAll('.nav-btn').forEach(function (b) { b.className = navIdle; });
+            btn.className = navActive;
+            document.querySelectorAll('.profile-panel').forEach(function (p) { p.classList.add('hidden'); });
+            document.getElementById('panel-' + name).classList.remove('hidden');
+        }
+
+        // 本页数据
+        const certs = [
+            { name:'营业执照', no:'91310115MA1FL8X27K', issuer:'上海市浦东新区市场监督管理局', valid:'2021-05-18 起 长期有效', status:'有效', badge:'bg-green-100 text-green-800', icon:'fas fa-file-lines' },
+            { name:'家装服务备案', no:'JJZB-2021-0437', issuer:'上海市住宅装饰装修行业协会', valid:'2021-05-18 至 2026-12-05', status:'待续期', badge:'bg-yellow-100 text-yellow-800', icon:'fas fa-file-certificate', tip:'距到期 9 天，请及时提交续期材料' },
+            { name:'电工证（低压）', no:'DG-2023-11876', issuer:'上海市安全生产监督管理局', valid:'2023-06-12 至 2029-06-11', status:'有效', badge:'bg-green-100 text-green-800', icon:'fas fa-bolt' },
+            { name:'高处作业证', no:'GZ-2022-09341', issuer:'上海市应急管理局', valid:'2022-09-01 至 2028-08-31', status:'有效', badge:'bg-green-100 text-green-800', icon:'fas fa-helmet-safety' },
+            { name:'平台服务商认证', no:'PZ-2026-0437', issuer:'匠联到家平台', valid:'2026-01-10 至 2027-01-09', status:'有效', badge:'bg-green-100 text-green-800', icon:'fas fa-award' }
+        ];
+        const districts = ['黄浦区','徐汇区','长宁区','静安区','普陀区','虹口区','杨浦区','闵行区','宝山区','嘉定区','浦东新区','金山区','松江区','青浦区','奉贤区','崇明区'];
+
+        document.getElementById('certList').innerHTML = certs.map(function (c) {
+            return `<div class="flex flex-wrap items-start justify-between gap-3 p-4 rounded-lg border border-gray-100 hover:border-primary-200 transition-colors">
+                <div class="flex items-start min-w-0">
+                    <div class="w-10 h-10 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center mr-3 flex-shrink-0"><i class="${c.icon}"></i></div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-gray-800">${c.name}</p>
+                        <p class="text-xs text-gray-500 mt-1">编号 ${c.no} · ${c.issuer}</p>
+                        <p class="text-xs text-gray-400 mt-0.5">有效期 ${c.valid}</p>
+                        ${c.tip ? `<p class="text-xs text-yellow-700 mt-1.5"><i class="fas fa-bell mr-1"></i>${c.tip}</p>` : ''}
+                    </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium ${c.badge} whitespace-nowrap">${c.status}</span>
+            </div>`;
+        }).join('');
+
+        document.getElementById('districtList').innerHTML = districts.map(function (d) {
+            return `<span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm bg-primary-50 text-primary-700 border border-primary-200 font-medium"><span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-2"></span>${d} · 已开通</span>`;
+        }).join('');
+    </script>
+</body>
+</html>

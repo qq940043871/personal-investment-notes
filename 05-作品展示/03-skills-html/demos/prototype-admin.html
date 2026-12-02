@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运营管理后台 · html-prototype-base</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+tailwind.config = { theme: { extend: { colors: {
+  primary: '#3B82F6', secondary: '#64748B', accent: '#10B981',
+  success: '#10B981', warning: '#F59E0B', danger: '#EF4444'
+}}}}
+</script>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .nav-item.active-nav { background: rgba(59,130,246,.12); color: #3B82F6; border-left: 3px solid #3B82F6; }
+  .stat-card { transition: transform .2s; }
+  .stat-card:hover { transform: translateY(-2px); }
+  table tbody tr { transition: background .15s; }
+  table tbody tr:hover { background: #F8FAFC; }
+  .badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+</style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Shell Sidebar -->
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside class="w-60 bg-white border-r border-gray-200 flex flex-col">
+    <div class="px-5 py-4 border-b border-gray-100">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm">运</div>
+        <span class="font-bold text-gray-800">运营管理后台</span>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto py-3">
+      <div class="px-3 mb-1 text-xs text-gray-400 font-semibold">概览</div>
+      <a class="nav-item active-nav flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 cursor-pointer">
+        <i class="fas fa-chart-pie w-4"></i>数据看板
+      </a>
+      <div class="px-3 mt-4 mb-1 text-xs text-gray-400 font-semibold">交易管理</div>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 cursor-pointer">
+        <i class="fas fa-file-invoice w-4"></i>合同管理
+      </a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 cursor-pointer">
+        <i class="fas fa-handshake w-4"></i>履约中心
+      </a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 cursor-pointer">
+        <i class="fas fa-truck w-4"></i>物流跟踪
+      </a>
+      <div class="px-3 mt-4 mb-1 text-xs text-gray-400 font-semibold">系统配置</div>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 cursor-pointer">
+        <i class="fas fa-users w-4"></i>用户管理
+      </a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 cursor-pointer">
+        <i class="fas fa-cog w-4"></i>系统设置
+      </a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 cursor-pointer">
+        <i class="fas fa-file-alt w-4"></i>报表中心
+      </a>
+    </nav>
+    <div class="px-5 py-3 border-t border-gray-100 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs font-bold">王</div>
+        <div><div class="text-gray-600 font-medium text-sm">王建国</div><div>运营管理员</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-y-auto">
+    <div class="p-6">
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-800">数据看板</h1>
+          <p class="text-sm text-gray-500 mt-1">2026年11月运营数据概览 · 数据更新于 11:15</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <select class="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-600 focus:outline-none focus:border-blue-400">
+            <option>今日</option><option>本周</option><option selected>本月</option><option>本季度</option>
+          </select>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition flex items-center gap-2">
+            <i class="fas fa-download"></i>导出报表
+          </button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="stat-card bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-400 font-medium">本月交易额</span>
+            <span class="text-xs bg-green-50 text-green-600 px-2 py-0.5 rounded-full">+12.3%</span>
+          </div>
+          <div class="text-2xl font-bold text-gray-800">¥ 8,452.6万</div>
+          <div class="text-xs text-gray-400 mt-1">较上月 +¥925.3万</div>
+        </div>
+        <div class="stat-card bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-400 font-medium">成交笔数</span>
+            <span class="text-xs bg-green-50 text-green-600 px-2 py-0.5 rounded-full">+8.7%</span>
+          </div>
+          <div class="text-2xl font-bold text-gray-800">3,284</div>
+          <div class="text-xs text-gray-400 mt-1">日均 109.5 笔</div>
+        </div>
+        <div class="stat-card bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-400 font-medium">活跃供应商</span>
+            <span class="text-xs bg-green-50 text-green-600 px-2 py-0.5 rounded-full">+5.1%</span>
+          </div>
+          <div class="text-2xl font-bold text-gray-800">186</div>
+          <div class="text-xs text-gray-400 mt-1">本月新增 9 家</div>
+        </div>
+        <div class="stat-card bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-400 font-medium">履约率</span>
+            <span class="text-xs bg-yellow-50 text-yellow-600 px-2 py-0.5 rounded-full">-1.2%</span>
+          </div>
+          <div class="text-2xl font-bold text-gray-800">94.6%</div>
+          <div class="text-xs text-gray-400 mt-1">目标 ≥ 96%</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-white rounded-xl border border-gray-100 p-5 shadow-sm col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold text-gray-700">交易额趋势</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span>交易额</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span>笔数</span>
+            </div>
+          </div>
+          <div class="h-64 flex items-end gap-2 px-2">
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-full bg-blue-500 rounded-t" style="height:45%"></div>
+              <span class="text-xs text-gray-400">11/01</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-full bg-blue-500 rounded-t" style="height:62%"></div>
+              <span class="text-xs text-gray-400">11/05</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-full bg-blue-500 rounded-t" style="height:38%"></div>
+              <span class="text-xs text-gray-400">11/10</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-full bg-blue-500 rounded-t" style="height:78%"></div>
+              <span class="text-xs text-gray-400">11/15</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-full bg-blue-500 rounded-t" style="height:55%"></div>
+              <span class="text-xs text-gray-400">11/20</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-full bg-blue-500 rounded-t" style="height:88%"></div>
+              <span class="text-xs text-gray-400">11/25</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div class="w-full bg-blue-500 rounded-t opacity-50" style="height:40%"></div>
+              <span class="text-xs text-gray-400">11/30</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-gray-700 mb-4">品类分布</h3>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>钢材</span><span class="text-gray-400">42%</span></div>
+              <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-blue-500 rounded-full" style="width:42%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>矿石</span><span class="text-gray-400">23%</span></div>
+              <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-cyan-500 rounded-full" style="width:23%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>有色金属</span><span class="text-gray-400">18%</span></div>
+              <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-amber-500 rounded-full" style="width:18%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>化工</span><span class="text-gray-400">11%</span></div>
+              <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-purple-500 rounded-full" style="width:11%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>其他</span><span class="text-gray-400">6%</span></div>
+              <div class="h-2 bg-gray-100 rounded-full"><div class="h-2 bg-gray-400 rounded-full" style="width:6%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contract Table -->
+      <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+          <h3 class="text-sm font-semibold text-gray-700">合同管理 <span class="text-xs text-gray-400 font-normal">· 本月 3,284 条</span></h3>
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 text-xs"></i>
+              <input type="text" placeholder="搜索合同编号/供应商" class="border border-gray-200 rounded-lg pl-9 pr-3 py-1.5 text-sm w-56 focus:outline-none focus:border-blue-400">
+            </div>
+            <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">+ 新建合同</button>
+          </div>
+        </div>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-gray-50 text-gray-500 text-xs uppercase">
+              <th class="text-left px-5 py-3 font-semibold">合同编号</th>
+              <th class="text-left px-5 py-3 font-semibold">供应商</th>
+              <th class="text-left px-5 py-3 font-semibold">品类</th>
+              <th class="text-right px-5 py-3 font-semibold">数量(吨)</th>
+              <th class="text-right px-5 py-3 font-semibold">金额(万元)</th>
+              <th class="text-left px-5 py-3 font-semibold">签订日期</th>
+              <th class="text-left px-5 py-3 font-semibold">状态</th>
+              <th class="text-center px-5 py-3 font-semibold">操作</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-50">
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11028</td>
+              <td class="px-5 py-3 text-gray-700">沙钢集团华东分公司</td>
+              <td class="px-5 py-3 text-gray-600">钢材</td>
+              <td class="px-5 py-3 text-right text-gray-700">12,500</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">4,875.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-02</td>
+              <td class="px-5 py-3"><span class="badge bg-green-100 text-green-800">履约中</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11029</td>
+              <td class="px-5 py-3 text-gray-700">中信泰富特钢</td>
+              <td class="px-5 py-3 text-gray-600">钢材</td>
+              <td class="px-5 py-3 text-right text-gray-700">8,200</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">3,284.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-05</td>
+              <td class="px-5 py-3"><span class="badge bg-yellow-100 text-yellow-800">待履约</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11030</td>
+              <td class="px-5 py-3 text-gray-700">首钢股份迁钢公司</td>
+              <td class="px-5 py-3 text-gray-600">钢材</td>
+              <td class="px-5 py-3 text-right text-gray-700">15,000</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">5,625.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-08</td>
+              <td class="px-5 py-3"><span class="badge bg-green-100 text-green-800">履约中</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11031</td>
+              <td class="px-5 py-3 text-gray-700">鞍钢集团矿业公司</td>
+              <td class="px-5 py-3 text-gray-600">矿石</td>
+              <td class="px-5 py-3 text-right text-gray-700">50,000</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">2,150.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-10</td>
+              <td class="px-5 py-3"><span class="badge bg-green-100 text-green-800">履约中</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11032</td>
+              <td class="px-5 py-3 text-gray-700">紫金矿业集团</td>
+              <td class="px-5 py-3 text-gray-600">有色金属</td>
+              <td class="px-5 py-3 text-right text-gray-700">3,200</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">1,856.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-12</td>
+              <td class="px-5 py-3"><span class="badge bg-gray-100 text-gray-800">已归档</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11033</td>
+              <td class="px-5 py-3 text-gray-700">万华化学集团</td>
+              <td class="px-5 py-3 text-gray-600">化工</td>
+              <td class="px-5 py-3 text-right text-gray-700">800</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">936.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-15</td>
+              <td class="px-5 py-3"><span class="badge bg-red-100 text-red-800">已作废</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11034</td>
+              <td class="px-5 py-3 text-gray-700">河钢集团邯钢公司</td>
+              <td class="px-5 py-3 text-gray-600">钢材</td>
+              <td class="px-5 py-3 text-right text-gray-700">6,800</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">2,448.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-18</td>
+              <td class="px-5 py-3"><span class="badge bg-green-100 text-green-800">履约中</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11035</td>
+              <td class="px-5 py-3 text-gray-700">马钢股份公司</td>
+              <td class="px-5 py-3 text-gray-600">钢材</td>
+              <td class="px-5 py-3 text-right text-gray-700">4,500</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">1,575.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-20</td>
+              <td class="px-5 py-3"><span class="badge bg-yellow-100 text-yellow-800">待履约</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11036</td>
+              <td class="px-5 py-3 text-gray-700">宝武集团鄂城钢铁</td>
+              <td class="px-5 py-3 text-gray-600">钢材</td>
+              <td class="px-5 py-3 text-right text-gray-700">10,200</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">3,672.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-22</td>
+              <td class="px-5 py-3"><span class="badge bg-green-100 text-green-800">履约中</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11037</td>
+              <td class="px-5 py-3 text-gray-700">山东黄金矿业</td>
+              <td class="px-5 py-3 text-gray-600">有色金属</td>
+              <td class="px-5 py-3 text-right text-gray-700">1,800</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">1,080.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-25</td>
+              <td class="px-5 py-3"><span class="badge bg-yellow-100 text-yellow-800">待履约</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11038</td>
+              <td class="px-5 py-3 text-gray-700">中国铝业山西分公司</td>
+              <td class="px-5 py-3 text-gray-600">有色金属</td>
+              <td class="px-5 py-3 text-right text-gray-700">5,600</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">2,240.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-28</td>
+              <td class="px-5 py-3"><span class="badge bg-green-100 text-green-800">履约中</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 text-gray-700 font-mono text-xs">HT-2026-11039</td>
+              <td class="px-5 py-3 text-gray-700">江西铜业集团</td>
+              <td class="px-5 py-3 text-gray-600">有色金属</td>
+              <td class="px-5 py-3 text-right text-gray-700">2,400</td>
+              <td class="px-5 py-3 text-right text-gray-700 font-medium">1,152.0</td>
+              <td class="px-5 py-3 text-gray-500">2026-11-30</td>
+              <td class="px-5 py-3"><span class="badge bg-gray-100 text-gray-800">已归档</span></td>
+              <td class="px-5 py-3 text-center"><button class="text-blue-600 text-xs hover:underline">详情</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="flex items-center justify-between px-5 py-3 border-t border-gray-100 text-xs text-gray-400">
+          <span>共 3,284 条 · 第 1/274 页</span>
+          <div class="flex gap-2">
+            <button class="px-3 py-1 border border-gray-200 rounded hover:bg-gray-50">上一页</button>
+            <button class="px-3 py-1 bg-blue-600 text-white rounded">1</button>
+            <button class="px-3 py-1 border border-gray-200 rounded hover:bg-gray-50">2</button>
+            <button class="px-3 py-1 border border-gray-200 rounded hover:bg-gray-50">3</button>
+            <button class="px-3 py-1 border border-gray-200 rounded hover:bg-gray-50">下一页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div style="position:fixed;top:20px;right:20px;font-size:11px;color:#94a3b8;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px;z-index:99">html-prototype-base · v0.2.0</div>
+</body>
+</html>

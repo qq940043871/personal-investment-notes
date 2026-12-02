@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hasWhere · 十件套技能作品集</title>
+<style>
+:root{
+  --bg:#0a0f18; --panel:#111a28; --panel2:#152032; --line:#1f2d40;
+  --ink:#e8eef5; --sub:#8fa2b8; --accent:#38bdf8; --accent2:#818cf8;
+  --c-ec:#38bdf8; --c-twin:#a78bfa; --c-tj:#f59e0b; --c-sb:#34d399;
+  --c-triage:#f87171; --c-prototype:#3B82F6; --c-arch:#2C6FBE;
+  --c-diagram:#7C5CBF; --c-b2b:#1E3A5F; --c-jldj:#0d9488;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:var(--accent);text-decoration:none}
+
+/* hero */
+header{position:relative;overflow:hidden;padding:88px 0 72px;
+  background:radial-gradient(1200px 500px at 70% -10%,rgba(56,189,248,.14),transparent 60%),
+             radial-gradient(900px 420px at 15% 110%,rgba(129,140,248,.12),transparent 60%)}
+.badge{display:inline-block;font-size:13px;color:var(--accent);border:1px solid rgba(56,189,248,.35);
+  border-radius:999px;padding:4px 14px;margin-bottom:20px;letter-spacing:1px}
+h1{font-size:38px;line-height:1.35;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--sub);font-size:16.5px;margin-top:16px;max-width:640px}
+.hero-meta{margin-top:26px;display:flex;gap:28px;color:var(--sub);font-size:14px;flex-wrap:wrap}
+.hero-meta b{color:var(--ink);font-size:20px;display:block}
+section{padding:64px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.sec-head h2{font-size:26px}
+.sec-head small{color:var(--sub);font-size:14px}
+
+/* skill cards */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}
+.skill:hover{transform:translateY(-3px);border-color:var(--accent)}
+.skill-body{padding:22px 24px 24px}
+.skill h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:3px 10px;border-radius:999px;letter-spacing:.5px}
+.skill p{color:var(--sub);font-size:14px;margin:10px 0 14px}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.feat span{font-size:12px;color:var(--sub);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{font-size:13px;border-radius:8px;padding:7px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);transition:.15s}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links a.primary{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);color:var(--accent)}
+
+/* articles */
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.2s}
+.article:hover{transform:translateY(-3px);border-color:var(--accent)}
+.article .no{font-size:12px;color:var(--accent);letter-spacing:2px}
+.article h3{font-size:16.5px;margin:10px 0;line-height:1.55}
+.article p{color:var(--sub);font-size:13.5px}
+.article a.read{display:inline-block;margin-top:14px;font-size:13.5px}
+
+/* demo table */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.demo-row{display:flex;justify-content:space-between;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.demo-row b{font-size:14.5px;font-weight:600}
+.demo-row small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.demo-row a{font-size:13px;white-space:nowrap}
+
+/* category divider */
+.cat-divider{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:8px 0 4px}
+.cat-divider h3{font-size:18px;font-weight:700}
+.cat-divider .line{flex:1;height:1px;background:var(--line)}
+
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:34px 0 44px;text-align:center}
+@media(max-width:860px){.skills,.articles,.demo-grid{grid-template-columns:1fr}h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="badge">SKILL COLLECTION · 10 件套</div>
+    <h1>从数据大屏到生产排障，<br><span>一句话让 AI 出活</span></h1>
+    <p class="sub">十套沉淀了四年实战踩坑的 AI 技能：可视化四件套（数据大屏 / 数字孪生 / 三维场景 / 数字沙盘）+ 架构图双件套（分层架构图 / 多图型工具箱）+ 企业原型基座 + B2B 门户设计 + 本地生活服务整站 + 生产问题链路定界。全部单文件 HTML 交付，断网可跑。</p>
+    <div class="hero-meta">
+      <div><b>10</b>个上架技能</div>
+      <div><b>27</b>个在线演示</div>
+      <div><b>3</b>篇深度文章</div>
+      <div><b>0</b>个外部依赖</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>技能矩阵</h2><small>点击卡片内链接直接打开演示</small></div>
+    <div class="skills">
+
+      <!-- 可视化四件套 -->
+      <div class="cat-divider"><h3>可视化四件套</h3><div class="line"></div></div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(56,189,248,.15);color:var(--c-ec)">DATA VIZ</span>visual-echarts-dashboard</h3>
+          <p>设计稿级数据大屏：三栏栅格、中国地图自适应、KPI/排行/流向面板全预制，ECharts 5.5 内联，断网 100% 可渲染。</p>
+          <div class="feat"><span>1920×1080 栅格</span><span>地图 bbox 自适应</span><span>rankMax 无上限</span><span>断网冒烟门禁</span></div>
+          <div class="links">
+            <a class="primary" href="demos/ec-logistics.html" target="_blank">演示 · 智慧物流园区</a>
+            <a href="demos/ec-warehouse.html" target="_blank">演示 · 区域仓储中心</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(167,139,250,.15);color:var(--c-twin)">3D TWIN</span>visual-digital-twin</h3>
+          <p>写实级数字孪生大屏：物理天空 + PBR + GTAO/Bloom/Filmic 后期三件套，城市/工厂/港口三套预设，无 WebGL 自动降级 2D。</p>
+          <div class="feat"><span>写实渲染管线</span><span>三套场景预设</span><span>配置驱动</span><span>2D 自动降级</span></div>
+          <div class="links">
+            <a class="primary" href="demos/tw-city.html" target="_blank">演示 · 智慧城市</a>
+            <a href="demos/tw-factory.html" target="_blank">智造工厂</a>
+            <a href="demos/tw-port.html" target="_blank">枢纽港口</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(245,158,11,.15);color:var(--c-tj)">3D TOOLKIT</span>visual-threejs-scene</h3>
+          <p>三维场景工具箱：参数化骨架 + 程序化设备库 + GLB/Draco 资产管线，巡检动画、告警高亮、拾取交互接口现成。</p>
+          <div class="feat"><span>Three.js r160 内联</span><span>Draco 随包解码</span><span>程序化设备库</span><span>GLB 管线</span></div>
+          <div class="links">
+            <a class="primary" href="demos/tj-warehouse.html" target="_blank">演示 · 立体仓储</a>
+            <a href="demos/tj-campus.html" target="_blank">智慧园区</a>
+            <a href="demos/tj-bulk.html" target="_blank">散货码头</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(52,211,153,.15);color:var(--c-sb)">SANDBOX</span>visual-digital-sandbox</h3>
+          <p>规划汇报专用数字沙盘：抬升地形 + 分层剖面 + 图层开关 + 剖切交互，植被建筑程序化生成，同样带 2D 降级。</p>
+          <div class="feat"><span>分层地质剖面</span><span>图层开关</span><span>剖面剖切</span><span>程序化资产</span></div>
+          <div class="links">
+            <a class="primary" href="demos/sb-park.html" target="_blank">演示 · 智造园沙盘</a>
+            <a href="demos/sb-plant.html" target="_blank">化工园沙盘</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 架构图双件套 -->
+      <div class="cat-divider"><h3>架构图双件套</h3><div class="line"></div></div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(44,111,190,.15);color:var(--c-arch)">ARCH DIAGRAM</span>visual-arch-diagram</h3>
+          <p>层带式技术架构图：六层配色体系、卡片配色类、通栏数据条、层间流向条，Playwright 导出 2× 高清 PNG 供 Word/PPT 引用，支持旧位图还原。</p>
+          <div class="feat"><span>1740px 画布</span><span>2× 导出 3720px</span><span>六层配色体系</span><span>位图还原</span></div>
+          <div class="links">
+            <a class="primary" href="demos/arch-diagram.html" target="_blank">演示 · 六层架构图</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(124,92,191,.15);color:var(--c-diagram)">DIAGRAM SUITE</span>visual-diagram-suite</h3>
+          <p>架构师画图总入口：10 类高频图型（时序/组件/部署/状态机/管道流程/甘特/思维导图/组织架构/E-R/泳道），连线自动路由，统一导出器。</p>
+          <div class="feat"><span>10 类图型骨架</span><span>连线自动路由</span><span>严格门禁</span><span>2× 导出</span></div>
+          <div class="links">
+            <a class="primary" href="demos/diagram-pipeline.html" target="_blank">演示 · 管道流程图</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 企业原型 + B2B 门户 -->
+      <div class="cat-divider"><h3>企业原型 & B2B 门户</h3><div class="line"></div></div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(59,130,246,.15);color:var(--c-prototype)">PROTOTYPE</span>html-prototype-base</h3>
+          <p>企业管理系统 HTML 原型单一技能：通用基座（用途选择器、六种菜单布局）+ 四象限专化（架构文档/运营后台/会员中心/手机端），零占位符真实数据规范。</p>
+          <div class="feat"><span>四象限路由</span><span>六种菜单布局</span><span>零占位符数据</span><span>iframe shell</span></div>
+          <div class="links">
+            <a class="primary" href="demos/prototype-admin.html" target="_blank">演示 · 运营管理后台</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(30,58,95,.15);color:var(--c-b2b)">B2B PORTAL</span>b2b-portal-design</h3>
+          <p>B2B 产业互联网门户设计：12 行业视觉定档、37 张真实行业照片库、满幅实景品牌宣传页、多楼层配置驱动站点（一条命令出 9 页）。深浅交替视觉节奏、工业级数据终端观感、涨红跌绿行情配色。</p>
+          <div class="feat"><span>12 行业定档</span><span>37 张真实照片</span><span>9 页多楼层站点</span><span>配置驱动构建</span></div>
+          <div class="links">
+            <a class="primary" href="demos/b2b-portal-site/index.html" target="_blank">演示 · 钢信汇多楼层站点（9 页）</a>
+            <a href="demos/b2b-portal-site/trade.html" target="_blank">1F 现货交易</a>
+            <a href="demos/b2b-portal-site/market.html" target="_blank">2F 行情中心</a>
+            <a href="demos/b2b-portal-site/service.html" target="_blank">3F 供应链服务</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(13,148,136,.15);color:var(--c-jldj)">SERVICE SITE</span>jldj-service-site</h3>
+          <p>本地生活服务平台「匠联到家」整站：门户首页统一入口 + 9 页对外宣传站（37 张照片本地化）+ 11 页商家管理端（iframe shell）。sharecode 强制校验下三层透传——521 处静态改写、8 处动态函数、每页兜底脚本，21 个页面点哪都不断参。</p>
+          <div class="feat"><span>21 页合并发布</span><span>37 张照片本地化</span><span>sharecode 三层透传</span><span>iframe 商家端</span></div>
+          <div class="links">
+            <a class="primary" href="demos/jldj-service-site/index.html" target="_blank">演示 · 服务中心门户</a>
+            <a href="demos/jldj-service-site/site/index.html" target="_blank">宣传站首页</a>
+            <a href="demos/jldj-service-site/admin/index.html" target="_blank">商家管理端</a>
+            <a href="demos/jldj-service-site/site/about.html" target="_blank">关于平台</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 生产排障 -->
+      <div class="cat-divider"><h3>生产排障</h3><div class="line"></div></div>
+
+      <div class="skill">
+        <div class="skill-body">
+          <h3><span class="tag" style="background:rgba(248,113,113,.15);color:var(--c-triage)">TRIAGE</span>dev-prod-triage</h3>
+          <p>生产问题链路定界与快速定位：按「客户端→Mids→DS→后端→第三方」分层定界，SSH 命令行诊断路径 + JVM 离线取证（heap dump 流式分析）+ HTML 排障报告。</p>
+          <div class="feat"><span>四层五跳定界</span><span>LB 链分析</span><span>JVM 离线取证</span><span>HTML 报告</span></div>
+          <div class="links">
+            <a class="primary" href="demos/triage-report.html" target="_blank">演示 · 排障报告</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><h2>深度文章</h2><small>微信公众号同款内容，可直接转载</small></div>
+    <div class="articles">
+      <div class="article">
+        <div class="no">ARTICLE 01</div>
+        <h3>我把四件可视化手艺封装成了 AI 技能：从数据大屏到三维孪生，一句话出活</h3>
+        <p>四件套总览：为什么产物必须是单文件 HTML，为什么每个都要过断网冒烟门禁。</p>
+        <a class="read" href="articles/01-overview.html">阅读全文 →</a>
+      </div>
+      <div class="article">
+        <div class="no">ARTICLE 02</div>
+        <h3>领导要的大屏，为什么 10 分钟还出不来？——数据大屏 Skill 的自我修养</h3>
+        <p>大屏开发三宗罪、配置驱动骨架设计、地图 layoutSize 自适应公式与冒烟门禁。</p>
+        <a class="read" href="articles/02-dashboard.html">阅读全文 →</a>
+      </div>
+      <div class="article">
+        <div class="no">ARTICLE 03</div>
+        <h3>数字孪生不用 3ds Max + 半个月：三个 3D 场景 Skill 实测</h3>
+        <p>写实管线、工具箱与规划沙盘的分工，以及 swiftshader 着色器编译卡死主线程的坑。</p>
+        <a class="read" href="articles/03-3d-suite.html">阅读全文 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><h2>全部演示</h2><small>均为单文件 HTML，断网可跑；3D 页面首次加载需编译着色器，稍等几秒</small></div>
+    <div class="demo-grid">
+      <div class="cat-divider"><h3>可视化四件套</h3><div class="line"></div></div>
+      <div class="demo-row"><div><b>智慧物流园区 · 全景运营大屏</b><small>echarts-dashboard · 2D · ~1.4MB</small></div><a href="demos/ec-logistics.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>区域仓储中心 · 库存监控大屏</b><small>echarts-dashboard · 2D · ~1.4MB</small></div><a href="demos/ec-warehouse.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>云上新城 · 智慧城市孪生</b><small>digital-twin · WebGL / 2D 降级 · ~1.7MB</small></div><a href="demos/tw-city.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>智造工厂 · 产线孪生</b><small>digital-twin · WebGL / 2D 降级 · ~1.8MB</small></div><a href="demos/tw-factory.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>国际枢纽港 · 物流孪生</b><small>digital-twin · WebGL / 2D 降级 · ~1.6MB</small></div><a href="demos/tw-port.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>立体仓储 · 三维实景</b><small>threejs-scene · WebGL · ~2.3MB</small></div><a href="demos/tj-warehouse.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>智慧园区 · 三维实景</b><small>threejs-scene · WebGL · ~2.2MB</small></div><a href="demos/tj-campus.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>散货码头 · 三维实景</b><small>threejs-scene · WebGL · ~2.2MB</small></div><a href="demos/tj-bulk.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>滨江智造园 · 数字沙盘</b><small>digital-sandbox · WebGL / 2D 降级 · ~0.7MB</small></div><a href="demos/sb-park.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>生态化工园 · 数字沙盘</b><small>digital-sandbox · WebGL / 2D 降级 · ~0.7MB</small></div><a href="demos/sb-plant.html" target="_blank">打开 ↗</a></div>
+
+      <div class="cat-divider"><h3>架构图双件套</h3><div class="line"></div></div>
+      <div class="demo-row"><div><b>大宗商品交易平台 · 六层架构图</b><small>visual-arch-diagram · 2D · 1740px</small></div><a href="demos/arch-diagram.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>交易撮合流水线 · 管道流程图</b><small>visual-diagram-suite · 2D · 1740px</small></div><a href="demos/diagram-pipeline.html" target="_blank">打开 ↗</a></div>
+
+      <div class="cat-divider"><h3>企业原型 & B2B 门户</h3><div class="line"></div></div>
+      <div class="demo-row"><div><b>运营管理后台 · 数据看板 + 合同管理</b><small>html-prototype-base · 2D · CDN</small></div><a href="demos/prototype-admin.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>钢信汇 · 多楼层门户首页</b><small>b2b-portal-design · 9 页站点 · 75.7KB · 37 张真实照片</small></div><a href="demos/b2b-portal-site/index.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>1F 现货交易 · 资源挂牌与询价</b><small>b2b-portal-design · 10 section · 61.1KB</small></div><a href="demos/b2b-portal-site/trade.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>2F 行情中心 · 盘面速览与深度模块</b><small>b2b-portal-design · 18 section · 91.2KB</small></div><a href="demos/b2b-portal-site/market.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>3F 供应链服务 · 仓储物流与金融</b><small>b2b-portal-design · 10 section · 58.5KB</small></div><a href="demos/b2b-portal-site/service.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>4F 招商入驻 · 权益与资质</b><small>b2b-portal-design · 10 section · 60.5KB</small></div><a href="demos/b2b-portal-site/join.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>5F 关于平台 · 实力与案例</b><small>b2b-portal-design · 11 section · 62.0KB</small></div><a href="demos/b2b-portal-site/about.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>6F 融资服务 · 额度试算与费率</b><small>b2b-portal-design · 11 section · 63.0KB</small></div><a href="demos/b2b-portal-site/finance.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>7F 仓单服务 · 台账与生命周期</b><small>b2b-portal-design · 10 section · 63.4KB</small></div><a href="demos/b2b-portal-site/receipt.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>8F 物流服务 · 运费试算与运单追踪</b><small>b2b-portal-design · 11 section · 63.5KB</small></div><a href="demos/b2b-portal-site/logistics.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>匠联到家 · 服务中心门户</b><small>jldj-service-site · 21 页整站 · 3.9MB · sharecode 三层透传</small></div><a href="demos/jldj-service-site/index.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>匠联到家 · 宣传站首页</b><small>jldj-service-site · 9 页宣传站 · 37 张照片本地化</small></div><a href="demos/jldj-service-site/site/index.html" target="_blank">打开 ↗</a></div>
+      <div class="demo-row"><div><b>匠联到家 · 商家管理端工作台</b><small>jldj-service-site · 11 页 iframe shell</small></div><a href="demos/jldj-service-site/admin/index.html" target="_blank">打开 ↗</a></div>
+
+      <div class="cat-divider"><h3>生产排障</h3><div class="line"></div></div>
+      <div class="demo-row"><div><b>长连接空闲被 LB 回收 · 排障报告</b><small>dev-prod-triage · 2D · HTML 报告</small></div><a href="demos/triage-report.html" target="_blank">打开 ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  hasWhere · 十件套技能作品集 · 产物均为单文件 HTML，断网可跑 · AI 技能上架于技能市场
+</footer>
+
+</body>
+</html>
