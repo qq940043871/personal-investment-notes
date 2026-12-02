@@ -20,7 +20,7 @@
 
 ---
 
-## 1. Spring Boot / Spring MVC / MyBatis 工程实践
+## 1. Spring Boot / Spring MVC / JDBC 工程实践
 
 ### 1.1 IoC 与依赖注入：我们怎么用的
 
@@ -42,34 +42,36 @@
 
 **我们的铁律**：事务里只写自己库里的表——远程调用一律挪到事务提交之后。这不是理论，是"网关扩容打穿 DB"事故换来的教训。
 
-### 1.3 MyBatis 实践
+### 1.3 JDBC 数据访问
+
+**我们的做法**：项目使用原生 JDBC（`JdbcTemplate`）执行 SQL，不引入 MyBatis / JPA。SQL 语句以字符串常量或配置文件管理，参数绑定用 `?` 占位符。
 
 | 实践 | 做法 | 理由 |
 |------|------|------|
-| 避免 `select *` | 明确列出字段名 | 表结构变更不炸、覆盖索引可用、网络传输少 |
-| 深分页优化 | `limit 100000, 20` → 延迟关联（先查主键再关联） | 深分页扫 10 万行只取 20 行，IO 浪费 |
-| SQL 红线 | 单查询 ≤ 200 条，必须 `limit`；`IN` 元素 ≤ 100 | 网关压力参数强制校验兜底 |
-| 批量操作 | `foreach` 批量 insert / update | 单条循环 insert 在万级数据下性能差 10 倍 |
-| 动态 SQL | `<if>` / `<choose>` / `<foreach>` 组合 | 多交收模式、多租户配置共用一套 SQL |
+| SQL 集中管理 | SQL 语句抽到常量类或配置文件，Service 层不内联拼接 | 便于审核 SQL 红线、避免注入 |
+| 参数绑定 | 一律 `?` 占位符 + `jdbcTemplate.update(sql, args...)` | 防 SQL 注入，类型安全 |
+| 避免 `select *` | 明确列出字段名 | 表结构变更不炸、覆盖索引可用 |
+| 深分页 | `limit 100000, 20` → 延迟关联（先查主键再关联） | 深分页扫 10 万行只取 20 行，IO 浪费 |
+| 批量操作 | `jdbcTemplate.batchUpdate(sql, batchArgs)` | 单条循环 insert 在万级数据下性能差 10 倍 |
 
-### 1.4 契约注册表：配置驱动加载
+### 1.4 契约注册表：数据库脚本 + 界面化配置
 
-契约注册表不是自定义 Starter，而是**配置驱动加载**——`MonService` 加载 `api.json` 配置源到 `ServiceConst.ApiCacheMap`，12+ 微服务共用同一份配置：
+契约注册表不是自定义 Starter，也不是纯配置文件自动加载，而是**通过数据库脚本和界面化配置注册**——契约数据落库，网关启动时从数据库加载到 `ServiceConst.ApiCacheMap`，12+ 微服务共用同一份契约：
 
 ```
-配置源（MonService.java 加载）→ ServiceConst.ApiCacheMap
+数据库契约表（DDL 脚本初始化）→ 界面化配置注册 → 网关启动加载
   每条 = { API_ID, CACHE_KEY, CACHE_TYPE(PUB/FRM/CLI), CACHE_EXPIRE }
 HandlerController.containsKey(api_protocol) → 命中走缓存，未命中回填
 ```
 
-**为什么配置驱动不用 Starter**：契约注册表一处定义、四处生效（校验/文档/监控/限流脱敏），配置驱动让 12+ 微服务零代码接入——不用每个服务手写 Bean，也不用引入 Starter 的自动配置复杂度。
+**为什么用数据库脚本 + 界面化配置，不用 Starter**：契约注册表一处定义、四处生效（校验/文档/监控/限流脱敏），数据库脚本保证契约的版本化与可追溯，界面化配置让非开发人员也能参与契约管理——不用每个服务手写 Bean，也不用引入 Starter 的自动配置复杂度。
 
 ### 1.5 追问预案
 
 | 追问 | 答 |
 |------|-----|
 | 事务自调用怎么解决？ | 注入自身代理（`@Autowired private OrderService self`）或拆类；我们更倾向拆类——职责清晰比 hack 更可维护 |
-| MyBatis 和 JPA 怎么选？ | 我们选 MyBatis——SQL 可控、复杂查询友好、SQL 红线可硬编码；JPA 的自动生成 SQL 在多交收模式下不可控 |
+| 为什么用 JDBC 不用 MyBatis？ | 我们选 JDBC——SQL 完全可控、参数绑定清晰、复杂查询直接写；MyBatis 的 XML/注解映射在团队协作时维护成本高于收益 |
 | Spring Boot 自动配置原理？ | `@EnableAutoConfiguration` → `AutoConfigurationImportSelector` → `spring.factories` / `AutoConfiguration.imports` → 条件装配 |
 
 ---
@@ -570,4 +572,4 @@ LIMIT 100;
 
 ---
 
-*最后更新：2026-12-01（新建 Java 高级开发实战手册，收口 10 个实战主题）*
+*最后更新：2026-12-02（删除 MyBatis 章节，替换为 JDBC 数据访问实践）*
