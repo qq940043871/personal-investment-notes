@@ -198,10 +198,10 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
       <div class="hd-contact">186-3951-3592<span class="dot">·</span>815841365@qq.com</div>
     </div>
     <div class="hd-meta">
-      <b>13 年</b> 全栈研发与架构　·　带 <b>20 人</b>研发团队　·　郑州　·　已离职，可随时到岗
+      <b>13 年</b> 全栈研发与架构　·　带 <b>20 人</b>研发团队　·　郑州　·　可到岗时间：面谈
     </div>
     <div class="hd-meta">
-      统招本科（<b>郑州大学</b> · 211 / 双一流）　·　<b>PMP</b> 项目管理认证　·　英语 CET4
+      统招本科（<b>郑州大学</b> · 211 / 双一流）　·　<b>PMP</b> 项目管理认证
     </div>
     <div class="hd-works">
       <b>作品地址</b>
@@ -225,13 +225,14 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
 
   <!-- ============ 核心优势 ============ -->
   <section>
-    <h2><span class="no">01</span>核心优势</h2>
+    <h2><span class="no">01</span>核心优势<small>全栈 · 管理 · AI 工程化</small></h2>
     <div class="adv">
       <div class="adv-item"><span class="n">1</span><div><b>13 年研发经验，带过 20 人团队。</b>从开发做到技术经理，管 20 人混合团队；同时是 C 撮合引擎与 Java 中台两侧的技术接口人，两侧独立演进、互不阻塞。</div></div>
       <div class="adv-item"><span class="n">2</span><div><b>技术与业务双修，熟悉完整业务流程。</b>开户 → 交易 → 合同 → 支付 → 结算 → 发票全链路，每段的需求口径、单据流转、对账规则都能自己讲清楚，出方案不需要业务先翻译。</div></div>
       <div class="adv-item"><span class="n">3</span><div><b>全栈开发：Java + Vue + Python。</b>后端以 Java 微服务为主，前端能用 Vue 独立交付，脚本与数据处理用 Python；接口 → 页面 → 脚本 → 部署一个人打通，落地不用等排期。</div></div>
-      <div class="adv-item"><span class="n">4</span><div><b>AI 工程化：不只自己用，带团队用。</b>公司 AI 平台前期选型与数据链路负责人（六路底座选型、MinerU 解析改造、入库口径），并把 AI 编码工具推进到团队日常。</div></div>
+      <div class="adv-item"><span class="n">4</span><div><b>AI 工程化：不只自己用，带团队用。</b>公司 AI 平台选型与数据链路负责人——主导底座选型，Dify 插件化集成管智能层（智能体编排 / RAG 管道 / Prompt 管理），自研中台管门禁与总线（统一身份 / 细粒度鉴权 / 审计留痕 / token 计量）；RAG 全流程（多格式解析 → 分块与元数据 → 向量化入库 → 混合检索 → 重排 → 检索结果溯源），MinerU 源码改造提升解析效率与速度，向量库 + vLLM / Ollama 推理；并把 AI 编码工具推进到团队日常。</div></div>
       <div class="adv-item" style="grid-column:1/-1"><span class="n">5</span><div><b>技术资产可现场验证。</b>作品站收录架构与 AI 工程笔记，GitHub、飞书知识库、公众号「大模型之旅」同步沉淀——不是「我会」，而是「你看」。</div></div>
+      <div class="adv-item" style="grid-column:1/-1"><span class="n">6</span><div><b>安全合规：等保三级 + 信创适配。</b>主导系统通过等保测评（对标三级）——SQL 注入、未授权访问、验证码绕过、错误信息泄露整改闭环并全站 HTTPS；敏感数据加密存储，接口脱敏由前端掩码升级为后端统一处理，明文不再出接口；信创适配层按双栈清单（国产芯片 / OS / 数据库 / 中间件 + 国密）验证。</div></div>
     </div>
   </section>
 
@@ -248,11 +249,20 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
     </div>
 
     <div class="layer">
-      <div class="layer-k">网关层<em>自研 mids</em></div>
+      <div class="layer-k">网关层<em>自研 midservice</em></div>
       <div class="layer-v">
         <p><b>自研 midservice 网关十道关中的核心六关，按「拒绝要早要便宜」排序</b>：协议号校验 → 鉴权 → 入参白名单 → 压力参数强制校验（分页默认 100、SQL 红线 ≤ 200、超限显式拒绝不静默截断）→ 分级限流 → 输出白名单两级脱敏。</p>
         <p>接口契约注册表一处定义、四处生效；midmon 多实例可观测；配套外部网关治理工具统一纳管接入方。
-        <span class="tag">核心接口 ≤ 200ms</span><span class="tag">3 倍流量容量规划</span></p>
+        <span class="tag">核心接口 ≤ 200ms</span></p>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-k">合规层<em>等保与信创</em></div>
+      <div class="layer-v">
+        <p><b>等保整改闭环</b>：SQL 注入、未授权访问、验证码绕过、错误信息泄露逐项整改复测，全站升级 HTTPS；垂直越权——操作类接口与文件访问强制校验登录人权限；跨域请求按 refer / token / API 密钥 / 时间戳 + nonce 防重放 / IP 白名单 / 请求签名多层拦截。</p>
+        <p><b>敏感数据治理</b>：手机号、证件号、银行卡号加密存储 + 哈希索引可查询，国密加解密；脱敏从「前端掩码」升级为「后端统一脱敏」，接口不再下发明文，上线流程固化【敏感接口报文安全检查】校验项，存量接口分批巡检。</p>
+        <p><b>信创适配</b>：按双栈清单（国产芯片 / OS / 数据库 / 中间件）验证通过；熟悉信创全栈选型（鲲鹏 / 飞腾 / 麒麟 / 统信 / 达梦 / 高斯 / 东方通）与国密 SM2 / SM3 / SM4 改造路径。</p>
       </div>
     </div>
 
@@ -314,7 +324,7 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
           <li><b>On-call 主副岗 + P0–P3 四级 SLA</b>：谁值班、多久响应、什么级别拉谁，写死在制度里，不靠临时喊人。</li>
           <li><b>技术预案沉淀</b>：高峰期、批量导入、外部系统抖动，都提前写好处置预案，出事照单执行。</li>
           <li><b>早会轻分享 / 周会深度分享 / 周会复盘 / 月会事故复盘</b>：早会讲一个点，周会讲透一个题，月会把事故挖到根因并落到改进项、责任人、期限。</li>
-          <li><b>质量工具链</b>：Sonar 静态扫描 + 自研 jar 包合规检测已落地；信创适配层验证与 CI 接入推进中。</li>
+          <li><b>质量工具链</b>：Sonar 静态扫描 + 自研 jar 包合规检测已落地；信创适配层按双栈清单验证。</li>
         </ul>
       </div>
       <div class="mg-i">
@@ -335,11 +345,12 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
     <h2><span class="no">05</span>专业技能</h2>
     <table>
       <tr><th>后端</th><td>Java、Spring Boot / Spring MVC / Spring / MyBatis、Hessian RPC、TCP 自定义二进制协议、Socket 长连接</td></tr>
-      <tr><th>服务治理</th><td>自研 midservice 网关十道关、自研 DS 数据中心（命令号路由 / 协议转换 / 连接池管理 / 容量治理）、多租户与国际化底座</td></tr>
+      <tr><th>服务治理</th><td>自研 midservice 网关十道关、自研 DS 数据中心（命令号路由 / 协议转换 / 连接池管理）、多租户与国际化底座</td></tr>
       <tr><th>存储中间件</th><td>MySQL（按领域分 schema、主从读写分离 + 半同步复制）、Redis（独立缓存服务封装）、MinIO、Kafka（outbox 本地消息表 + 消费幂等）</td></tr>
-      <tr><th>架构能力</th><td>Saga + 状态机 + 事件溯源、最终一致 + 幂等 + 对账兜底、C + Java 异构防腐层、事件驱动数据同步、多租户配置化</td></tr>
+      <tr><th>架构能力</th><td>Saga + 状态机 + 事件溯源、最终一致 + 幂等 + 对账兜底、C + Java 异构防腐层、事件驱动数据同步、多租户配置化、DDD 分域</td></tr>
       <tr><th>前端与运维</th><td>Vue 全栈、Linux、Docker、Maven + Shell 脚本部署、Nginx、Jenkins CI/CD</td></tr>
-      <tr><th>AI 应用</th><td>Dify（社区版私有化二开）、RAG、MinerU 四层增强解析、向量库、vLLM / Ollama</td></tr>
+      <tr><th>AI 应用</th><td>Dify（插件化集成）、RAG（多格式解析 → 分块与元数据 → 向量化入库 → 混合检索 → 重排 → 检索结果溯源）、MinerU 源码改造，兼顾效率与速度、向量库、vLLM / Ollama</td></tr>
+      <tr><th>安全合规</th><td>等保三级整改闭环（SQL 注入 / 未授权访问 / 验证码绕过 / 错误信息泄露 / HTTPS 升级）、敏感数据加密存储与后端统一脱敏、国密 SM2 / SM3 / SM4、信创双栈适配（国产芯片 / OS / 数据库 / 中间件）</td></tr>
       <tr><th>技术管理</th><td>20 人团队与梯队建设、需求/技术/验收三道收口、四级 SLA、技术债台账、绩效与复盘机制、跨部门协作</td></tr>
     </table>
   </section>
@@ -351,7 +362,7 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
     <div class="job">
       <div class="job-h">
         <div><span class="co">郑州郑大信息技术有限公司</span><span class="role">技术经理</span></div>
-        <div class="time">2015.10 - 2026.11</div>
+        <div class="time">2015.10 - 至今</div>
       </div>
       <div class="job-sub">20 人研发团队（本人 + 3 C / 6 Java / 5 Vue / 5 测试）　｜　12+ 微服务 · 九大业务域　｜　向副总汇报</div>
       <ul>
@@ -359,7 +370,7 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
         <li><b>平台化底座</b>：把「一客户一分支、一需求一参数」改为「客户 → 套餐 → 能力集 → 参数」三层受控模型；落地行级 tenant_id 隔离、国际化配置、功能授权码、4 种交收顺序与开户配置化；合同签收 / 交收差异收敛为配置模板 + 规则，结构相同走配置，结构不同才开发。<b>新客户上线 2 个月 → 1 周；新交易 / 交收模式 1-2 个月 → 1-2 周。</b></li>
         <li><b>网关与集成治理</b>：自研 midservice 网关核心六关（协议号校验 → 鉴权 → 入参白名单 → 压力参数校验 → 分级限流 → 响应脱敏），接口契约注册表一处定义、四处生效；统一开放网关与外联网关纳管 9+ 外部系统（银行、ERP、WMS、税务、电子签章、OCR 等），<b>外部系统对接 2-3 周 → 3-5 天</b>。</li>
         <li><b>业务全链路与一致性</b>：负责开户 → 交易 → 合同 → 支付 → 结算 → 发票全链路的需求口径、单据流转与对账规则；主导履约状态机与资金锁设计，支撑跨 1-3 个月交易长事务。<b>资金链路连续 3 年零差错；财务对账 2 小时完成；开户 1-3 天 → 10-30 分钟（95% 免人工）；支付渠道接入周级 → 天级。</b></li>
-        <li><b>稳定性、容量与合规</b>：按冬储高峰 3 倍流量做容量规划，落地按领域分 schema、主从读写分离、限流熔断、Kafka 削峰与慢接口限流；核心接口 ≤ 200 ms，凌晨被叫起 8 次/月 → 2 次/月；通过等保测评（对标三级），信创适配层按双栈清单验证。</li>
+        <li><b>稳定性、合规与应急</b>：落地按领域分 schema、主从读写分离、限流熔断、Kafka 削峰与慢接口限流；核心接口 ≤ 200 ms，凌晨被叫起 8 次/月 → 2 次/月；通过等保测评（对标三级）——SQL 注入、未授权访问、验证码绕过、错误信息泄露整改闭环，全站 HTTPS；敏感字段加密存储，接口脱敏由前端掩码升级为后端统一处理；信创适配层按双栈清单验证。</li>
         <li><b>前端体验与性能</b>：菜单从功能堆叠改为按任务组织的业务引导型菜单；统一前端规范与页面骨架，一套布局适配多语言、多国家；CDN + 路由懒加载 + 首页接口按需并行，<b>首页 5s → 2s 以内；培训半天 → 30 分钟，客服咨询量下降 60%</b>。</li>
         <li><b>研发流程、团队与 AI</b>：需求 / 技术 / 验收三道收口；On-call 主副岗 + P0-P3 四级 SLA；技术债台账每迭代 20% 带宽偿还；<b>被动响应 45% → 15%，80% 线上问题团队自闭环</b>。</li>
         <li><b>AI 辅助产品研发</b>：引入 AI 辅助产品经理做需求梳理、竞品拆解、PRD 起草与原型 / 交互稿生成，把高频场景沉淀为可复用的 skill 模板与提示词库，形成「需求 → 原型 → 评审」链路；需求描述更完整、原型产出更快，需求澄清与交互评审周期明显缩短。</li>
@@ -390,31 +401,29 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
 
     <div class="job">
       <div class="job-h">
-        <div><span class="co">B2B 大宗商品在线交易平台</span><span class="role">技术经理</span></div>
-        <div class="time">2020.02 - 2026.11</div>
+        <div><span class="co">B2B 供应链电商平台</span><span class="role">技术经理</span></div>
+        <div class="time">2020.02 - 至今</div>
       </div>
-      <div class="stack"><b>技术栈</b>：Java、Vue、Spring MVC / MyBatis、Hessian、Kafka、MySQL、Redis、Drools</div>
+      <div class="stack"><b>技术栈</b>：Java、Vue、Spring MVC / MyBatis、Hessian、Kafka、MySQL、Redis</div>
       <ul>
         <li><b>系统形态</b>：服务煤炭、钢铁、矿石、农产品产业链，客单价几十万到上千万，覆盖挂牌 / 竞价 / 询价 / 基差；底层 C 单线程内存撮合引擎（延迟确定、无 GC 停顿）+ 12+ Java 微服务，DS 做防腐层。</li>
         <li><b>架构决策</b>：否决「撮合引擎 Java 化重写」（GC 停顿破坏延迟确定性），改用 DS 防腐层隔离异构边界，两团队独立演进、互不阻塞。</li>
         <li><b>一致性设计</b>：不追求强一致，走「最终一致 + 幂等 + 对账兜底」；本地事务写单据 + 待发送表，派发器按批次号原子认领整批（无分布式锁），阶梯重试 + 熔断转运营；资金操作统一 Redis 锁。</li>
         <li><b>边界契约</b>：作为 C / Java 接口人定义跨语言契约——指令带幂等键、回写失败只重放回写绝不重新撮合（避免二次成交资损）、按「内存为准、数据库最终一致」对账。</li>
-        <li><b>结果</b>：交易周期 5-7 天 → 1.5 天；财务对账 9 人天 → 2 小时；电子仓单质押实时校验，重复质押事故 0；核心接口 ≤ 200 ms。</li>
+        <li><b>结果</b>：交易周期 5-7 天 → 1.5 天；财务对账 5 人天 → 2 小时；电子仓单质押实时校验，重复质押事故 0；核心接口 ≤ 200 ms。</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-h">
         <div><span class="co">AI 智能服务平台</span><span class="role">前期技术选型 / 数据链路负责人</span></div>
-        <div class="time">2024.01 - 2024.06</div>
+        <div class="time">2025.03 - 2025.12</div>
       </div>
       <div class="stack"><b>技术栈</b>：Dify、MinerU、RAG、向量库、vLLM / Ollama</div>
       <ul>
-        <li><b>定位</b>：公司级独立产品线，与 B2B 平台平级、可独立对外，输出智能客服、知识检索、政策解读（含电力垂直版）。三层架构：Dify 智能层（社区版私有化二开）+ 自研中台业务层（统一身份、细粒度鉴权、工具网关、审计留痕、token 计量）+ 模型与知识资产。</li>
-        <li><b>底座选型</b>：主导六路选型复盘（Dify / LangChain / 百炼 / FastGPT / RAGFlow / n8n），按私有化、二开、审计、成本四项硬约束评分；定出「Dify 管智能、自研中台管门禁与总线」的分工，否决「全交 Dify」与「全自研」两个极端。</li>
-        <li><b>解析链路</b>：改造 MinerU，把多栏、嵌套表、图文混排、公式、扫描件统一为 Markdown 中间态——图像预处理 → 双后端页级路由（电子版走 pipeline、扫描件走 VLM）→ 专项增强（XY-cut 修多栏、表格识别出 HTML、公式回填、图存对象存储）；中间态让解析器可替换。</li>
-        <li><b>兜底与口径</b>：队列分批控并发，失败入待办表告警、按类型降级（换后端 / 转 OCR / 人工），可重跑可续跑；定义分块边界与元数据（来源 / 文号 / 章节路径 / 页码 / 有效期 / 密级）与三项度量（解析成功率、检索命中率、转人工率）。</li>
-        <li><b>结果</b>：6 个候选底座收敛为 1 套「智能层 + 业务层」分工方案与 API 边界；5 类复杂版式统一为一种 Markdown 中间态；解析失败不静默丢文档。</li>
+        <li><b>定位与底座选型</b>：公司级独立产品线，输出智能客服、知识检索、政策解读（含电力垂直版）；主导底座选型，Dify 插件化集成管智能层（智能体编排 / RAG 管道 / Prompt 管理），自研中台管门禁与总线（统一身份 / 细粒度鉴权 / 工具网关 / 审计留痕 / token 计量），否决「全交 Dify」与「全自研」两个极端。</li>
+        <li><b>解析链路与入库口径</b>：MinerU 源码改造提升解析效率与速度；RAG 全流程（多格式解析 → 分块与元数据 → 向量化入库 → 混合检索 → 重排 → 检索结果溯源），向量库 + vLLM / Ollama 推理；解析失败不静默丢文档，支持重跑与续跑。</li>
+        <li><b>结果</b>：6 个候选底座收敛为 1 套「智能层 + 业务层」分工方案；5 类复杂版式统一为一种中间态，解析器可替换；三类应用完成底座选型与数据链路交付。</li>
       </ul>
     </div>
 
@@ -431,7 +440,7 @@ table th{width:82px;font-weight:700;color:var(--brand);background:#fafcfd;white-
     <h2><span class="no">08</span>教育背景与证书</h2>
     <div class="edu">
       <div><b>郑州大学</b>　软件工程 · 本科（统招 / 211 / 双一流）</div>
-      <div style="color:#6b7a88;font-size:12px;">2009.09 - 2013.07　｜　PMP 项目管理认证 · 英语 CET4</div>
+      <div style="color:#6b7a88;font-size:12px;">2009.09 - 2013.07　｜　PMP 项目管理认证</div>
     </div>
   </section>
 
