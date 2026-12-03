@@ -76,26 +76,29 @@ SELECT user_id,
 FROM orders GROUP BY user_id;
 ```
 
-### 4. 窗口函数（MySQL 8+；老版本问一句"怎么不用窗口函数写"）
+### 4. 排名 / TopN / 环比（经典子查询版，兼容 MySQL 5.x）
 
 ```sql
--- 分组排名
-SELECT name, salary,
-       DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
-FROM emp;
+-- 分组排名：数出"比自己大的行数"，+1 即名次（并列同名次）
+SELECT e1.id, e1.name, e1.salary,
+       (SELECT COUNT(*) FROM emp e2
+        WHERE e2.dept_id = e1.dept_id AND e2.salary > e1.salary) + 1 AS rnk
+FROM emp e1;
 
--- 相邻行对比（环比 / 同比）
-SELECT month, amount,
-       LAG(amount) OVER (ORDER BY month)  AS prev_month
-FROM monthly_sales;
+-- 分组取 TopN：子查询先筛出"每组前几名"，再取明细
+SELECT * FROM emp e
+WHERE (SELECT COUNT(*) FROM emp e2
+       WHERE e2.dept_id = e.dept_id AND e2.salary > e.salary) < 3
+ORDER BY dept_id, salary DESC;
 
--- 分组取 TopN：先开窗再过滤
-WITH ranked AS (
-  SELECT *, ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rn
-  FROM emp
-)
-SELECT * FROM ranked WHERE rn <= 3;
+-- 环比（自连接：拿"上一行"）
+SELECT b.month, b.amount, p.amount AS prev_month
+FROM monthly_sales b
+LEFT JOIN monthly_sales p
+       ON p.month = DATE_SUB(b.month, INTERVAL 1 MONTH);
 ```
+
+> 库是 MySQL 8+ 时可用 `ROW_NUMBER()/DENSE_RANK()` 更简洁，但笔试写经典版最稳——**不知道笔试环境版本时，经典子查询永远不会错**。
 
 ### 5. 去重两种含义（别混）
 
@@ -127,13 +130,14 @@ FROM orders;
 ### 题 1 · 每部门工资第二高
 
 ```sql
-SELECT dept_id, salary FROM (
-  SELECT dept_id, salary,
-         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rn
-  FROM employee
-) t WHERE rn = 2;
--- 追问：并列第二怎么算？DENSE_RANK 并列同名次；RANK 会跳过 3。
--- 老版本无窗口函数：GROUP BY dept_id 取 MAX(salary) 再排除更高者。
+SELECT dept_id, MAX(salary) AS second_salary
+FROM employee e1
+WHERE salary < (SELECT MAX(salary) FROM employee e2
+                WHERE e2.dept_id = e1.dept_id)
+GROUP BY dept_id;
+-- 原理：排除"本部门最高工资"后，剩下的最大值就是第二高
+-- 追问：并列第二怎么算？MAX 天然去重并列；若要并列都返回，
+--       把 MAX 改成"排除所有比它大的"——直接用子查询排除 e2.salary > e1.salary 的所有行
 ```
 
 **表 `login_log(user_id, login_date)`**
@@ -141,17 +145,14 @@ SELECT dept_id, salary FROM (
 ### 题 2 · 连续登录 ≥3 天的用户（经典高难题）
 
 ```sql
-SELECT user_id, MIN(login_date) AS start_day, COUNT(*) AS days
-FROM (
-  SELECT user_id, login_date,
-         DATE_SUB(login_date,
-                  INTERVAL ROW_NUMBER() OVER (PARTITION BY user_id
-                                              ORDER BY login_date) DAY) AS grp
-  FROM login_log
-) t
-GROUP BY user_id, grp
-HAVING COUNT(*) >= 3;
--- 原理：日期减行号，连续日期会被减成同一天（同一 grp），断档则 grp 变。
+SELECT DISTINCT a.user_id
+FROM login_log a
+JOIN login_log b ON b.user_id = a.user_id
+                AND b.login_date = DATE_ADD(a.login_date, INTERVAL 1 DAY)
+JOIN login_log c ON c.user_id = a.user_id
+                AND c.login_date = DATE_ADD(a.login_date, INTERVAL 2 DAY);
+-- 原理：a、b、c 三行日期连续 = 存在连续 3 天；DISTINCT 去重
+-- 追问：要输出"连续段起止日 + 天数"？→ 自连接配 MIN/MAX 分组；或 MySQL 8+ 用日期减 ROW_NUMBER() 分组法
 ```
 
 ### 题 3 · 次日留存率
