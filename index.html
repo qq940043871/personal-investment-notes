@@ -2219,7 +2219,7 @@
 
     <div class="sidebar-nav-item" data-page="page-review" onclick="switchTab('page-review')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a2 2 0 0 1 2 2v0h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1v0a2 2 0 0 1 2-2z"/><polyline points="9 13 11 15 15 10"/></svg>
-      <span>面试复盘</span>
+      <span>简历</span>
     </div>
 
     <div class="sidebar-section-label">资料</div>
@@ -2314,7 +2314,7 @@
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span class="hero-stat-num" id="heroTotal">70</span>
+              <span class="hero-stat-num" id="heroTotal">81</span>
               <span class="hero-stat-label">备战资料</span>
             </div>
             <div class="hero-stat">
@@ -2561,13 +2561,13 @@
       </div>
     </section>
 
-    <!-- ========== 页面：面试复盘（源自 00-面试计划/00-AI面试复盘，实时读取最新 md） ========== -->
+    <!-- ========== 页面：面试复盘（简历分组：个人简历 / AI面试复盘 / 面试准备） ========== -->
     <section class="page" id="page-review">
 
       <div class="plan-hero">
         <div>
-          <div class="plan-hero-title">面试复盘 · 实时查看</div>
-          <div class="plan-hero-desc">一问一文件 · 点开即读 · 每次打开实时拉取最新 md，改完刷新就是最新版</div>
+          <div class="plan-hero-title">简历 · 面试三块</div>
+          <div class="plan-hero-desc">个人简历 / AI面试复盘 / 面试准备 —— 一问一文件 · 点开即读 · 每次打开实时拉取最新 md</div>
         </div>
         <div class="plan-hero-side">
           <div class="plan-hero-num" id="reviewCount">0</div>
@@ -2576,7 +2576,13 @@
       </div>
 
       <div class="section-header" style="margin-top:0">
-        <div class="section-title"><span class="section-title-bar"></span>复盘清单</div>
+        <div class="section-title"><span class="section-title-bar"></span>个人简历</div>
+        <span class="setting-value" id="resumeCount">-- 份</span>
+      </div>
+      <div class="bank-grid" id="resumeGrid"><!-- 由 JS 渲染 --></div>
+
+      <div class="section-header">
+        <div class="section-title"><span class="section-title-bar"></span>AI 面试复盘</div>
         <div class="section-more tap" onclick="openFriendly('00-面试计划/00-AI面试复盘/16-团队管理与技术管理·五题复盘.md')">
           最新一份
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -2585,9 +2591,9 @@
       <div id="reviewList"><!-- 由 JS 渲染 --></div>
 
       <div class="section-header">
-        <div class="section-title"><span class="section-title-bar"></span>复盘方法 · 收口</div>
+        <div class="section-title"><span class="section-title-bar"></span>面试准备</div>
       </div>
-      <div class="bank-grid" id="reviewToolGrid"><!-- 由 JS 渲染 --></div>
+      <div class="bank-grid" id="prepGrid"><!-- 由 JS 渲染 --></div>
 
     </section>
 
@@ -2693,7 +2699,7 @@
       </div>
     </section>
 
-    <!-- ========== 页面：AI 智能体（02-AI智能体/03-业务设计） ========== -->
+    <!-- ========== 页面：AI 智能体（02-AI智能体） ========== -->
     <section class="page" id="page-ai-agent">
 
       <div class="section-header" style="margin-top:0">
@@ -2785,7 +2791,7 @@
 
       <div class="section-header" style="margin-top:0">
         <div class="section-title"><span class="section-title-bar"></span>五类客户 · 五种运营模式</div>
-        <div class="section-more tap" onclick="openFriendly('02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md')">
+        <div class="section-more tap" onclick="openFriendly('02-现货贸易/01-业务/04-五种运营模式.md')">
           深度复盘手册
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
@@ -2834,7 +2840,7 @@
 
       <div class="achievement-grid">
         <div class="achievement-item">
-          <div class="achievement-num" id="meTotal">70</div>
+          <div class="achievement-num" id="meTotal">81</div>
           <div class="achievement-label">资料总数</div>
         </div>
         <div class="achievement-item">
@@ -3016,9 +3022,9 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
     <span>计划</span>
   </button>
-  <button class="tabbar-item tap" data-page="page-review" aria-label="面试复盘" onclick="switchTab('page-review')">
+  <button class="tabbar-item tap" data-page="page-review" aria-label="简历" onclick="switchTab('page-review')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a2 2 0 0 1 2 2v0h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1v0a2 2 0 0 1 2-2z"/><polyline points="9 13 11 15 15 10"/></svg>
-    <span>复盘</span>
+    <span>简历</span>
   </button>
   <button class="tabbar-item tap" data-page="page-bank" aria-label="真题" onclick="switchTab('page-bank')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -3059,7 +3065,7 @@
     </div>
     <div class="menu-item" data-page="page-review" onclick="menuGo('page-review')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a2 2 0 0 1 2 2v0h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1v0a2 2 0 0 1 2-2z"/><polyline points="9 13 11 15 15 10"/></svg>
-      <span>面试复盘</span>
+      <span>简历</span>
     </div>
     <div class="menu-item" data-page="page-bank" onclick="menuGo('page-bank')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -3095,8 +3101,14 @@
       <span>我的</span>
     </div>
 
-    <div class="menu-group-label">面试复盘 · 直达</div>
+    <div class="menu-group-label">简历 · 个人简历</div>
+    <div id="menuResumeDocs"><!-- 由 JS 渲染 --></div>
+
+    <div class="menu-group-label">简历 · AI 面试复盘</div>
     <div id="menuReviewDocs"><!-- 由 JS 渲染 --></div>
+
+    <div class="menu-group-label">简历 · 面试准备</div>
+    <div id="menuPrepDocs"><!-- 由 JS 渲染 --></div>
   </div>
 </aside>
 
@@ -3306,42 +3318,42 @@ var WorkbenchDB = (function () {
 var BANK_CATEGORIES = [
   { key: 'java', title: 'Java 面试题', desc: 'JVM/并发/集合/Spring', count: 2, icon: 'code', color: 'cyan',
     files: [
-      { name: '01-Java面试题深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/01-Java面试题深度整理.md' },
-      { name: '02-Java深度八股文.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/02-Java深度八股文.md' }
+      { name: '01-Java面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/01-Java面试题深度整理.md' },
+      { name: '02-Java深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/02-Java深度八股文.md' }
     ]
   },
   { key: 'mysql', title: 'MySQL 面试题', desc: '索引/事务/锁/优化', count: 3, icon: 'database', color: 'purple',
     files: [
-      { name: '03-MySQL面试题深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/03-MySQL面试题深度整理.md' },
-      { name: '04-MySQL八股文追问链.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/04-MySQL八股文追问链.md' },
-      { name: '15-MySQL又矮又胖-索引结构与复杂查询执行全景.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/15-MySQL又矮又胖-索引结构与复杂查询执行全景.md' }
+      { name: '03-MySQL面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/03-MySQL面试题深度整理.md' },
+      { name: '04-MySQL八股文追问链', type: 'md', path: '03-技术真题/01-八股文与深度整理/04-MySQL八股文追问链.md' },
+      { name: '15-MySQL又矮又胖-索引结构与复杂查询执行全景', type: 'md', path: '03-技术真题/01-八股文与深度整理/15-MySQL又矮又胖-索引结构与复杂查询执行全景.md' }
     ]
   },
   { key: 'redis', title: 'Redis 面试题', desc: '数据结构/缓存/持久化', count: 2, icon: 'zap', color: 'warm',
     files: [
-      { name: '05-Redis面试题深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/05-Redis面试题深度整理.md' },
-      { name: '06-Redis八股文追问链.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/06-Redis八股文追问链.md' }
+      { name: '05-Redis面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/05-Redis面试题深度整理.md' },
+      { name: '06-Redis八股文追问链', type: 'md', path: '03-技术真题/01-八股文与深度整理/06-Redis八股文追问链.md' }
     ]
   },
   { key: 'nginx', title: 'Nginx 面试题', desc: '反向代理/负载均衡', count: 2, icon: 'server', color: 'green',
     files: [
-      { name: '07-Nginx面试题深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/07-Nginx面试题深度整理.md' },
-      { name: '08-Nginx深度八股文.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/08-Nginx深度八股文.md' }
+      { name: '07-Nginx面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/07-Nginx面试题深度整理.md' },
+      { name: '08-Nginx深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/08-Nginx深度八股文.md' }
     ]
   },
   { key: 'linux', title: 'Linux 面试题', desc: '命令/运维/性能调优', count: 1, icon: 'terminal', color: 'orange',
     files: [
-      { name: '10-Linux面试题深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/10-Linux面试题深度整理.md' }
+      { name: '10-Linux面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/10-Linux面试题深度整理.md' }
     ]
   },
   { key: 'middleware', title: '中间件 & 网络', desc: 'Kafka/Tomcat/网络/Canal/五大中间件原理', count: 6, icon: 'layers', color: 'pink',
     files: [
-      { name: '09-KafkaZookeeper深度八股文.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/09-KafkaZookeeper深度八股文.md' },
-      { name: '11-Tomcat面试题深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/11-Tomcat面试题深度整理.md' },
-      { name: '12-网络连接类型面试题深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/12-网络连接类型面试题深度整理.md' },
-      { name: '13-网络连接类型八股文.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/13-网络连接类型八股文.md' },
-      { name: '14-Canal弱项深度整理.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/14-Canal弱项深度整理.md' },
-      { name: '16-五大中间件数据结构与算法全景.md', type: 'md', path: '03-技术真题/01-八股文与深度整理/16-五大中间件数据结构与算法全景.md' }
+      { name: '09-KafkaZookeeper深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/09-KafkaZookeeper深度八股文.md' },
+      { name: '11-Tomcat面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/11-Tomcat面试题深度整理.md' },
+      { name: '12-网络连接类型面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/12-网络连接类型面试题深度整理.md' },
+      { name: '13-网络连接类型八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/13-网络连接类型八股文.md' },
+      { name: '14-Canal弱项深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/14-Canal弱项深度整理.md' },
+      { name: '16-五大中间件数据结构与算法全景', type: 'md', path: '03-技术真题/01-八股文与深度整理/16-五大中间件数据结构与算法全景.md' }
     ]
   }
 ];
@@ -3350,28 +3362,28 @@ var BANK_CATEGORIES = [
 var FACE_EXP_CATEGORIES = [];
 
 /* ===== 案例 · 场景页数据（五类客户 / 十个业务场景 / 资料清单） ===== */
-/* 客户顺序 = 面试出场顺序（源自 02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md） */
+/* 客户顺序 = 面试出场顺序（源自 02-现货贸易/01-业务/04-五种运营模式.md） */
 var CASE_CLIENTS = [
   { key: 'hn', title: '河南能源大宗商品交易平台', mode: '集团产业电商 · 产销一体', icon: 'trending-up', color: 'warm',
     desc: '累计 1.1 亿吨 / 673 亿，溢价增收累计 8 亿；采购周期 20 天→7 天、电子签约 5 分钟。全国最大 1,4-丁二醇集销平台。',
     tags: [{ t: '我方承建', cls: 'own' }, { t: '出场 #1', cls: 'hot' }, { t: '8 亿溢价' }],
-    path: '02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md' },
+    path: '02-现货贸易/01-业务/04-五种运营模式.md' },
   { key: 'lk', title: '中国-东盟林业资源全要素交易平台', mode: '国有要素交易场所 · 广西林控', icon: 'briefcase', color: 'orange',
     desc: '2022.12 上线、8+ 类交易品种；中林国控活立木 19 标的、成交 11 个 / 2385 万；单标的 170 万→201 万（32 轮 / 溢价 18.2%）。',
     tags: [{ t: '我方承建', cls: 'own' }, { t: '出场 #2', cls: 'hot' }, { t: '非标要素' }],
-    path: '02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md' },
+    path: '02-现货贸易/01-业务/04-五种运营模式.md' },
   { key: 'yl', title: '广西晔龙国际贸易', mode: '贸易商期现结合 · 民营', icon: 'layers', color: 'purple',
     desc: '进口菜粕全国第一、份额 >15%；年贸易量从 3–5 万吨做到 50 万吨、3000 家下游；2012 年起套保，郑商所产融基地。',
     tags: [{ t: '出场 #3', cls: 'hot' }, { t: '期现套保' }, { t: '一口价→基差' }],
-    path: '02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md' },
+    path: '02-现货贸易/01-业务/04-五种运营模式.md' },
   { key: 'xi', title: '陕西煤炭交易中心', mode: '区域公共交易中心 · 国企', icon: 'layout', color: 'cyan',
     desc: '6.01 亿吨 / 2846 亿、1.2 万家客户；央行互联网支付 + 跨境人民币双牌照，累计支付 2350 亿；203 家承运商 / 19.98 万运单。',
     tags: [{ t: '出场 #4' }, { t: '五级火箭' }, { t: '支付牌照' }],
-    path: '02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md' },
+    path: '02-现货贸易/01-业务/04-五种运营模式.md' },
   { key: 'qz', title: '清镇「富矿精开 · 清铝集采」', mode: '政府主导区域资源平台', icon: 'target', color: 'green',
     desc: '铝土矿 3.9 亿吨（占全省 34%）；64 家企业、100 万吨 / 近 20 亿；代采 4.03 亿省 80 万、140 台车 GPS 在管。',
     tags: [{ t: '出场 #5' }, { t: '政府监管' }, { t: '代采金融' }],
-    path: '02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md' }
+    path: '02-现货贸易/01-业务/04-五种运营模式.md' }
 ];
 
 var CASE_SCENES = [
@@ -3457,7 +3469,7 @@ function updateGreeting() {
 var pageTitles = {
   'page-home': '面试工作台',
   'page-plan': '面试计划',
-  'page-review': '面试复盘',
+  'page-review': '简历',
   'page-spot': '现货贸易',
   'page-spot-line': '现货经验线',
   'page-ai-agent': 'AI 智能体',
@@ -3571,8 +3583,8 @@ function countFiles(categories) {
   return n;
 }
 
-// 备战资料总数 = 02-现货贸易 全部文件（47：37 md + 9 html + 1 sh）+ 00-面试计划（23 md）= 70
-var TOTAL_PREP_FILES = 70;
+// 备战资料总数 = 02-现货贸易 全部文件（55：44 md + 10 html + 1 sh）+ 00-面试计划（25 md）= 81
+var TOTAL_PREP_FILES = 81;
 
 // 打开任意路径的本地资料（md 走内置阅读器）
 function openFile(path) {
@@ -3722,122 +3734,131 @@ function closeFilePicker() {
 
 /* ===== 现货贸易页数据 ===== */
 var SPOT_CORE = [
-  { title: 'B2B 项目底稿 · 七栏', desc: '业务背景 / 个人职责 / 主链路与失败链路 / 选型对照 / 难点与故障 / 指标口径 / 边界',
+  { title: '02-项目叙事-B2B', desc: '业务背景 / 个人职责 / 主链路与失败链路 / 选型对照 / 难点与故障 / 指标口径 / 边界',
     icon: 'layers', color: 'cyan', badge: '主线', path: '00-面试计划/02-项目叙事-B2B.md' },
-  { title: '业务痛点与系统解决方案', desc: '26 痛点 → 系统模块/机制 + 编号对照表（权威口径）',
-    icon: 'target', color: 'green', badge: '业务', path: '02-现货贸易/01-业务/17-业务痛点与系统解决方案-架构详解.md' },
-  { title: '合同中心与交收结算引擎', desc: '合同容器 / 履约编排 / 结算引擎 + 7 段管道与款货票三轨',
+  { title: '05-业务痛点与系统解决方案', desc: '26 痛点 → 系统模块/机制 + 编号对照表（权威口径）',
+    icon: 'target', color: 'green', badge: '业务', path: '02-现货贸易/01-业务/05-业务痛点与系统解决方案.md' },
+  { title: '03-合同中心处理逻辑与交收结算引擎', desc: '合同容器 / 履约编排 / 结算引擎 + 7 段管道与款货票三轨',
     icon: 'layout', color: 'purple', badge: '架构', path: '02-现货贸易/02-技术/01-总览/03-合同中心处理逻辑与交收结算引擎.md' },
-  { title: '技术选型决策手册', desc: '9 项关键选型：网关/MQ/分布式事务/C 引擎/多租户/缓存/前端/AI 平台/视频网关，候选对比 + 决策理由 + 代价 + 追问预案',
+  { title: '04-技术选型决策手册', desc: '9 项关键选型：网关/MQ/分布式事务/C 引擎/多租户/缓存/前端/AI 平台/视频网关，候选对比 + 决策理由 + 代价 + 追问预案',
     icon: 'layers', color: 'cyan', badge: '选型', path: '02-现货贸易/02-技术/01-总览/04-技术选型决策手册.md' },
-  { title: 'Java 高级开发实战手册', desc: '10 个实战主题：Spring 工程 / 并发 / JVM 调优排查 / MySQL / Redis / Kafka / 接口性能 / outbox / 代码质量，做法 + 踩坑 + 排查实录',
+  { title: '05-Java高级开发实战手册', desc: '10 个实战主题：Spring 工程 / 并发 / JVM 调优排查 / MySQL / Redis / Kafka / 接口性能 / outbox / 代码质量，做法 + 踩坑 + 排查实录',
     icon: 'code', color: 'green', badge: '落地', path: '02-现货贸易/02-技术/01-总览/05-Java高级开发实战手册.md' },
-  { title: '一致性与异构 · 追问底稿', desc: '送达 / 补偿 / 内存 / 互译四类选型 + 三套追问链 + 口径数字',
+  { title: '06-一致性与异构', desc: '送达 / 补偿 / 内存 / 互译四类选型 + 三套追问链 + 口径数字',
     icon: 'database', color: 'warm', badge: '主线', path: '00-面试计划/06-一致性与异构.md' },
-  { title: '问题清单 · 待复习与复盘', desc: 'P0 / P1 / P2 清单 + 每日验收 + 复盘五列（活清单）',
+  { title: '09-待复习与复盘', desc: 'P0 / P1 / P2 清单 + 每日验收 + 复盘五列（活清单）',
     icon: 'target', color: 'pink', badge: '主线', path: '00-面试计划/09-待复习与复盘.md' }
 ];
 
 /* ===== 技术管理页数据（04-技术管理/） ===== */
 var MGMT_CORE = [
-  { title: '技术管理全景框架', desc: '唯一入口：总纲 / 元模型（规范→模板→工具→门禁）/ 全景树 / 90 秒速答 / 五张牌 / 导航',
+  { title: '00-技术管理全景框架', desc: '唯一入口：总纲 / 元模型（规范→模板→工具→门禁）/ 全景树 / 90 秒速答 / 五张牌 / 导航',
     icon: 'layers', color: 'cyan', badge: '入口', path: '04-技术管理/00-技术管理全景框架.md' },
-  { title: '技术管理（管"事"）', desc: '产品四难点 / 十一项整改 / 规范四步 / 技术债三分法 / 代码质量六道关 / 故障六步 SOP / AI 推行',
+  { title: '01-技术管理', desc: '产品四难点 / 十一项整改 / 规范四步 / 技术债三分法 / 代码质量六道关 / 故障六步 SOP / AI 推行',
     icon: 'tool', color: 'purple', badge: '技术', path: '04-技术管理/01-技术管理.md' },
-  { title: '流程管理（管"过程"）', desc: '六道评审闸门 / 需求评审挑战 / 四态看板 / 年度规划 / CI/CD 方案 / 故障五步闭环',
+  { title: '02-流程管理', desc: '六道评审闸门 / 需求评审挑战 / 四态看板 / 年度规划 / CI/CD 方案 / 故障五步闭环',
     icon: 'server', color: 'green', badge: '流程', path: '04-技术管理/02-流程管理.md' },
-  { title: '团队管理（管"人"）', desc: '组织站位 / 培养体系 / 绩效与激励 / 冲突 / 转岗 / 退出 / 转正 / 人才备份',
+  { title: '03-团队管理', desc: '组织站位 / 培养体系 / 绩效与激励 / 冲突 / 转岗 / 退出 / 转正 / 人才备份',
     icon: 'users', color: 'warm', badge: '团队', path: '04-技术管理/03-团队管理.md' },
-  { title: '替代岗招聘与面试评估', desc: '1:1 替换岗位执行件：JD / 题库 / 评分表 / 90 天验收',
-    icon: 'users', color: 'warm', badge: '招聘', path: '04-技术管理/05-替代岗招聘与面试评估.md' },
-  { title: '团队管理与技术管理 · 五题复盘', desc: '管理类面试实战复盘：三病根 + 五题改写话术 + 协同三机制 / 资产四层（源自 00-面试计划/00-AI面试复盘/16）',
+  { title: '05-替代岗招聘', desc: '1:1 替换岗位执行件：JD / 题库 / 评分表 / 90 天验收',
+    icon: 'users', color: 'warm', badge: '招聘', path: '04-技术管理/05-替代岗招聘.md' },
+  { title: '16-团队管理与技术管理·五题复盘', desc: '管理类面试实战复盘：三病根 + 五题改写话术 + 协同三机制 / 资产四层（源自 00-面试计划/00-AI面试复盘/16）',
     icon: 'target', color: 'warm', badge: '复盘', path: '00-面试计划/00-AI面试复盘/16-团队管理与技术管理·五题复盘.md' },
-  { title: '技术整改十一项与落地', desc: '背景问题 → 方案 → 效果：把「每次定制改代码」变成「配置与契约」（含目录导航）',
+  { title: '01-技术整改十一项与落地', desc: '背景问题 → 方案 → 效果：把「每次定制改代码」变成「配置与契约」（含目录导航）',
     icon: 'tool', color: 'purple', badge: '整改', path: '02-现货贸易/02-技术/01-总览/01-技术整改十一项与落地.md' }
 ];
 
 var SPOT_GROUPS = [
   { title: '业务与客户（01-业务）', icon: 'briefcase', files: [
     { name: '平台定位与价值总纲', type: 'md', path: '02-现货贸易/01-业务/01-平台定位与价值总纲.md' },
-    { name: '业务全链路场景手册', type: 'md', path: '02-现货贸易/01-业务/02-业务全链路场景手册.md' },
-    { name: '业务痛点与系统解决方案', type: 'md', path: '02-现货贸易/01-业务/17-业务痛点与系统解决方案-架构详解.md' },
-    { name: '微服务清单与九大业务域', type: 'md', path: '02-现货贸易/01-业务/18-微服务清单与九大业务域.md' },
-    { name: '客户案例与行业对标手册', type: 'md', path: '02-现货贸易/01-业务/06-客户案例与行业对标手册.md' },
-    { name: '客户深度复盘与面试亮点', type: 'md', path: '02-现货贸易/01-业务/13-客户深度复盘与面试亮点.md' }
+    { name: '02-业务全链路场景手册', type: 'md', path: '02-现货贸易/01-业务/02-业务全链路场景手册.md' },
+    { name: '05-业务痛点与系统解决方案', type: 'md', path: '02-现货贸易/01-业务/05-业务痛点与系统解决方案.md' },
+    { name: '06-微服务清单与九大业务域', type: 'md', path: '02-现货贸易/01-业务/06-微服务清单与九大业务域.md' },
+    { name: '03-客户真实场景手册', type: 'md', path: '02-现货贸易/01-业务/03-客户真实场景手册.md' },
+    { name: '04-五种运营模式', type: 'md', path: '02-现货贸易/01-业务/04-五种运营模式.md' }
   ] },
   { title: '总览（02-技术/01-总览）', icon: 'layers', files: [
     { name: '名词解释与术语速查', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-名词解释与术语速查.md' },
-    { name: 'Saga 编排器详细介绍', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-Saga编排器详细介绍.md' },
-    { name: '在线客服系统设计', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-在线客服系统-设计文档.md' },
-    { name: '平台化治理与多租户架构', type: 'md', path: '02-现货贸易/02-技术/01-总览/02-平台化治理与多租户架构手册.md' },
-    { name: '合同中心处理逻辑与交收结算引擎', type: 'md', path: '02-现货贸易/02-技术/01-总览/03-合同中心处理逻辑与交收结算引擎.md' },
-    { name: '技术选型决策手册（9 项选型）', type: 'md', path: '02-现货贸易/02-技术/01-总览/04-技术选型决策手册.md' },
-    { name: 'Java 高级开发实战手册（10 主题）', type: 'md', path: '02-现货贸易/02-技术/01-总览/05-Java高级开发实战手册.md' },
-    { name: '管道图 · 合同交收主链路', type: 'html', path: '02-现货贸易/02-技术/01-总览/03-图-合同交收主链路管道图.html' },
-    { name: '技术整改十一项与落地', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-技术整改十一项与落地.md' }
+    { name: '01-Saga编排器详细介绍', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-Saga编排器详细介绍.md' },
+    { name: '01-在线客服系统-设计文档', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-在线客服系统-设计文档.md' },
+    { name: '02-平台化治理与多租户架构手册', type: 'md', path: '02-现货贸易/02-技术/01-总览/02-平台化治理与多租户架构手册.md' },
+    { name: '03-合同中心处理逻辑与交收结算引擎', type: 'md', path: '02-现货贸易/02-技术/01-总览/03-合同中心处理逻辑与交收结算引擎.md' },
+    { name: '04-技术选型决策手册', type: 'md', path: '02-现货贸易/02-技术/01-总览/04-技术选型决策手册.md' },
+    { name: '05-Java高级开发实战手册', type: 'md', path: '02-现货贸易/02-技术/01-总览/05-Java高级开发实战手册.md' },
+    { name: '03-图-合同交收主链路管道图', type: 'html', path: '02-现货贸易/02-技术/01-总览/03-图-合同交收主链路管道图.html' },
+    { name: '01-技术整改十一项与落地', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-技术整改十一项与落地.md' }
   ] },
   { title: '网关（02-技术/03-网关）', icon: 'server', files: [
     { name: 'midservice 网关职责与治理', type: 'md', path: '02-现货贸易/02-技术/03-网关/01-midservice网关职责与治理设计.md' },
-    { name: '视频监控平台 · 设计文档', type: 'md', path: '02-现货贸易/02-技术/03-网关/02-视频网关-设计文档.md' }
+    { name: '02-视频网关-设计文档', type: 'md', path: '02-现货贸易/02-技术/03-网关/02-视频网关-设计文档.md' }
   ] },
   { title: '网关容量（midservice）', icon: 'server', files: [
     { name: '容量攻坚全案（5 万 QPS / 1000 TPS）', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/01-5万QPS与1000TPS-容量攻坚全案.md' },
-    { name: '全链路容量压测计划', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/02-全链路容量压测计划.md' },
-    { name: '读接口缓存判断方法', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/04-读接口缓存判断方法.md' },
-    { name: '连接池配置流程图', type: 'html', path: '02-现货贸易/02-技术/03-网关/midservice/05-图-连接池配置流程图.html' },
-    { name: '慢查询 / 慢服务故障传导分析', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/07-慢查询慢服务故障传导分析.md' },
-    { name: '安全防护与熔断限流汇总', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/10-安全防护与熔断限流汇总.md' },
-    { name: 'HandlerController 网关功能详解', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/09-HandlerController-网关功能详解.md' }
+    { name: '02-全链路容量压测计划', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/02-全链路容量压测计划.md' },
+    { name: '04-读接口缓存判断方法', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/04-读接口缓存判断方法.md' },
+    { name: '05-图-连接池配置流程图', type: 'html', path: '02-现货贸易/02-技术/03-网关/midservice/05-图-连接池配置流程图.html' },
+    { name: '07-慢查询慢服务故障传导分析', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/07-慢查询慢服务故障传导分析.md' },
+    { name: '10-安全防护与熔断限流汇总', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/10-安全防护与熔断限流汇总.md' },
+    { name: '09-HandlerController-网关功能详解', type: 'md', path: '02-现货贸易/02-技术/03-网关/midservice/09-HandlerController-网关功能详解.md' }
   ] },
   { title: '一致性与异构（02-技术/04）', icon: 'database', files: [
     { name: '竞价状态不一致 · 解决方案', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.md' },
-    { name: '机制图 · 竞价推送三合一', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.html' },
-    { name: '竞价状态不一致 · 现象分析（WebSocket 改造）', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题现象分析.md' },
-    { name: 'Java 服务跨系统调用一致性方案', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.md' },
-    { name: '机制图 · 一致性三合一（时序 / 状态机 / 双通道）', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.html' },
-    { name: 'C 核心单线程内存一致性设计', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.md' },
-    { name: '机制图 · C 核心热备一致性（组件依赖）', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.html' },
-    { name: '机制图 · ZK + Kafka ↔ C 核心热备', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心热备实现原理图-设计中.html' }
+    { name: '02-竞价状态不一致问题解决方案', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题解决方案.html' },
+    { name: '02-竞价状态不一致问题现象分析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/02-竞价状态不一致问题现象分析.md' },
+    { name: '03-Java服务跨系统调用一致性方案', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.md' },
+    { name: '03-Java服务跨系统调用一致性方案', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/03-Java服务跨系统调用一致性方案.html' },
+    { name: '04-C核心单线程内存一致性设计', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.md' },
+    { name: '04-C核心单线程内存一致性设计', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心单线程内存一致性设计.html' },
+    { name: '04-C核心热备实现原理图-设计中', type: 'html', path: '02-现货贸易/02-技术/04-异构与一致性/04-C核心热备实现原理图-设计中.html' }
   ] },
   { title: 'DS 数据中心（dataShare）', icon: 'database', files: [
     { name: '分布式服务能力与瓶颈分析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/02-dataShare-分布式服务能力与瓶颈分析.md' },
-    { name: 'SDK 网关能力解析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/03-dataShare-SDK网关能力解析.md' }
+    { name: '03-dataShare-SDK网关能力解析', type: 'md', path: '02-现货贸易/02-技术/04-异构与一致性/dataShare/03-dataShare-SDK网关能力解析.md' }
   ] },
   { title: '生产问题排查（03-问题排查）', icon: 'server', files: [
     { name: 'Java 排障主手册', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/14-Java架构师实战排障手册.md' },
-    { name: '异构架构策略与真实系统叙事手册', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/02A-异构架构策略与真实系统叙事手册.md' },
-    { name: '网关扩容打穿 DB · 性能规范', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/11-网关扩容打穿DB-性能开发规范.md' },
-    { name: 'Tomcat 接口超时排查速查表', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/12-Tomcat接口超时排查速查表.md' },
-    { name: 'Cookie 认证失败 5Why', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/06-Cookie认证失败-5Why根因分析.md' },
-    { name: '登录态三存储不一致（假登录）', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/13-登录态三存储不一致-前端误判已登录-排查与治理.md' },
-    { name: '竞价页面突然变慢', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/09-竞价页面突然变慢-排查实录.md' },
-    { name: '进程消失 · 叙事 A（137 OOM 被杀）', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/15-进程凭空消失-SIGKILL与OOM排查步骤.md' },
-    { name: '进程消失 · 叙事 B（native 崩溃 134/139）', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/10-下载PDF致JVM进程消失-排查实录.md' },
-    { name: 'Kafka 重复投递 · 短信/站内信双发', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/16-Kafka重复投递导致短信站内信重复-排查与治理.md' }
+    { name: '02A-异构架构策略与真实系统叙事手册', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/02A-异构架构策略与真实系统叙事手册.md' },
+    { name: '11-网关扩容打穿DB-性能开发规范', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/11-网关扩容打穿DB-性能开发规范.md' },
+    { name: '12-Tomcat接口超时排查速查表', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/12-Tomcat接口超时排查速查表.md' },
+    { name: '06-Cookie认证失败-5Why根因分析', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/06-Cookie认证失败-5Why根因分析.md' },
+    { name: '13-登录态三存储不一致-前端误判已登录-排查与治理', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/13-登录态三存储不一致-前端误判已登录-排查与治理.md' },
+    { name: '09-竞价页面突然变慢-排查实录', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/09-竞价页面突然变慢-排查实录.md' },
+    { name: '15-进程凭空消失-SIGKILL与OOM排查步骤', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/15-进程凭空消失-SIGKILL与OOM排查步骤.md' },
+    { name: '10-下载PDF致JVM进程消失-排查实录', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/10-下载PDF致JVM进程消失-排查实录.md' },
+    { name: '16-Kafka重复投递导致短信站内信重复-排查与治理', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/16-Kafka重复投递导致短信站内信重复-排查与治理.md' },
+    { name: '17-写接口缺唯一流水号校验-仓单重复释放隐患（待解决）', type: 'md', path: '02-现货贸易/02-技术/03-问题排查/17-写接口缺唯一流水号校验-仓单重复释放隐患（待解决）.md' }
   ] },
   { title: '已迁出（外部目录）', icon: 'folder', files: [
-    { name: 'DS 数据交换中心 · C–Java 异构协调 → 00-面试计划', type: 'md', path: '00-面试计划/00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md' }
+    { name: 'DS 数据交换中心 · C–Java 异构协调 → 00-面试计划（14 号标准答案）', type: 'md', path: '00-面试计划/00-AI面试复盘/14-C与Java异构与一致性问题-标准答案.md' }
   ] }
 ];
 
 /* ===== AI 智能体页数据 ===== */
 var AI_AGENT_CORE = [
-  { title: 'AI 项目底稿 · 收窄口径', desc: '主动收窄 / 三条物理约束 / RAG 排查树 / Agent 六机制',
+  { title: '03-项目叙事-AI', desc: '主动收窄 / 三条物理约束 / RAG 排查树 / Agent 六机制',
     icon: 'zap', color: 'purple', badge: '主线', path: '00-面试计划/03-项目叙事-AI.md' },
-  { title: 'AI 全域导航', desc: '业务设计层导览 + 平台定位与项目价值口径',
+  { title: '00-导航', desc: '业务设计层导览 + 平台定位与项目价值口径',
     icon: 'search', color: 'cyan', badge: '总览', path: '02-AI智能体/00-导航.md' },
-  { title: '政策解读 Agent · RAG 完整设计', desc: '确定性交给代码、只把"翻译成人话"交给模型（通用底座 + 电力垂直 + 面试问答）',
-    icon: 'layers', color: 'green', badge: '设计', path: '02-AI智能体/03-业务设计/政策解读Agent-RAG完整设计.md' },
-  { title: 'Dify 与自研业务中台 · 选型复盘', desc: '一次选型否决的完整理由：平台能力边界与自研代价',
-    icon: 'target', color: 'warm', badge: '选型', path: '02-AI智能体/03-业务设计/Dify与自研业务中台-技术选型复盘.md' }
+  { title: '03-政策解读Agent-RAG完整设计（Dify+业务中台版本）', desc: '确定性交给代码、只把"翻译成人话"交给模型（电力政策解读 · Dify + 业务中台版）',
+    icon: 'layers', color: 'green', badge: '设计', path: '02-AI智能体/03-政策解读Agent-RAG完整设计（Dify+业务中台版本）.md' },
+  { title: '02-技术原型复盘', desc: '六路底座选型对比 + 插件化开发原则（不修改 Dify 核心代码）',
+    icon: 'target', color: 'warm', badge: '选型', path: '02-AI智能体/02-技术原型复盘.md' },
+  { title: '02-2025年06月技术栈版本基线', desc: '选型期技术栈现场：Dify 1.5.0 / MinerU 2.0.6 / vLLM 0.9.1 / Ollama v0.9.4 / GPUStack 0.6.2',
+    icon: 'clock', color: 'blue', badge: '版本', path: '02-AI智能体/02-2025年06月技术栈版本基线.md' }
 ];
 
 var AI_AGENT_GROUPS = [
-  { title: '03 业务设计 · 定位 / 政策 / 客服 / 选型', icon: 'layers', files: [
-    { name: '平台定位与项目价值（§8.1 三条硬约束）', type: 'md', path: '02-AI智能体/03-业务设计/AI智能体企业级应用平台-定位与项目价值.md' },
-    { name: '政策解读 Agent · RAG 完整设计（通用底座 + 电力垂直 + 面试问答）', type: 'md', path: '02-AI智能体/03-业务设计/政策解读Agent-RAG完整设计.md' },
-    { name: '智能客服 Agent · RAG 完整流程设计', type: 'md', path: '02-AI智能体/03-业务设计/智能客服Agent-RAG完整流程设计.md' },
-    { name: 'Dify 与自研业务中台 · 技术选型复盘', type: 'md', path: '02-AI智能体/03-业务设计/Dify与自研业务中台-技术选型复盘.md' }
+  { title: '01 定位 → 05 改进措施 · 七篇结构化目录', icon: 'layers', files: [
+    { name: '01 定位与项目价值（§8.1 三条硬约束）', type: 'md', path: '02-AI智能体/01-定位与项目价值.md' },
+    { name: '02-技术原型复盘', type: 'md', path: '02-AI智能体/02-技术原型复盘.md' },
+    { name: '02-2025年06月技术栈版本基线', type: 'md', path: '02-AI智能体/02-2025年06月技术栈版本基线.md' },
+    { name: '03-政策解读Agent-RAG完整设计（Dify+业务中台版本）', type: 'md', path: '02-AI智能体/03-政策解读Agent-RAG完整设计（Dify+业务中台版本）.md' },
+    { name: '04-实战问题清单（主要是Dify相关的）', type: 'md', path: '02-AI智能体/04-实战问题清单（主要是Dify相关的）.md' },
+    { name: '04-Dify在2025年6月版本的限制', type: 'md', path: '02-AI智能体/04-Dify在2025年6月版本的限制.md' },
+    { name: '05-针对问题清单的改进措施和知识沉淀', type: 'md', path: '02-AI智能体/05-针对问题清单的改进措施和知识沉淀.md' }
+  ] },
+  { title: 'AgentHarness-实现梳理', icon: 'diagram-project', files: [
+    { name: 'WorkBuddy / CodeBuddy 类 Agent Harness 是怎么实现的', type: 'md', path: '02-AI智能体/AgentHarness-实现梳理.md' }
   ] }
 ];
 
@@ -4097,16 +4118,21 @@ function renderPlanPage() {
   }
 }
 
-/* ===== 面试复盘页数据（源自 00-面试计划/00-AI面试复盘） ===== */
+/* ===== 面试复盘页数据（简历分组：个人简历 / AI面试复盘 / 面试准备） ===== */
+var RESUME_DOCS = [
+  { title: '00-完整简历-招聘精修版', desc: '主简历定稿：口径、数字与亮点总纲', icon: 'file', color: 'cyan', badge: '主简历',
+    path: '01-个人简历/00-完整简历-招聘精修版.md' },
+  { title: '01-简历-投递版A-技术经理', desc: '技术经理岗位投递版 HTML 简历', icon: 'file', color: 'purple', badge: '投递 A',
+    path: '01-个人简历/01-简历-投递版A-技术经理.html' },
+  { title: '02-简历-投递版B-Java架构师', desc: 'Java 架构师岗位投递版 HTML 简历', icon: 'file', color: 'warm', badge: '投递 B',
+    path: '01-个人简历/02-简历-投递版B-Java架构师.html' }
+];
+
 var REVIEW_DOCS = [
   { no: '16', title: '团队管理与技术管理：五题复盘', tag: '管理', tagClass: 'prep',
     date: '2026-11-29', latest: true,
     desc: '三病根（答非所问 / 只有流程名没有决策点 / 零数字）+ 五题改写话术 + 协同三机制与资产四层 L1→L4 门禁。',
     path: '00-面试计划/00-AI面试复盘/16-团队管理与技术管理·五题复盘.md' },
-  { no: '15', title: 'DS 数据交换中心：C 与 Java 异构协调机制', tag: '异构', tagClass: 'bank',
-    date: '2026-11-29',
-    desc: '以「协调」为骨架：协议 / 时序 / 流量 / 一致性四层协调，是 14 号答案的机制底稿。',
-    path: '00-面试计划/00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md' },
   { no: '14', title: 'C 与 Java 异构 + 服务一致性（标准答案）', tag: '标准答案', tagClass: 'bank',
     date: '2026-11-28',
     desc: '异构是「怎么对上话」，一致性是「对上话之后怎么不失真」：DS 防腐层 + 契约治理 + 待发送表。',
@@ -4126,24 +4152,38 @@ var REVIEW_DOCS = [
   { no: '12', title: '外部系统超时 · 熔断降级与人工闭环', tag: '稳定性', tagClass: 'mock',
     date: '2026-11-26',
     desc: '四层防护到人工闭环：统一 SDK → 异步状态机 → 可靠送达 → 日终对账，绝不静默丢单。',
-    path: '00-面试计划/00-AI面试复盘/12-外部系统超时与熔断降级人工闭环.md' },
-  { no: '13', title: '系统不足与重新设计 · 改进排期表', tag: '设计', tagClass: 'prep',
-    date: '2026-11-26',
-    desc: '不足按四层诚实分层，重做讲「更早做 X」，排期按 安全 > 资金 > 稳定 > 可维护。',
-    path: '00-面试计划/00-AI面试复盘/13-系统不足与重新设计-改进排期表.md' }
+    path: '00-面试计划/00-AI面试复盘/12-外部系统超时与熔断降级人工闭环.md' }
 ];
 
-var REVIEW_TOOLS = [
-  { title: '待复习与复盘', desc: '错题、口径回查与每日复盘入口', icon: 'target', color: 'warm', badge: '复盘',
+var PREP_DOCS = [
+  { title: '09-待复习与复盘', desc: '错题、口径回查与每日复盘入口', icon: 'target', color: 'warm', badge: '复盘',
     path: '00-面试计划/09-待复习与复盘.md' },
-  { title: '主线索引', desc: '九份主线件与 14 天面试节奏', icon: 'file', color: 'cyan', badge: '索引',
+  { title: '00-主线索引', desc: '九份主线件与 14 天面试节奏', icon: 'file', color: 'cyan', badge: '索引',
     path: '00-面试计划/00-主线索引.md' },
-  { title: '面试训练手册', desc: '模拟面试流程与表达校准', icon: 'mic', color: 'purple', badge: '训练',
+  { title: '10-面试训练手册', desc: '模拟面试流程与表达校准', icon: 'mic', color: 'purple', badge: '训练',
     path: '00-面试计划/10-面试训练手册.md' }
 ];
 
 function renderReviewPage() {
   var html = '', i, d;
+
+  // 个人简历块
+  var rHtml = '';
+  for (i = 0; i < RESUME_DOCS.length; i++) {
+    d = RESUME_DOCS[i];
+    rHtml += '<div class="bank-card ' + d.color + ' tap" onclick="openFriendly(\'' + d.path.replace(/'/g, "\\'") + '\')">';
+    rHtml += '<div class="bank-top">';
+    rHtml += '<div class="bank-icon ' + d.color + '">' + getIcon(d.icon) + '</div>';
+    rHtml += '<span class="bank-count">' + escapeHtml(d.badge) + '</span>';
+    rHtml += '</div>';
+    rHtml += '<div class="bank-info">';
+    rHtml += '<div class="bank-title">' + escapeHtml(d.title) + '</div>';
+    rHtml += '<div class="bank-desc">' + escapeHtml(d.desc) + '</div>';
+    rHtml += '</div></div>';
+  }
+  if ($('resumeGrid')) { $('resumeGrid').innerHTML = rHtml; }
+  if ($('resumeCount')) { $('resumeCount').textContent = RESUME_DOCS.length + ' 份'; }
+
   for (i = 0; i < REVIEW_DOCS.length; i++) {
     d = REVIEW_DOCS[i];
     html += '<div class="task-item review-item tap" onclick="openFriendly(\'' + d.path.replace(/'/g, "\\'") + '\')">';
@@ -4160,8 +4200,8 @@ function renderReviewPage() {
   if ($('reviewCount')) { $('reviewCount').textContent = REVIEW_DOCS.length; }
 
   var tHtml = '';
-  for (i = 0; i < REVIEW_TOOLS.length; i++) {
-    d = REVIEW_TOOLS[i];
+  for (i = 0; i < PREP_DOCS.length; i++) {
+    d = PREP_DOCS[i];
     tHtml += '<div class="bank-card ' + d.color + ' tap" onclick="openFriendly(\'' + d.path.replace(/'/g, "\\'") + '\')">';
     tHtml += '<div class="bank-top">';
     tHtml += '<div class="bank-icon ' + d.color + '">' + getIcon(d.icon) + '</div>';
@@ -4172,9 +4212,9 @@ function renderReviewPage() {
     tHtml += '<div class="bank-desc">' + escapeHtml(d.desc) + '</div>';
     tHtml += '</div></div>';
   }
-  if ($('reviewToolGrid')) { $('reviewToolGrid').innerHTML = tHtml; }
+  if ($('prepGrid')) { $('prepGrid').innerHTML = tHtml; }
 
-  // 移动端完整菜单里的复盘直达列表
+  // 移动端完整菜单里的简历三块直达列表
   var mHtml = '';
   for (i = 0; i < REVIEW_DOCS.length; i++) {
     d = REVIEW_DOCS[i];
@@ -4183,6 +4223,24 @@ function renderReviewPage() {
     mHtml += '</div>';
   }
   if ($('menuReviewDocs')) { $('menuReviewDocs').innerHTML = mHtml; }
+
+  var mrHtml = '';
+  for (i = 0; i < RESUME_DOCS.length; i++) {
+    d = RESUME_DOCS[i];
+    mrHtml += '<div class="menu-doc-item" onclick="openFriendlyFromMenu(\'' + d.path.replace(/'/g, "\\'") + '\')">';
+    mrHtml += '<span>' + escapeHtml(d.title) + '</span>';
+    mrHtml += '</div>';
+  }
+  if ($('menuResumeDocs')) { $('menuResumeDocs').innerHTML = mrHtml; }
+
+  var mpHtml = '';
+  for (i = 0; i < PREP_DOCS.length; i++) {
+    d = PREP_DOCS[i];
+    mpHtml += '<div class="menu-doc-item" onclick="openFriendlyFromMenu(\'' + d.path.replace(/'/g, "\\'") + '\')">';
+    mpHtml += '<span>' + escapeHtml(d.title) + '</span>';
+    mpHtml += '</div>';
+  }
+  if ($('menuPrepDocs')) { $('menuPrepDocs').innerHTML = mpHtml; }
 }
 
 /* ===== 移动端完整菜单 ===== */
@@ -4243,19 +4301,19 @@ var AI_STEPS = [
     path: '00-面试计划/03-项目叙事-AI.md', key: false },
   { n: 3, act: '第一幕 · 说清我是谁', title: '三层架构 + 它长在哪个业务上',
     q: '「你到底做了什么」怎么答到第二层？这平台长在谁的生意上？',
-    chips: ['Dify 智能层 + 自研中台业务层', '长在 B2B 大宗商品现货平台', '平台规则 ≠ 法规', '撮合状态带时点', '写操作转工单'],
+    chips: ['Dify 智能层 + 自研中台业务层', '长在电力政策解读业务', '市场规则 ≠ 法规', '电价数据带时点', '写操作转工单'],
     src: '平台定位与项目价值 §8.1 三条硬约束 · 叙事主稿 §2',
-    path: '02-AI智能体/03-业务设计/AI智能体企业级应用平台-定位与项目价值.md', key: true },
+    path: '02-AI智能体/01-定位与项目价值.md', key: true },
 
   { n: 4, act: '第二幕 · 拿得出手的活', title: 'MinerU 四层增强解析',
     q: '复杂 PDF 为什么不能靠「换个更强的模型」解决？',
     chips: ['图像预处理', '页级路由 pipeline / VLM', '表格 · 公式 · 多栏专项', '统一 Markdown 中间态'],
     src: 'MinerU 优化方案与选型分析',
-    path: '02-AI智能体/03-业务设计/Dify与自研业务中台-技术选型复盘.md', key: true },
+    path: '02-AI智能体/02-技术原型复盘.md', key: true },
   { n: 5, act: '第二幕 · 拿得出手的活', title: '两条失败链路',
     q: '解析失败、检索空结果，各自怎么兜？',
     chips: ['不静默丢文档', '降级 + 待办 + 告警', '允许说「不知道」', '转人工带交接包', '接口返回未知 → 建工单不猜'],
-    src: '叙事主稿 §3.2 失败链路 · 智能客服 §8.5.1',
+    src: '叙事主稿 §3.2 失败链路 · 政策解读 §17',
     path: '00-面试计划/03-项目叙事-AI.md', key: false },
 
   { n: 6, act: '第三幕 · 能自己推导', title: '三条物理约束 → 所有手段的源头',
@@ -4284,11 +4342,11 @@ var AI_STEPS = [
     chips: ['只给口径与方法', '绝不给 95% 这类数字', '标【实证】/【设计】/【待实测】'],
     src: '叙事主稿 §6 项目指标 · §10 诚实口径',
     path: '00-面试计划/03-项目叙事-AI.md', key: true },
-  { n: 11, act: '第四幕 · 别踩雷', title: '落到 B2B 现货平台：三个要命的坑',
-    q: '「这 AI 平台跟你们的现货业务到底怎么咬合？」',
-    chips: ['平台规则 ≠ 法规，建库必须分开', '撮合状态必须带时点，中间态不是终态', '写操作不开放，一律转工单', '查数按风险由低到高放开'],
-    src: '平台定位 §8.1 · 智能客服 §8.5/§20 · 政策解读 §17.3',
-    path: '02-AI智能体/03-业务设计/智能客服Agent-RAG完整流程设计.md', key: true },
+  { n: 11, act: '第四幕 · 别踩雷', title: '落到电力政策解读：三个要命的坑',
+    q: '「这 AI 平台跟电力政策解读到底怎么咬合？」',
+    chips: ['市场规则 ≠ 法规，建库必须分开', '电价数据必须带时点，中间态不是终态', '写操作不开放，一律转工单', '查数按角色 × 地域双维槽位'],
+    src: '平台定位 §8.1 · 政策解读 §17 电力业务落地映射',
+    path: '02-AI智能体/03-政策解读Agent-RAG完整设计（Dify+业务中台版本）.md', key: true },
 
   { n: 12, act: '第五幕 · 敢不敢上线', title: '护栏七层 + 上线准入清单',
     q: '「这套东西凭什么敢上线？」——你怎么证明护栏是真的，不是写在提示词里的愿望？',
@@ -4406,8 +4464,8 @@ var SPOT_STEPS = [
   { n: 7, act: '第二幕 · 拿得出手的活', title: 'DS 异构桥接 · 双通道与编解码',
     q: '为什么 Hessian 不用 JSON / PB？编解码凭什么不能在 IO 线程里做？',
     chips: ['双通道都是同步指令、区别在协议（Hessian 对接 Java / Socket 私有帧对接 C）', '32B 定长头 + TLV', '桥接 SDK 屏蔽连接/心跳/重连', '现状全链路同步阻塞（见 dataShare 缺陷清单）'],
-    src: '叙事主稿 §2 第 4 件 · 00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md',
-    path: '00-面试计划/00-AI面试复盘/15-DS数据交换中心-C与Java异构协调机制.md', key: true },
+    src: '叙事主稿 §2 第 4 件 · 00-AI面试复盘/14-C与Java异构与一致性问题-标准答案.md',
+    path: '00-面试计划/00-AI面试复盘/14-C与Java异构与一致性问题-标准答案.md', key: true },
 
   { n: 8, act: '第三幕 · 能自己推导', title: '选型对照：候选 / 否决理由 / 代价',
     q: '每条选型都要能说出「否决了什么、付了什么代价」，哪三条最常被问？',
@@ -4438,10 +4496,10 @@ var SPOT_STEPS = [
 ];
 
 var SPOT_LINE_MAINLINES = [
-  { title: '05 · 网关与高并发', desc: '十道关 / 分级限流 / 容量反推 / 接口限流+连接池', icon: 'server', color: 'cyan', badge: 'D7', path: '00-面试计划/05-网关与高并发.md' },
-  { title: '06 · 一致性与异构', desc: '送达 / 补偿 / 内存 / 互译四类选型 + 三套追问链', icon: 'database', color: 'purple', badge: 'D4', path: '00-面试计划/06-一致性与异构.md' },
-  { title: '07 · JVM 与线上排查', desc: '止损 → 定界 → 根因 → 固化四件套', icon: 'terminal', color: 'warm', badge: 'D7', path: '00-面试计划/07-JVM与线上排查.md' },
-  { title: '04 · 业务与客户价值', desc: '三个死结 → 三类产品能力 → 客户买单逻辑', icon: 'briefcase', color: 'green', badge: 'D5', path: '00-面试计划/04-业务与客户价值.md' }
+  { title: '05-网关与高并发', desc: '十道关 / 分级限流 / 容量反推 / 接口限流+连接池', icon: 'server', color: 'cyan', badge: 'D7', path: '00-面试计划/05-网关与高并发.md' },
+  { title: '06-一致性与异构', desc: '送达 / 补偿 / 内存 / 互译四类选型 + 三套追问链', icon: 'database', color: 'purple', badge: 'D4', path: '00-面试计划/06-一致性与异构.md' },
+  { title: '07-JVM与线上排查', desc: '止损 → 定界 → 根因 → 固化四件套', icon: 'terminal', color: 'warm', badge: 'D7', path: '00-面试计划/07-JVM与线上排查.md' },
+  { title: '04-业务与客户价值', desc: '三个死结 → 三类产品能力 → 客户买单逻辑', icon: 'briefcase', color: 'green', badge: 'D5', path: '00-面试计划/04-业务与客户价值.md' }
 ];
 
 function getSpotLineDone() {

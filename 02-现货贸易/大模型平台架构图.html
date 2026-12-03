@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>大模型平台 × 业务中台 系统架构图</title>
+<style>
+:root{
+  --ink:#1F2937; --ink2:#4B5563; --ink3:#8A93A0;
+  --line:#E3E7EE; --paper:#FFFFFF; --canvas:#F1F4F9;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{ background:var(--canvas); padding:40px 0;
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); }
+.sheet{ width:1740px; margin:0 auto; background:var(--paper);
+  border-radius:16px; padding:30px 30px 22px;
+  box-shadow:0 10px 34px rgba(23,42,77,.10), 0 2px 8px rgba(23,42,77,.05); }
+
+.c-blue  {--c:#2C6FBE; --cbg:#F3F8FE;}   .c-teal  {--c:#2E9E8F; --cbg:#F1FAF8;}
+.c-purple{--c:#7C5CBF; --cbg:#F8F5FE;}   .c-amber {--c:#C98A1F; --cbg:#FEFAF0;}
+.c-coral {--c:#D16B65; --cbg:#FEF7F6;}   .c-gold  {--c:#C2803A; --cbg:#FDF8F0;}
+.c-sky   {--c:#4AA3D8; --cbg:#F2F9FD;}   .c-red   {--c:#C0504D; --cbg:#FDF3F2;}
+.c-grey  {--c:#8A93A0; --cbg:#F7F8FA;}
+
+.hd h1{ font-size:30px; letter-spacing:1px; }
+.hd .sub{ margin-top:6px; font-size:14px; color:var(--ink2); }
+.hd .sub b{ color:var(--c,#2C6FBE); }
+
+.main{ display:flex; gap:22px; margin-top:18px; align-items:stretch; }
+
+.panel{ border:1.5px solid var(--line); border-radius:12px; padding:14px; background:#FCFDFE; }
+.panel > .pt{ font-size:16px; font-weight:700; margin-bottom:10px; padding-left:10px; border-left:4px solid var(--c); }
+.p-biz{ flex:1 1 0; --c:#2C6FBE; }
+.p-ai{ flex:0 0 560px; --c:#C2803A; }
+
+.mid{ flex:0 0 240px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+.midbox{ border:1.5px dashed var(--ink3); border-radius:10px; padding:10px 12px; background:var(--paper); }
+.midbox .mt{ font-size:12px; color:var(--ink3); margin-bottom:6px; }
+.midbox .mc{ display:flex; flex-wrap:wrap; gap:6px; }
+.arrowlbl{ text-align:center; font-size:13px; color:var(--ink2); }
+.arrowlbl b{ display:block; font-size:20px; line-height:1; }
+
+.lane{ display:flex; gap:10px; margin-bottom:10px; }
+.lane:last-child{ margin-bottom:0; }
+.lt{ flex:0 0 64px; display:flex; align-items:center; justify-content:center;
+  writing-mode:vertical-lr; letter-spacing:4px; font-size:13px; font-weight:700;
+  color:#fff; background:var(--c); border-radius:8px; }
+.lb{ flex:1 1 0; display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start;
+  background:var(--cbg); border:1px solid var(--line); border-radius:8px; padding:10px; }
+
+.card{ background:var(--paper); border:1.5px solid var(--c); border-radius:7px;
+  padding:7px 12px; font-size:13px; font-weight:600; color:var(--ink);
+  display:flex; align-items:center; gap:6px; }
+.card small{ font-weight:400; color:var(--ink2); }
+.card.grp{ flex:1 1 100%; background:var(--cbg); }
+.grpbox{ flex:1 1 100%; background:var(--paper); border:1.5px solid var(--c); border-radius:8px; padding:8px; }
+.grpbox .gt{ font-size:12px; font-weight:700; color:var(--c); margin-bottom:6px; }
+.grpbox .gc{ display:flex; flex-wrap:wrap; gap:6px; }
+.chip{ background:var(--cbg); border:1px solid var(--c); border-radius:6px;
+  padding:4px 10px; font-size:12px; color:var(--ink); }
+.big{ flex:1 1 0; justify-content:center; font-size:14px; padding:14px 10px; }
+.gw{ flex:1 1 0; justify-content:center; }
+
+.notes{ margin-top:14px; font-size:12px; color:var(--ink3); line-height:1.8;
+  border-top:1px dashed var(--line); padding-top:10px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="hd">
+    <h1>大模型平台 × 现货贸易业务中台 · 系统架构图</h1>
+    <div class="sub">业务中台 <b>4 层</b>（网关 / 业务 / 接口 / 存储） · AI 中台 <b>6 层</b>（管理端 → 模型层） · 经 <b>API 网关</b> 与 <b>Canal 数据同步</b> 双向打通</div>
+  </div>
+
+  <div class="main">
+    <!-- ================= 左：业务中台 ================= -->
+    <div class="panel p-biz">
+      <div class="pt">现货贸易业务中台</div>
+
+      <div class="lane c-sky">
+        <div class="lt">用户层</div>
+        <div class="lb">
+          <div class="card big">外部大屏</div>
+          <div class="card big">普通客户</div>
+          <div class="card big">机构客户</div>
+        </div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">网关层</div>
+        <div class="lb">
+          <div class="card gw">midservice-1</div>
+          <div class="card gw">midservice-2</div>
+          <div class="card gw">midservice-3</div>
+          <div class="card gw">midmon</div>
+        </div>
+      </div>
+
+      <div class="lane c-amber">
+        <div class="lt">业务中台</div>
+        <div class="lb">
+          <div class="grpbox">
+            <div class="gt">管理系统</div>
+            <div class="gc">
+              <span class="chip">客户管理</span><span class="chip">超级账本</span>
+              <span class="chip">商品类目</span><span class="chip">交易管理</span>
+              <span class="chip">合同管理</span><span class="chip">门户管理</span>
+              <span class="chip">系统管理</span><span class="chip">权限管理</span>
+              <span class="chip">交易风控</span><span class="chip">……</span>
+            </div>
+          </div>
+          <div class="card big c-sky">DS 数据中心</div>
+          <div class="card big c-sky">交易核心</div>
+          <div class="grpbox">
+            <div class="gt">微服务</div>
+            <div class="gc">
+              <span class="chip">认证服务</span><span class="chip">用户管理</span>
+              <span class="chip">账本服务</span><span class="chip">创新挂牌</span>
+              <span class="chip">自由竞价</span><span class="chip">合同服务</span>
+              <span class="chip">资金管理</span><span class="chip">运力交易</span>
+              <span class="chip">商品类目</span><span class="chip">……</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane c-teal">
+        <div class="lt">外部接口</div>
+        <div class="lb">
+          <div class="card">银行接口</div><div class="card">短信接口</div>
+          <div class="card">证书接口</div><div class="card">物流接口</div>
+          <div class="card">CTRM 接口</div><div class="card">开票接口</div>
+          <div class="card">咨询接口</div><div class="card">企查查接口</div>
+          <div class="card">供应链金融</div><div class="card">……</div>
+        </div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">数据存储</div>
+        <div class="lb">
+          <div class="card big">关系数据库</div>
+          <div class="card big">文件服务</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 中：衔接 ================= -->
+    <div class="mid">
+      <div class="arrowlbl">AI 中台赋能业务<b>⟵</b></div>
+      <div class="midbox c-blue">
+        <div class="mt">智能体对接</div>
+        <div class="mc">
+          <span class="chip">智能客服</span><span class="chip">政策解读</span>
+          <span class="chip">风控管理</span><span class="chip">电商助手</span>
+        </div>
+      </div>
+      <div class="card c-teal" style="justify-content:center; writing-mode:horizontal-tb;">API 网关</div>
+      <div class="arrowlbl">业务数据同步到 AI<b>⟶</b></div>
+      <div class="midbox c-teal">
+        <div class="mt">数据同步服务</div>
+        <div class="mc"><span class="chip">Canal 插件</span><span class="chip">自研服务</span></div>
+      </div>
+    </div>
+
+    <!-- ================= 右：大模型平台 ================= -->
+    <div class="panel p-ai">
+      <div class="pt">大模型平台（AI 中台）</div>
+
+      <div class="lane c-sky">
+        <div class="lt">用户</div>
+        <div class="lb"><div class="card big">管理员</div></div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">管理端</div>
+        <div class="lb">
+          <div class="card big">管理用户</div>
+          <div class="card big">智能体管理</div>
+          <div class="card big">知识库管理</div>
+        </div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">自研核心</div>
+        <div class="lb">
+          <div class="card big">智能体适配器</div>
+          <div class="card big">mineru</div>
+          <div class="card big">知识库 tool</div>
+        </div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">智能体</div>
+        <div class="lb">
+          <div class="card big">Dify</div>
+          <div class="card big">n8n</div>
+          <div class="card big">ragflow</div>
+          <div class="card big c-teal">自研</div>
+        </div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">资源调度</div>
+        <div class="lb">
+          <div class="card big">gpustack</div>
+          <div class="card big">Weaviate 向量数据库</div>
+        </div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">推理层</div>
+        <div class="lb"><div class="card big">vllm</div></div>
+      </div>
+
+      <div class="lane c-gold">
+        <div class="lt">模型层</div>
+        <div class="lb">
+          <div class="card big">qwen</div>
+          <div class="card big">bge-m3</div>
+          <div class="card big">bge-reranker-v2-m3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    ① 左侧业务中台经「网关层 midservice 集群」对外提供现货交易服务，右侧大模型平台按「管理端 → 自研核心 → 智能体 → 资源调度 → 推理 → 模型」六层建设。<br>
+    ② 双向衔接：AI 能力经 API 网关以「智能体对接」形式赋能业务（智能客服 / 政策解读 / 风控管理 / 电商助手）；业务数据经 Canal 插件 + 自研同步服务回流 AI 中台。
+  </div>
+</div>
+</body>
+</html>
