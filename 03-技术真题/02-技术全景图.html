@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>技术全景图 · 五件套（MySQL / Redis / Kafka / Agent / RAG）</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --ink:#1f2329; --muted:#6b7280; --line:#d5dae0;
+    --c1:#2563eb; --c2:#16a34a; --c3:#d97706; --c4:#dc2626; --c5:#7c3aed;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;padding:32px 20px}
+  .wrap{max-width:1280px;margin:0 auto}
+  h1{font-size:26px;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+  .pane{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:28px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .pane h2{font-size:20px;margin-bottom:4px}
+  .pane .tag{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  svg{display:block;width:100%;height:auto}
+  .note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>技术全景图 · 五件套</h1>
+<p class="sub">每张图一个视角：<b>一条数据 / 一次请求是怎么流过去的</b>。配合《00-项目结合索引》与 04/06/09/19/20 追问链使用——图负责找北，链负责纵深。</p>
+
+<!-- ============ MySQL ============ -->
+<div class="pane">
+<h2 style="color:var(--c1)">1. MySQL 全景：一条 SELECT / UPDATE 的旅程</h2>
+<p class="tag">考点骨架：Server 层 → InnoDB 引擎层 → 日志体系 → 复制与出口</p>
+<svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#2563eb" stroke-width="1.5"/></marker></defs>
+<g font-family="Microsoft YaHei" font-size="13">
+<!-- client -->
+<rect x="20" y="240" width="110" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="75" y="266" text-anchor="middle" fill="#2563eb" font-weight="bold">客户端</text><text x="75" y="284" text-anchor="middle" fill="#6b7280" font-size="11">连接池 100</text>
+<!-- server layer -->
+<rect x="180" y="40" width="420" height="480" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="390" y="64" text-anchor="middle" fill="#475569" font-weight="bold">Server 层（跨引擎通用）</text>
+<rect x="200" y="80" width="380" height="56" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="390" y="104" text-anchor="middle" fill="#2563eb" font-weight="bold">连接器：权限读一次并缓存到会话</text><text x="390" y="122" text-anchor="middle" fill="#6b7280" font-size="11">max_connections 200 · 长连接 8h 回收</text>
+<rect x="200" y="156" width="380" height="56" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="390" y="180" text-anchor="middle" fill="#2563eb" font-weight="bold">分析器：词法 / 语法解析</text><text x="390" y="198" text-anchor="middle" fill="#6b7280" font-size="11">查询缓存（8.0 已移除）：表级失效，救不了高并发</text>
+<rect x="200" y="232" width="380" height="56" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="390" y="256" text-anchor="middle" fill="#d97706" font-weight="bold">优化器：代价模型选索引 / join 顺序</text><text x="390" y="274" text-anchor="middle" fill="#6b7280" font-size="11">统计信息失真 → 有索引也全表扫</text>
+<rect x="200" y="308" width="380" height="56" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="390" y="332" text-anchor="middle" fill="#d97706" font-weight="bold">执行器：打开表时再校验权限</text><text x="390" y="350" text-anchor="middle" fill="#6b7280" font-size="11">反复调 handler 接口 · 慢 = 大范围扫描</text>
+<rect x="200" y="392" width="380" height="96" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="390" y="416" text-anchor="middle" fill="#dc2626" font-weight="bold">binlog（Server 层）：复制与事件的源头</text>
+<text x="390" y="436" text-anchor="middle" fill="#6b7280" font-size="11">→ Canal → Redis 缓存更新流（位点停滞 = 09 号故障）</text>
+<text x="390" y="454" text-anchor="middle" fill="#6b7280" font-size="11">与 redo 两阶段提交保证崩溃一致</text>
+<!-- engine -->
+<rect x="640" y="40" width="540" height="480" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="910" y="64" text-anchor="middle" fill="#16a34a" font-weight="bold">InnoDB 引擎层（插件式，handler 接口对接）</text>
+<rect x="660" y="80" width="240" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="780" y="106" text-anchor="middle" fill="#16a34a" font-weight="bold">Buffer Pool</text><text x="780" y="126" text-anchor="middle" fill="#6b7280" font-size="11">页缓存 · LRU 冷热分区</text><text x="780" y="144" text-anchor="middle" fill="#6b7280" font-size="11">回源风暴把热点挤出 → CPU 97%</text>
+<rect x="920" y="80" width="240" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="1040" y="106" text-anchor="middle" fill="#16a34a" font-weight="bold">B+ 树 聚簇索引</text><text x="1040" y="126" text-anchor="middle" fill="#6b7280" font-size="11">非叶子只存 key → 矮胖 → IO 少</text><text x="1040" y="144" text-anchor="middle" fill="#6b7280" font-size="11">二级索引叶子存主键 → 回表</text>
+<rect x="660" y="180" width="240" height="72" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="780" y="204" text-anchor="middle" fill="#d97706" font-weight="bold">undo log</text><text x="780" y="224" text-anchor="middle" fill="#6b7280" font-size="11">回滚 + MVCC 快照读</text>
+<rect x="920" y="180" width="240" height="72" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="1040" y="204" text-anchor="middle" fill="#dc2626" font-weight="bold">redo log（WAL）</text><text x="1040" y="224" text-anchor="middle" fill="#6b7280" font-size="11">先写日志再刷脏页 · PREPARE→COMMIT</text>
+<rect x="660" y="272" width="500" height="64" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="910" y="296" text-anchor="middle" fill="#16a34a" font-weight="bold">锁体系：next-key lock 防幻读（批次号原子认领靠它）</text>
+<text x="910" y="314" text-anchor="middle" fill="#6b7280" font-size="11">MDL：未走流程的 DDL 拖垮竞价页（链 07）</text>
+<rect x="660" y="356" width="500" height="64" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="910" y="380" text-anchor="middle" fill="#2563eb" font-weight="bold">读写分离：主写从读，列表读错配主库 = 09 号放大器</text>
+<text x="910" y="398" text-anchor="middle" fill="#6b7280" font-size="11">物理分库分表未落地：垂直分 schema + 归档（口径红线）</text>
+<rect x="660" y="440" width="500" height="60" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="910" y="464" text-anchor="middle" fill="#dc2626" font-weight="bold">容量出口：5 实例 × 20 连接 · 慢查询 1s kill</text>
+<text x="910" y="482" text-anchor="middle" fill="#6b7280" font-size="11">11 号扩容打穿 DB 的教训</text>
+<!-- arrows -->
+<line x1="130" y1="270" x2="200" y2="270" stroke="#2563eb" stroke-width="2" marker-end="url(#a1)"/>
+<line x1="600" y1="270" x2="660" y2="270" stroke="#2563eb" stroke-width="2" marker-end="url(#a1)"/>
+</g>
+</svg>
+<div class="legend"><span><i style="background:#eff6ff"></i>Server 层</span><span><i style="background:#f0fdf4"></i>InnoDB</span><span><i style="background:#fff7ed"></i>优化/日志</span><span><i style="background:#fef2f2"></i>故障锚点</span></div>
+<p class="note"><b>开口第一句：</b>「一条 SELECT 是 连接器→分析器→优化器→执行器→引擎；如果是 UPDATE，多出 undo/redo/binlog + 两阶段提交。」 追问纵深见 <b>04-MySQL八股文追问链</b>（13 条）与 <b>15-索引结构与复杂查询执行全景</b>。</p>
+</div>
+
+<!-- ============ Redis ============ -->
+<div class="pane">
+<h2 style="color:var(--c2)">2. Redis 全景：单线程为什么这么快 & 数据怎么活</h2>
+<p class="tag">考点骨架：I/O 模型 → 数据类型底层结构 → 持久化 → 高可用 → 缓存三大问题</p>
+<svg viewBox="0 0 1200 540" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#16a34a" stroke-width="1.5"/></marker></defs>
+<g font-family="Microsoft YaHei" font-size="13">
+<rect x="20" y="220" width="130" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="85" y="248" text-anchor="middle" fill="#16a34a" font-weight="bold">客户端</text><text x="85" y="266" text-anchor="middle" fill="#6b7280" font-size="11">Jedis 分片池 / Redisson</text>
+<rect x="200" y="60" width="300" height="380" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="350" y="84" text-anchor="middle" fill="#475569" font-weight="bold">I/O 模型（快的根源）</text>
+<rect x="220" y="100" width="260" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="350" y="124" text-anchor="middle" fill="#16a34a" font-weight="bold">单线程事件循环</text><text x="350" y="144" text-anchor="middle" fill="#6b7280" font-size="11">无锁竞争 · 纯内存操作</text><text x="350" y="162" text-anchor="middle" fill="#6b7280" font-size="11">慢在 bigkey / keys *</text>
+<rect x="220" y="200" width="260" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="350" y="224" text-anchor="middle" fill="#16a34a" font-weight="bold">epoll 多路复用</text><text x="350" y="244" text-anchor="middle" fill="#6b7280" font-size="11">一个线程盯万个连接</text>
+<rect x="220" y="290" width="260" height="70" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="350" y="314" text-anchor="middle" fill="#d97706" font-weight="bold">瓶颈是内存和带宽</text><text x="350" y="334" text-anchor="middle" fill="#6b7280" font-size="11">不是 CPU → 别乱上多线程</text>
+<rect x="220" y="380" width="260" height="44" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="350" y="407" text-anchor="middle" fill="#2563eb" font-size="12">I/O 线程(6.0)：读请求并行，执行仍串行</text>
+<rect x="540" y="60" width="300" height="380" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-dasharray="6 4"/>
+<text x="690" y="84" text-anchor="middle" fill="#16a34a" font-weight="bold">数据类型 → 底层结构（记忆锚点）</text>
+<rect x="560" y="100" width="260" height="52" rx="8" fill="#fff" stroke="#16a34a"/>
+<text x="690" y="122" text-anchor="middle" fill="#16a34a" font-weight="bold">String → SDS</text><text x="690" y="140" text-anchor="middle" fill="#6b7280" font-size="11">预分配 · O(1) 取长度</text>
+<rect x="560" y="164" width="260" height="52" rx="8" fill="#fff" stroke="#16a34a"/>
+<text x="690" y="186" text-anchor="middle" fill="#16a34a" font-weight="bold">Hash/List → listpack</text><text x="690" y="204" text-anchor="middle" fill="#6b7280" font-size="11">小 → 紧凑，大 → dict/quicklist</text>
+<rect x="560" y="228" width="260" height="56" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="690" y="250" text-anchor="middle" fill="#d97706" font-weight="bold">ZSet → skiplist + dict</text><text x="690" y="268" text-anchor="middle" fill="#6b7280" font-size="11">区间定位天然 · 行情 TopN（链 06）</text>
+<rect x="560" y="296" width="260" height="52" rx="8" fill="#fff" stroke="#16a34a"/>
+<text x="690" y="318" text-anchor="middle" fill="#16a34a" font-weight="bold">过期 + 淘汰策略</text><text x="690" y="336" text-anchor="middle" fill="#6b7280" font-size="11">惰性 + 定期删 · LRU/LFU/TTL</text>
+<rect x="560" y="360" width="260" height="64" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="690" y="384" text-anchor="middle" fill="#dc2626" font-weight="bold">缓存三大问题</text><text x="690" y="402" text-anchor="middle" fill="#6b7280" font-size="11">穿透(空值/布隆) · 击穿(热点key+回源保护)</text><text x="690" y="418" text-anchor="middle" fill="#6b7280" font-size="11">雪崩(随机TTL) — 09 号回源风暴</text>
+<rect x="880" y="60" width="300" height="380" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-dasharray="6 4"/>
+<text x="1030" y="84" text-anchor="middle" fill="#2563eb" font-weight="bold">持久化 & 高可用</text>
+<rect x="900" y="100" width="260" height="64" rx="8" fill="#fff" stroke="#2563eb"/>
+<text x="1030" y="124" text-anchor="middle" fill="#2563eb" font-weight="bold">RDB：快照 · COW 写时复制</text><text x="1030" y="142" text-anchor="middle" fill="#6b7280" font-size="11">恢复快 · 可能丢最后一段</text>
+<rect x="900" y="176" width="260" height="64" rx="8" fill="#fff" stroke="#2563eb"/>
+<text x="1030" y="200" text-anchor="middle" fill="#2563eb" font-weight="bold">AOF：命令追加 · everysec</text><text x="1030" y="218" text-anchor="middle" fill="#6b7280" font-size="11">最多丢 1s · 重写瘦身</text>
+<rect x="900" y="252" width="260" height="64" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="1030" y="276" text-anchor="middle" fill="#d97706" font-weight="bold">主从复制 + 哨兵</text><text x="1030" y="294" text-anchor="middle" fill="#6b7280" font-size="11">全量 RDB + 增量 backlog</text>
+<rect x="900" y="328" width="260" height="96" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="1030" y="352" text-anchor="middle" fill="#dc2626" font-weight="bold">口径红线：Cluster 未落地</text>
+<text x="1030" y="372" text-anchor="middle" fill="#6b7280" font-size="11">实际：单机/主从 + Redisson</text>
+<text x="1030" y="390" text-anchor="middle" fill="#6b7280" font-size="11">槽位/MOVED/ASK 按储备答</text>
+<text x="1030" y="408" text-anchor="middle" fill="#6b7280" font-size="11">缓存一致性靠 Canal 订阅 binlog</text>
+<line x1="150" y1="255" x2="200" y2="255" stroke="#16a34a" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="500" y1="255" x2="540" y2="255" stroke="#16a34a" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="840" y1="255" x2="880" y2="255" stroke="#16a34a" stroke-width="2" marker-end="url(#a2)"/>
+</g>
+</svg>
+<div class="legend"><span><i style="background:#f0fdf4"></i>I/O 与结构</span><span><i style="background:#eff6ff"></i>持久化/高可用</span><span><i style="background:#fff7ed"></i>机制要点</span><span><i style="background:#fef2f2"></i>故障/口径红线</span></div>
+<p class="note"><b>开口第一句：</b>「快 = 纯内存 + 单线程无锁 + epoll；代价是 bigkey 和 keys 会堵死整个事件循环。」 追问纵深见 <b>06-Redis八股文追问链</b>（12 条）与 <b>16-五大中间件数据结构与算法全景</b>。</p>
+</div>
+
+<!-- ============ Kafka ============ -->
+<div class="pane">
+<h2 style="color:var(--c3)">3. Kafka 全景：一条消息从生产到消费的旅程</h2>
+<p class="tag">考点骨架：顺序写 + 零拷贝的吞吐逻辑 → ISR 可靠性 → 消费组与幂等</p>
+<svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#d97706" stroke-width="1.5"/></marker></defs>
+<g font-family="Microsoft YaHei" font-size="13">
+<rect x="20" y="60" width="220" height="380" rx="12" fill="#fff7ed" stroke="#d97706" stroke-dasharray="6 4"/>
+<text x="130" y="84" text-anchor="middle" fill="#d97706" font-weight="bold">Producer（outbox 削峰）</text>
+<rect x="40" y="100" width="180" height="70" rx="8" fill="#fff" stroke="#d97706"/>
+<text x="130" y="124" text-anchor="middle" fill="#d97706" font-weight="bold">按分片键路由分区</text><text x="130" y="142" text-anchor="middle" fill="#6b7280" font-size="11">同键保序：出价流按标的ID</text>
+<rect x="40" y="190" width="180" height="70" rx="8" fill="#fff" stroke="#d97706"/>
+<text x="130" y="214" text-anchor="middle" fill="#d97706" font-weight="bold">batch + linger 攒批</text><text x="130" y="232" text-anchor="middle" fill="#6b7280" font-size="11">吞吐 vs 延迟的权衡</text>
+<rect x="40" y="280" width="180" height="80" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="130" y="304" text-anchor="middle" fill="#dc2626" font-weight="bold">acks=all + 重试</text><text x="130" y="322" text-anchor="middle" fill="#6b7280" font-size="11">超时 ≠ 失败（16 号重复投递）</text><text x="130" y="340" text-anchor="middle" fill="#6b7280" font-size="11">发送台账 CAS 防重</text>
+<rect x="40" y="380" width="180" height="44" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="130" y="407" text-anchor="middle" fill="#2563eb" font-size="12">幂等生产者 / 事务（储备）</text>
+<rect x="290" y="60" width="420" height="380" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-dasharray="6 4"/>
+<text x="500" y="84" text-anchor="middle" fill="#16a34a" font-weight="bold">Broker：追加日志模型（吞吐碾压随机 I/O）</text>
+<rect x="310" y="100" width="380" height="80" rx="8" fill="#fff" stroke="#16a34a"/>
+<text x="500" y="124" text-anchor="middle" fill="#16a34a" font-weight="bold">Partition → Segment 顺序写</text><text x="500" y="144" text-anchor="middle" fill="#6b7280" font-size="11">只追加不修改 → 磁盘当内存用</text><text x="500" y="162" text-anchor="middle" fill="#6b7280" font-size="11">page cache + zero-copy 发送</text>
+<rect x="310" y="200" width="380" height="76" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="500" y="224" text-anchor="middle" fill="#d97706" font-weight="bold">副本与 ISR / 高水位</text><text x="500" y="244" text-anchor="middle" fill="#6b7280" font-size="11">acks=all = ISR 全部确认才算稳</text><text x="500" y="262" text-anchor="middle" fill="#6b7280" font-size="11">HW 之后的消息才对消费者可见</text>
+<rect x="310" y="296" width="380" height="60" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="500" y="320" text-anchor="middle" fill="#2563eb" font-weight="bold">元数据：KRaft（ZK 已移除）</text><text x="500" y="338" text-anchor="middle" fill="#6b7280" font-size="11">项目不用 ZK；ZK 仅作 C 核心对照口径</text>
+<rect x="310" y="376" width="380" height="48" rx="8" fill="#fff" stroke="#16a34a"/>
+<text x="500" y="398" text-anchor="middle" fill="#16a34a" font-weight="bold">索引：offset + 时间戳稀疏索引 → 二分定位</text><text x="500" y="414" text-anchor="middle" fill="#6b7280" font-size="11">消费=按 offset 顺序读，不删日志</text>
+<rect x="760" y="60" width="420" height="380" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-dasharray="6 4"/>
+<text x="970" y="84" text-anchor="middle" fill="#2563eb" font-weight="bold">Consumer Group（拉取模型）</text>
+<rect x="780" y="100" width="380" height="72" rx="8" fill="#fff" stroke="#2563eb"/>
+<text x="970" y="124" text-anchor="middle" fill="#2563eb" font-weight="bold">组内瓜分分区 · 一组一进度</text><text x="970" y="142" text-anchor="middle" fill="#6b7280" font-size="11">成员数变 → rebalance 重新分配</text><text x="970" y="158" text-anchor="middle" fill="#6b7280" font-size="11">rebalance 期间 offset 可能回退 → 重复消费</text>
+<rect x="780" y="192" width="380" height="76" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="970" y="216" text-anchor="middle" fill="#dc2626" font-weight="bold">消费幂等（16 号的核心结论）</text><text x="970" y="236" text-anchor="middle" fill="#6b7280" font-size="11">业务键幂等 + 发送台账 CAS</text><text x="970" y="254" text-anchor="middle" fill="#6b7280" font-size="11">「至少一次」靠消费端兜成「效果一次」</text>
+<rect x="780" y="288" width="380" height="60" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="970" y="312" text-anchor="middle" fill="#d97706" font-weight="bold">手动提交 offset：处理成功才提交</text><text x="970" y="330" text-anchor="middle" fill="#6b7280" font-size="11">先提交后处理 → 可能丢；先处理后提交 → 可能重</text>
+<rect x="780" y="368" width="380" height="56" rx="8" fill="#fff" stroke="#2563eb"/>
+<text x="970" y="392" text-anchor="middle" fill="#2563eb" font-weight="bold">堆积定位：先分 Consumer 端还是 Broker 端</text><text x="970" y="410" text-anchor="middle" fill="#6b7280" font-size="11">lag 监控 · 消费速率 · 分区倾斜</text>
+<line x1="240" y1="250" x2="290" y2="250" stroke="#d97706" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="710" y1="250" x2="760" y2="250" stroke="#d97706" stroke-width="2" marker-end="url(#a3)"/>
+</g>
+</svg>
+<div class="legend"><span><i style="background:#fff7ed"></i>生产端</span><span><i style="background:#f0fdf4"></i>Broker</span><span><i style="background:#eff6ff"></i>消费端</span><span><i style="background:#fef2f2"></i>故障锚点（16 号）</span></div>
+<p class="note"><b>开口第一句：</b>「Kafka 本质是不会删日志的消息队列：吞吐靠顺序写 + page cache + 零拷贝，可靠靠 ISR + HW，语义靠消费端幂等。」 追问纵深见 <b>09-KafkaZookeeper深度八股文</b>。</p>
+</div>
+
+<!-- ============ Agent ============ -->
+<div class="pane">
+<h2 style="color:var(--c5)">4. Agent 全景：从「自由灵魂」到「受控打工人」</h2>
+<p class="tag">考点骨架：Agent Loop → ReAct/Plan-Execute → 受控 Agent（政策解读项目锚点）</p>
+<svg viewBox="0 0 1200 540" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#7c3aed" stroke-width="1.5"/></marker></defs>
+<g font-family="Microsoft YaHei" font-size="13">
+<!-- left: generic agent loop -->
+<rect x="20" y="50" width="480" height="430" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-dasharray="6 4"/>
+<text x="260" y="74" text-anchor="middle" fill="#7c3aed" font-weight="bold">通用范式：Agent = LLM + Planning + Memory + Tools</text>
+<rect x="160" y="96" width="200" height="56" rx="28" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<text x="260" y="120" text-anchor="middle" fill="#7c3aed" font-weight="bold">LLM 大脑</text><text x="260" y="138" text-anchor="middle" fill="#6b7280" font-size="11">决策权从代码交给模型 = 不稳定根源</text>
+<rect x="40" y="200" width="150" height="60" rx="8" fill="#fff" stroke="#7c3aed"/>
+<text x="115" y="224" text-anchor="middle" fill="#7c3aed" font-weight="bold">Planning</text><text x="115" y="242" text-anchor="middle" fill="#6b7280" font-size="11">ReAct 走一步看一步</text><text x="115" y="256" text-anchor="middle" fill="#6b7280" font-size="11">Plan-Execute 先看地图</text>
+<rect x="210" y="200" width="150" height="60" rx="8" fill="#fff" stroke="#7c3aed"/>
+<text x="285" y="224" text-anchor="middle" fill="#7c3aed" font-weight="bold">Memory</text><text x="285" y="242" text-anchor="middle" fill="#6b7280" font-size="11">会话短期 / 业务长期</text>
+<rect x="380" y="200" width="100" height="60" rx="8" fill="#fff" stroke="#7c3aed"/>
+<text x="430" y="224" text-anchor="middle" fill="#7c3aed" font-weight="bold">Tools</text><text x="430" y="242" text-anchor="middle" fill="#6b7280" font-size="11">Function Calling</text>
+<rect x="60" y="300" width="400" height="56" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="260" y="324" text-anchor="middle" fill="#d97706" font-weight="bold">Agent Loop：感知 → 规划 → 行动 → 观察 → 再规划</text>
+<text x="260" y="342" text-anchor="middle" fill="#6b7280" font-size="11">ReAct：Thought → Action → Observation 三拍循环</text>
+<rect x="60" y="372" width="400" height="84" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="260" y="396" text-anchor="middle" fill="#dc2626" font-weight="bold">动态决策的三宗罪</text>
+<text x="260" y="416" text-anchor="middle" fill="#6b7280" font-size="11">① 错误沿轨迹累积，一步错步步错</text>
+<text x="260" y="434" text-anchor="middle" fill="#6b7280" font-size="11">② 轨迹长 token 贵 ③ 依赖模型强指令遵循</text>
+<!-- right: controlled agent -->
+<rect x="540" y="50" width="640" height="430" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-dasharray="6 4"/>
+<text x="860" y="74" text-anchor="middle" fill="#16a34a" font-weight="bold">项目形态：受控 Agent（政策解读）——模型有有限决策权，不是最高权限</text>
+<rect x="560" y="96" width="600" height="70" rx="8" fill="#fff" stroke="#16a34a"/>
+<text x="860" y="120" text-anchor="middle" fill="#16a34a" font-weight="bold">划分判据：这条规则能写成验收用例吗？能 → 代码；不能 → 模型</text>
+<text x="860" y="140" text-anchor="middle" fill="#6b7280" font-size="11">时效六态 / 位阶 8 档 / 权限 / 引用真伪 → 代码 ｜ 意图 / 槽位 / 翻译成人话 → 模型</text>
+<rect x="560" y="182" width="290" height="80" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="705" y="206" text-anchor="middle" fill="#2563eb" font-weight="bold">Dify Chatflow 18 步</text><text x="705" y="226" text-anchor="middle" fill="#6b7280" font-size="11">固定路径 = Planner 是人</text><text x="705" y="244" text-anchor="middle" fill="#6b7280" font-size="11">Executor 是编排引擎</text>
+<rect x="870" y="182" width="290" height="80" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="1015" y="206" text-anchor="middle" fill="#2563eb" font-weight="bold">只有 3 步进模型</text><text x="1015" y="226" text-anchor="middle" fill="#6b7280" font-size="11">04 意图 / 05 槽位 / 12 生成</text><text x="1015" y="244" text-anchor="middle" fill="#6b7280" font-size="11">每多一步模型 = 多一处不可回归的随机性</text>
+<rect x="560" y="278" width="290" height="80" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="705" y="302" text-anchor="middle" fill="#d97706" font-weight="bold">5 处调中台</text><text x="705" y="322" text-anchor="middle" fill="#6b7280" font-size="11">01-02 鉴权 / 07 闸门A / 10 规则校验</text><text x="705" y="340" text-anchor="middle" fill="#6b7280" font-size="11">13-14 闸门B / 16-17 审计</text>
+<rect x="870" y="278" width="290" height="80" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="1015" y="302" text-anchor="middle" fill="#d97706" font-weight="bold">HTTP + trace_id 松耦合</text><text x="1015" y="322" text-anchor="middle" fill="#6b7280" font-size="11">不共享库 / 不共享进程 / 不二开</text><text x="1015" y="340" text-anchor="middle" fill="#6b7280" font-size="11">升级跑一遍评测集就跟上</text>
+<rect x="560" y="374" width="600" height="82" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+<text x="860" y="398" text-anchor="middle" fill="#dc2626" font-weight="bold">工程化三件套：置信度兜底（&lt;0.6 仅原文）· 降级朝「信息更少但更确定」· 评估分层</text>
+<text x="860" y="418" text-anchor="middle" fill="#6b7280" font-size="11">五个硬指标全是验代码（闸门/规则层），可离线全量回归，所以敢定 100%</text>
+<text x="860" y="438" text-anchor="middle" fill="#6b7280" font-size="11">多 Agent 不上：职责已由三层架构在设计时分完，不留运行时随机</text>
+<line x1="500" y1="265" x2="540" y2="265" stroke="#7c3aed" stroke-width="2" marker-end="url(#a4)"/>
+</g>
+</svg>
+<div class="legend"><span><i style="background:#f5f3ff"></i>通用范式</span><span><i style="background:#f0fdf4"></i>项目落地</span><span><i style="background:#fff7ed"></i>中台协同</span><span><i style="background:#fef2f2"></i>风险与对策</span></div>
+<p class="note"><b>开口第一句：</b>「路径固定、外部行动由权限决定、结果可验证、错误不可逆——四条里三条指向 Workflow，所以 Agent 成分压缩到意图与槽位两个局部点。」 追问纵深见 <b>19-Agent八股文追问链</b>（10 条）。</p>
+</div>
+
+<!-- ============ RAG ============ -->
+<div class="pane">
+<h2 style="color:var(--c4)">5. RAG 全景：三条数据通路（知识 / 问答 / 反馈）</h2>
+<p class="tag">考点骨架：离线建库 → 在线检索生成 → 反馈迭代；两道闸门横插前后</p>
+<svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#dc2626" stroke-width="1.5"/></marker></defs>
+<g font-family="Microsoft YaHei" font-size="13">
+<!-- offline -->
+<rect x="20" y="50" width="1160" height="150" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="600" y="74" text-anchor="middle" fill="#475569" font-weight="bold">通路一 · 离线知识管道（解析错 = 静默污染，一切皆错）</text>
+<rect x="40" y="92" width="170" height="80" rx="8" fill="#fff" stroke="#dc2626"/>
+<text x="125" y="116" text-anchor="middle" fill="#dc2626" font-weight="bold">MinerU 解析改造</text><text x="125" y="136" text-anchor="middle" fill="#6b7280" font-size="11">版式还原：文号/红头/表格</text><text x="125" y="154" text-anchor="middle" fill="#6b7280" font-size="11">失败进人工队列</text>
+<rect x="240" y="92" width="180" height="80" rx="8" fill="#fff" stroke="#dc2626"/>
+<text x="330" y="116" text-anchor="middle" fill="#dc2626" font-weight="bold">按「条」切分</text><text x="330" y="136" text-anchor="middle" fill="#6b7280" font-size="11">&gt;512 token 按「款」</text><text x="330" y="154" text-anchor="middle" fill="#6b7280" font-size="11">固有结构 &gt; 花哨算法</text>
+<rect x="450" y="92" width="200" height="80" rx="8" fill="#fff7ed" stroke="#d97706"/>
+<text x="550" y="116" text-anchor="middle" fill="#d97706" font-weight="bold">16 必填元数据</text><text x="550" y="136" text-anchor="middle" fill="#6b7280" font-size="11">文号/位阶/时效/密级/章节路径</text><text x="550" y="154" text-anchor="middle" fill="#6b7280" font-size="11">切得细 + 组装得回来</text>
+<rect x="680" y="92" width="180" height="80" rx="8" fill="#fff" stroke="#dc2626"/>
+<text x="770" y="116" text-anchor="middle" fill="#dc2626" font-weight="bold">Embedding</text><text x="770" y="136" text-anchor="middle" fill="#6b7280" font-size="11">中文公文适配 · Recall@K 实测</text><text x="770" y="154" text-anchor="middle" fill="#6b7280" font-size="11">选型即锁定（重嵌入成本）</text>
+<rect x="890" y="92" width="270" height="80" rx="8" fill="#fff" stroke="#dc2626"/>
+<text x="1025" y="116" text-anchor="middle" fill="#dc2626" font-weight="bold">向量库(HNSW) + 倒排(BM25)</text><text x="1025" y="136" text-anchor="middle" fill="#6b7280" font-size="11">HNSW = 分层跳表+小世界图 ≈ O(logN)</text><text x="1025" y="154" text-anchor="middle" fill="#6b7280" font-size="11">稠密管措辞鸿沟 · 稀疏管文号精确</text>
+<line x1="210" y1="132" x2="240" y2="132" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="420" y1="132" x2="450" y2="132" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="650" y1="132" x2="680" y2="132" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="860" y1="132" x2="890" y2="132" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<!-- online -->
+<rect x="20" y="230" width="1160" height="220" rx="12" fill="#fff7ed" stroke="#d97706" stroke-dasharray="6 4"/>
+<text x="600" y="254" text-anchor="middle" fill="#d97706" font-weight="bold">通路二 · 在线问答管道（两道纯代码闸门横插前后）</text>
+<rect x="40" y="272" width="150" height="76" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="115" y="298" text-anchor="middle" fill="#dc2626" font-weight="bold">闸门 A · 权限前置</text><text x="115" y="318" text-anchor="middle" fill="#6b7280" font-size="11">先圈集合再算相似度</text><text x="115" y="336" text-anchor="middle" fill="#6b7280" font-size="11">后置过滤 = 上下文污染</text>
+<rect x="220" y="272" width="150" height="76" rx="8" fill="#fff" stroke="#d97706"/>
+<text x="295" y="298" text-anchor="middle" fill="#d97706" font-weight="bold">直击单列</text><text x="295" y="318" text-anchor="middle" fill="#6b7280" font-size="11">top_k=1 / 阈值 0.85</text><text x="295" y="336" text-anchor="middle" fill="#6b7280" font-size="11">错命中≫漏命中 · 命中15-35%</text>
+<rect x="400" y="272" width="180" height="76" rx="8" fill="#fff" stroke="#d97706"/>
+<text x="490" y="298" text-anchor="middle" fill="#d97706" font-weight="bold">混合检索 top_k=15</text><text x="490" y="318" text-anchor="middle" fill="#6b7280" font-size="11">召回阶段任务是「别漏」</text><text x="490" y="336" text-anchor="middle" fill="#6b7280" font-size="11">向量分不可跨查询比 → 不直接砍阈值</text>
+<rect x="610" y="272" width="150" height="76" rx="8" fill="#fff" stroke="#d97706"/>
+<text x="685" y="298" text-anchor="middle" fill="#d97706" font-weight="bold">Rerank → 5</text><text x="685" y="318" text-anchor="middle" fill="#6b7280" font-size="11">精排统一量纲当裁判</text><text x="685" y="336" text-anchor="middle" fill="#6b7280" font-size="11">阈值只在 Rerank 生效</text>
+<rect x="790" y="272" width="150" height="76" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="865" y="298" text-anchor="middle" fill="#2563eb" font-weight="bold">规则层校验</text><text x="865" y="318" text-anchor="middle" fill="#6b7280" font-size="11">时效六态枚举</text><text x="865" y="336" text-anchor="middle" fill="#6b7280" font-size="11">检索管相关 代码管有效</text>
+<rect x="970" y="272" width="190" height="76" rx="8" fill="#fff" stroke="#d97706"/>
+<text x="1065" y="298" text-anchor="middle" fill="#d97706" font-weight="bold">生成 temperature=0</text><text x="1065" y="318" text-anchor="middle" fill="#6b7280" font-size="11">只基于条款 · 必须带引用</text><text x="1065" y="336" text-anchor="middle" fill="#6b7280" font-size="11">软约束降发散</text>
+<rect x="220" y="362" width="940" height="66" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="690" y="388" text-anchor="middle" fill="#dc2626" font-weight="bold">闸门 B · 输出前四条核验：文号 ✓ 条款 ✓ quote 逐字 ≥0.95（允许空白不许改词）✓ 权限复核 ✓</text>
+<text x="690" y="408" text-anchor="middle" fill="#6b7280" font-size="11">幻觉从「不可检测」变「可检测」——引用可穷举、可字符串比对是政策场景的独特红利；不过 → 降级档（仅原文 / 拒答+线索）</text>
+<line x1="190" y1="310" x2="220" y2="310" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="370" y1="310" x2="400" y2="310" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="580" y1="310" x2="610" y2="310" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="760" y1="310" x2="790" y2="310" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="940" y1="310" x2="970" y2="310" stroke="#dc2626" stroke-width="2" marker-end="url(#a5)"/>
+<!-- feedback -->
+<rect x="20" y="480" width="1160" height="110" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-dasharray="6 4"/>
+<text x="600" y="504" text-anchor="middle" fill="#2563eb" font-weight="bold">通路三 · 反馈管道（玩具到产品的分水岭）</text>
+<rect x="60" y="520" width="340" height="52" rx="8" fill="#fff" stroke="#2563eb"/>
+<text x="230" y="542" text-anchor="middle" fill="#2563eb" font-weight="bold">点赞点踩 / 引用点击 / 拒答转人工率回流</text><text x="230" y="560" text-anchor="middle" fill="#6b7280" font-size="11">迭代评测集与检索参数</text>
+<rect x="440" y="520" width="340" height="52" rx="8" fill="#fff" stroke="#2563eb"/>
+<text x="610" y="542" text-anchor="middle" fill="#2563eb" font-weight="bold">分层评估：检索 Recall@K · 规则全量回归 · 生成引用真实率</text><text x="610" y="560" text-anchor="middle" fill="#6b7280" font-size="11">每层独立指标，问题定位到层</text>
+<rect x="820" y="520" width="340" height="52" rx="8" fill="#fff" stroke="#2563eb"/>
+<text x="990" y="542" text-anchor="middle" fill="#2563eb" font-weight="bold">直击运营：命中率 15–35% · 淘汰率 5–10%</text><text x="990" y="560" text-anchor="middle" fill="#6b7280" font-size="11">头部问题跳过生成链路，延迟降 ≥40%</text>
+</g>
+</svg>
+<div class="legend"><span><i style="background:#f8fafc"></i>离线知识通路</span><span><i style="background:#fff7ed"></i>在线问答通路</span><span><i style="background:#eff6ff"></i>反馈通路</span><span><i style="background:#fef2f2"></i>两道闸门（纯代码）</span></div>
+<p class="note"><b>开口第一句：</b>「离线存向量，在线查向量；改写、重排、标引用三步拉开档次；权限前置和引用核验是本场景的两道生死闸门。」 追问纵深见 <b>20-RAG八股文追问链</b>（10 条）。</p>
+</div>
+
+<p class="sub" style="text-align:center">维护规则：本图只做「找北」，口径与各追问链、02-AI智能体/03 设计文档一致；项目参数变更时同步更新图中数字。</p>
+</div>
+</body>
+</html>

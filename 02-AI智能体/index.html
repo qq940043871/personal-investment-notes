@@ -166,7 +166,7 @@
                         <a href="#" onclick="loadPage('README.md')"
                             class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
                             <i class="fas fa-book mr-3"></i>
-                            <span>目录说明 · README</span>
+                            <span>README</span>
                         </a>
                     </div>
 
@@ -174,43 +174,65 @@
                         <a href="#" onclick="loadPage('00-导航.md')"
                             class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
                             <i class="fas fa-compass mr-3"></i>
-                            <span>总导航 · 主题与权威源</span>
+                            <span>00-导航</span>
                         </a>
                     </div>
+
+                    <div class="nav-item">
+                        <a href="#" onclick="loadPage('99-一页速记卡.md')"
+                            class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
+                            <i class="fas fa-bolt mr-3"></i>
+                            <span>99-一页速记卡</span>
+                        </a>
+                    </div>
+
                     <div class="nav-item">
                         <a href="#" onclick="loadPage('AgentHarness-实现梳理.md')"
                             class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
                             <i class="fas fa-diagram-project mr-3"></i>
-                            <span>Agent Harness 实现梳理（个人储备）</span>
+                            <span>AgentHarness-实现梳理</span>
                         </a>
                     </div>
 
-                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">业务设计</div>
+                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">设计与实战</div>
 
                     <div class="nav-item">
                         <a href="#" onclick="toggleMainMenu('design')"
                             class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
                             <div class="flex items-center">
                                 <i class="fas fa-sitemap mr-3"></i>
-                                <span>业务设计（7 篇）</span>
+                                <span>设计与实战（5 篇）</span>
                             </div>
                             <i class="fas fa-chevron-right transition-transform duration-200 rotate-90" id="design-chevron"></i>
                         </a>
                         <div class="submenu ml-8 expanded" id="design-submenu">
                             <a href="#" onclick="loadPage('01-定位与项目价值.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">01-定位与项目价值</a>
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">01-定位与项目价值</a>
                             <a href="#" onclick="loadPage('02-技术原型复盘.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">02-技术原型复盘</a>
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-技术原型复盘</a>
                             <a href="#" onclick="loadPage('02-2025年06月技术栈版本基线.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">02-2025年06月技术栈版本基线</a>
-                            <a href="#" onclick="loadPage('03-政策解读Agent-RAG完整设计（Dify+业务中台版本）.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">03-政策解读Agent-RAG完整设计（Dify+业务中台版本）</a>
-                            <a href="#" onclick="loadPage('04-实战问题清单（主要是Dify相关的）.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">04-实战问题清单（主要是Dify相关的）</a>
-                            <a href="#" onclick="loadPage('04-Dify在2025年6月版本的限制.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">04-Dify在2025年6月版本的限制</a>
-                            <a href="#" onclick="loadPage('05-针对问题清单的改进措施和知识沉淀.md')"
-                                class="block px-4 py-2 text-gray-600 hover:text-primary">05-针对问题清单的改进措施和知识沉淀</a>
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-2025年06月技术栈版本基线</a>
+                            <a href="#" onclick="loadPage('03-政策解读Agent-RAG完整设计.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">03-政策解读Agent-RAG完整设计</a>
+                            <a href="#" onclick="loadPage('04-实战问题清单.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">04-实战问题清单</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item">
+                        <a href="#" onclick="toggleMainMenu('decide')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-scale-balanced mr-3"></i>
+                                <span>决策与面试（2 篇）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90" id="decide-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8 expanded" id="decide-submenu">
+                            <a href="#" onclick="loadPage('05-工程决策.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">05-工程决策</a>
+                            <a href="#" onclick="loadPage('06-面试准备.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">06-面试准备</a>
                         </div>
                     </div>
                 </nav>

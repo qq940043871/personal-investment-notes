@@ -16,6 +16,15 @@ Thumbs.db
 # 本地 HTML 分享包（Trae 生成的打包产物，不入库）
 .trae-html-share-packages/
 
+# Dify 本地连接配置（含 Service API Key，不入库）
+dify.local.json
+
+# Dify 插件远程调试密钥（不入库）
+.env
+
+# Dify 插件签名私钥（不入库）
+tools/dify-cli/keys/*.private.pem
+
 # 临时调试产物（图表生成过程文件）
 _tmp_mysql_index/
 _fmt_analysis.txt
@@ -25,6 +34,7 @@ tools/backup/
 
 # docx 生成流水线中间产物（stage1/stage2/working 草稿与脚本）
 output/
+tools/
 
 # 简历诊断临时辅助文件（含完整手机号，不入库）
 01-个人简历/_extract_html_text.py
@@ -35,3 +45,6 @@ output/
 01-个人简历/张锋-技术经理-工作13年.pdf
 01-个人简历/张锋-Java架构师-工作13年.html
 01-个人简历/张锋-Java架构师-工作13年.pdf
+
+# 05-作品展示
+05-作品展示

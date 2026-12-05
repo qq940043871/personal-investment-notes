@@ -6,6 +6,7 @@
     <title>Markdown Viewer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/markdown-it@13.0.1/dist/markdown-it.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             background-color: #f9fafb;
@@ -195,20 +196,20 @@
             return urlParams.get(name);
         }
         
-        // 生成文档大纲
-        function generateTOC(text) {
-            const headings = text.match(/^(#{1,3})\s+(.*)$/gm);
+        // 按 DOM 顺序给标题打锚点并生成大纲
+        // 用序号做 id，避免中文标题被过滤成空字符串导致跳转失效
+        function buildTOC() {
+            const contentEl = document.getElementById('content');
+            const headings = contentEl.querySelectorAll('h1, h2, h3');
             const toc = [];
-            
-            if (headings) {
-                headings.forEach(heading => {
-                    const level = heading.match(/^#{1,3}/)[0].length;
-                    const title = heading.replace(/^#{1,3}\s+/, '');
-                    const id = title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-                    toc.push({ level, title, id });
-                });
-            }
-            
+
+            headings.forEach((el, index) => {
+                const level = Number(el.tagName.substring(1));
+                const id = 'heading-' + index;
+                el.id = id;
+                toc.push({ level, title: el.textContent.trim(), id });
+            });
+
             return toc;
         }
         
@@ -237,14 +238,6 @@
                 
                 li.appendChild(a);
                 tocElement.appendChild(li);
-            });
-        }
-        
-        // 为标题添加ID
-        function addHeadingIds(html) {
-            return html.replace(/<h([1-3])>(.*?)<\/h[1-3]>/g, (match, level, title) => {
-                const id = title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-                return `<h${level} id="${id}">${title}</h${level}>`;
             });
         }
         
@@ -281,18 +274,14 @@
                     return response.text();
                 })
                 .then(text => {
-                    // 生成大纲
-                    const toc = generateTOC(text);
-                    renderTOC(toc);
-                    
                     // 渲染Markdown
                     const md = window.markdownit();
-                    let html = md.render(text);
-                    
-                    // 为标题添加ID
-                    html = addHeadingIds(html);
-                    
+                    const html = md.render(text);
+
                     document.getElementById('content').innerHTML = html;
+
+                    // 大纲必须在内容插入 DOM 之后生成，才能拿到真实标题节点
+                    renderTOC(buildTOC());
                 })
                 .catch(error => {
                     document.getElementById('content').innerHTML = `<h1>Error</h1><p>Failed to load markdown file: ${error.message}</p>`;

@@ -2612,6 +2612,18 @@
       <div class="bank-grid" id="bankGrid">
         <!-- 由 JS 渲染 -->
       </div>
+
+      <div class="section-header">
+        <div class="section-title"><span class="section-title-bar"></span>题库门户</div>
+        <div class="section-more tap" onclick="window.open('03-技术真题/index.html','_blank')">
+          目录入口
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+
+      <div class="bank-grid" id="bankPortalGrid">
+        <!-- 门户入口卡：由 JS 渲染 -->
+      </div>
     </section>
 
     <!-- ========== 页面：现货贸易（B2B 现货项目 + 交易系统问题指南） ========== -->
@@ -3314,12 +3326,19 @@ var WorkbenchDB = (function () {
 
 /* ===== 业务数据 ===== */
 
-// 题库分类数据（03-技术真题/01-八股文与深度整理；md 为唯一源件，html 派生件已按精简方案移除，14/15/16 为专题件）
+// 题库分类数据（03-技术真题/01-八股文与深度整理；md 为唯一源件，html 派生件已按精简方案移除，14/15/16 为专题件；00 为结合索引，17-20 为 AI 线，21 为笔试速练）
 var BANK_CATEGORIES = [
-  { key: 'java', title: 'Java 面试题', desc: 'JVM/并发/集合/Spring', count: 2, icon: 'code', color: 'cyan',
+  { key: 'index', title: '真题 × 项目索引', desc: '21 篇真题的项目锚点总账 + 技术全景图（找北入口）', count: 2, icon: 'search', color: 'cyan',
+    files: [
+      { name: '00-项目结合索引', type: 'md', path: '03-技术真题/01-八股文与深度整理/00-项目结合索引.md' },
+      { name: '02-技术全景图', type: 'html', path: '03-技术真题/02-技术全景图.html' }
+    ]
+  },
+  { key: 'java', title: 'Java 面试题', desc: 'JVM/并发/集合/Spring + 笔试算法速练', count: 3, icon: 'code', color: 'cyan',
     files: [
       { name: '01-Java面试题深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/01-Java面试题深度整理.md' },
-      { name: '02-Java深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/02-Java深度八股文.md' }
+      { name: '02-Java深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/02-Java深度八股文.md' },
+      { name: '21-Java笔试真题与算法速练', type: 'md', path: '03-技术真题/01-八股文与深度整理/21-Java笔试真题与算法速练.md' }
     ]
   },
   { key: 'mysql', title: 'MySQL 面试题', desc: '索引/事务/锁/优化', count: 4, icon: 'database', color: 'purple',
@@ -3355,6 +3374,14 @@ var BANK_CATEGORIES = [
       { name: '13-网络连接类型八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/13-网络连接类型八股文.md' },
       { name: '14-Canal弱项深度整理', type: 'md', path: '03-技术真题/01-八股文与深度整理/14-Canal弱项深度整理.md' },
       { name: '16-五大中间件数据结构与算法全景', type: 'md', path: '03-技术真题/01-八股文与深度整理/16-五大中间件数据结构与算法全景.md' }
+    ]
+  },
+  { key: 'ai', title: 'Agent / RAG 面试题', desc: 'Agent 编排 / RAG 检索 / 追问链（锚定政策解读 Agent）', count: 4, icon: 'zap', color: 'purple',
+    files: [
+      { name: '17-Agent深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/17-Agent深度八股文.md' },
+      { name: '18-RAG深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/18-RAG深度八股文.md' },
+      { name: '19-Agent八股文追问链', type: 'md', path: '03-技术真题/01-八股文与深度整理/19-Agent八股文追问链.md' },
+      { name: '20-RAG八股文追问链', type: 'md', path: '03-技术真题/01-八股文与深度整理/20-RAG八股文追问链.md' }
     ]
   }
 ];
@@ -3660,6 +3687,19 @@ function renderBankGrid() {
   var r = renderFlatCategoryCards(BANK_CATEGORIES);
   $('bankGrid').innerHTML = r.html;
   $('bankCount').textContent = r.total + ' 份';
+  // 门户入口卡：跳 03-技术真题/ 目录门户（侧边栏菜单 + md 阅读器）
+  if ($('bankPortalGrid')) {
+    $('bankPortalGrid').innerHTML =
+      '<div class="bank-card cyan tap" onclick="window.open(\'03-技术真题/index.html\',\'_blank\')">' +
+      '<div class="bank-top">' +
+      '<div class="bank-icon cyan">' + getIcon('layout') + '</div>' +
+      '<span class="bank-count">目录门户</span>' +
+      '</div>' +
+      '<div class="bank-info">' +
+      '<div class="bank-title">技术真题 · 八股题库门户</div>' +
+      '<div class="bank-desc">22 篇真题按主题分组的侧边栏菜单（Java / MySQL / Redis / Nginx / 中间件 / Agent·RAG）+ 技术全景图，配合「真题 × 项目索引」使用</div>' +
+      '</div></div>';
+  }
 }
 
 // 渲染真题网格：平铺所有题目（目录已移除时为空）
@@ -3840,26 +3880,26 @@ var AI_AGENT_CORE = [
     icon: 'zap', color: 'purple', badge: '主线', path: '00-面试计划/03-项目叙事-AI.md' },
   { title: '00-导航', desc: '业务设计层导览 + 平台定位与项目价值口径',
     icon: 'search', color: 'cyan', badge: '总览', path: '02-AI智能体/00-导航.md' },
-  { title: '03-政策解读Agent-RAG完整设计（Dify+业务中台版本）', desc: '确定性交给代码、只把"翻译成人话"交给模型（电力政策解读 · Dify + 业务中台版）',
-    icon: 'layers', color: 'green', badge: '设计', path: '02-AI智能体/03-政策解读Agent-RAG完整设计（Dify+业务中台版本）.md' },
+  { title: '03-政策解读Agent-RAG完整设计', desc: '确定性交给代码、只把"翻译成人话"交给模型（电力政策解读 · Dify + 业务中台版）',
+    icon: 'layers', color: 'green', badge: '设计', path: '02-AI智能体/03-政策解读Agent-RAG完整设计.md' },
   { title: '02-技术原型复盘', desc: '六路底座选型对比 + 插件化开发原则（不修改 Dify 核心代码）',
     icon: 'target', color: 'warm', badge: '选型', path: '02-AI智能体/02-技术原型复盘.md' },
-  { title: '02-2025年06月技术栈版本基线', desc: '选型期技术栈现场：Dify 1.5.0 / MinerU 2.0.6 / vLLM 0.9.1 / Ollama v0.9.4 / GPUStack 0.6.2',
-    icon: 'clock', color: 'blue', badge: '版本', path: '02-AI智能体/02-2025年06月技术栈版本基线.md' }
+  { title: '02-2025年06月技术栈版本基线', desc: '选型期技术栈现场 + Dify 1.5.0 能力边界：Dify 1.5.0 / MinerU 2.0.6 / vLLM 0.9.1 / Ollama v0.9.4 / GPUStack 0.6.2',
+    icon: 'clock', color: 'blue', badge: '版本+边界', path: '02-AI智能体/02-2025年06月技术栈版本基线.md' }
 ];
 
 var AI_AGENT_GROUPS = [
-  { title: '01 定位 → 05 改进措施 · 七篇结构化目录', icon: 'layers', files: [
-    { name: '01 定位与项目价值（§8.1 三条硬约束）', type: 'md', path: '02-AI智能体/01-定位与项目价值.md' },
+  { title: '01 定位 → 06 面试准备 · 设计 / 决策 / 面试三件套', icon: 'layers', files: [
+    { name: '01-定位与项目价值', type: 'md', path: '02-AI智能体/01-定位与项目价值.md' },
     { name: '02-技术原型复盘', type: 'md', path: '02-AI智能体/02-技术原型复盘.md' },
     { name: '02-2025年06月技术栈版本基线', type: 'md', path: '02-AI智能体/02-2025年06月技术栈版本基线.md' },
-    { name: '03-政策解读Agent-RAG完整设计（Dify+业务中台版本）', type: 'md', path: '02-AI智能体/03-政策解读Agent-RAG完整设计（Dify+业务中台版本）.md' },
-    { name: '04-实战问题清单（主要是Dify相关的）', type: 'md', path: '02-AI智能体/04-实战问题清单（主要是Dify相关的）.md' },
-    { name: '04-Dify在2025年6月版本的限制', type: 'md', path: '02-AI智能体/04-Dify在2025年6月版本的限制.md' },
-    { name: '05-针对问题清单的改进措施和知识沉淀', type: 'md', path: '02-AI智能体/05-针对问题清单的改进措施和知识沉淀.md' }
+    { name: '03-政策解读Agent-RAG完整设计', type: 'md', path: '02-AI智能体/03-政策解读Agent-RAG完整设计.md' },
+    { name: '04-实战问题清单', type: 'md', path: '02-AI智能体/04-实战问题清单.md' },
+    { name: '05-工程决策', type: 'md', path: '02-AI智能体/05-工程决策.md' },
+    { name: '06-面试准备', type: 'md', path: '02-AI智能体/06-面试准备.md' }
   ] },
   { title: 'AgentHarness-实现梳理', icon: 'diagram-project', files: [
-    { name: 'WorkBuddy / CodeBuddy 类 Agent Harness 是怎么实现的', type: 'md', path: '02-AI智能体/AgentHarness-实现梳理.md' }
+    { name: 'AgentHarness-实现梳理', type: 'md', path: '02-AI智能体/AgentHarness-实现梳理.md' }
   ] }
 ];
 
@@ -4347,7 +4387,7 @@ var AI_STEPS = [
     q: '「这 AI 平台跟电力政策解读到底怎么咬合？」',
     chips: ['市场规则 ≠ 法规，建库必须分开', '电价数据必须带时点，中间态不是终态', '写操作不开放，一律转工单', '查数按角色 × 地域双维槽位'],
     src: '平台定位 §8.1 · 政策解读 §17 电力业务落地映射',
-    path: '02-AI智能体/03-政策解读Agent-RAG完整设计（Dify+业务中台版本）.md', key: true },
+    path: '02-AI智能体/03-政策解读Agent-RAG完整设计.md', key: true },
 
   { n: 12, act: '第五幕 · 敢不敢上线', title: '护栏七层 + 上线准入清单',
     q: '「这套东西凭什么敢上线？」——你怎么证明护栏是真的，不是写在提示词里的愿望？',
