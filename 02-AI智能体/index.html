@@ -43,6 +43,14 @@
             border-left: 4px solid #7C3AED;
         }
 
+        /* 当前页面高亮：用 inset 阴影画左侧色条，避免 border 挤压布局 */
+        aside a.active {
+            background-color: #EDE9FE;
+            color: #7C3AED !important;
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 #7C3AED;
+        }
+
         #mainFrame {
             width: 100%;
             height: 100%;
@@ -158,12 +166,14 @@
     <div class="flex flex-col min-h-screen">
         <div class="flex flex-1">
             <div id="sidebar-overlay" class="sidebar-overlay"></div>
-            <aside id="sidebar" class="w-64 bg-white shadow-md h-screen sticky top-16 overflow-y-auto md:block hidden">
+            <aside id="sidebar"
+                class="w-64 bg-white shadow-md h-screen sticky top-16 overflow-y-auto md:block hidden">
                 <nav class="py-4">
+                    <!-- 总览 -->
                     <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-2">总览</div>
 
                     <div class="nav-item">
-                        <a href="#" onclick="loadPage('README.md')"
+                        <a href="#" data-page="README.md" onclick="loadPage('README.md')"
                             class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
                             <i class="fas fa-book mr-3"></i>
                             <span>README</span>
@@ -171,75 +181,207 @@
                     </div>
 
                     <div class="nav-item">
-                        <a href="#" onclick="loadPage('00-导航.md')"
+                        <a href="#" data-page="00-导航.md" onclick="loadPage('00-导航.md')"
                             class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
                             <i class="fas fa-compass mr-3"></i>
                             <span>00-导航</span>
                         </a>
                     </div>
 
+                    <!-- 01-项目背景 -->
                     <div class="nav-item">
-                        <a href="#" onclick="loadPage('99-一页速记卡.md')"
+                        <a href="#" data-page="01-项目背景/01-定位与项目价值.md" onclick="loadPage('01-项目背景/01-定位与项目价值.md')"
                             class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
-                            <i class="fas fa-bolt mr-3"></i>
-                            <span>99-一页速记卡</span>
+                            <i class="fas fa-lightbulb mr-3"></i>
+                            <span>01-定位与项目价值</span>
                         </a>
                     </div>
 
+                    <!-- 02-技术选型与组件 -->
+                    <div class="nav-item mt-4">
+                        <a href="#" onclick="toggleMainMenu('tech')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-layer-group mr-3"></i>
+                                <span>02-技术选型与组件（7 篇）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90"
+                                id="tech-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8 expanded" id="tech-submenu">
+                            <a href="#" data-page="02-技术选型与组件/01-技术原型复盘.md" onclick="loadPage('02-技术选型与组件/01-技术原型复盘.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">01-技术原型复盘</a>
+                            <a href="#" data-page="02-技术选型与组件/02-2025年06月技术栈版本基线.md"
+                                onclick="loadPage('02-技术选型与组件/02-2025年06月技术栈版本基线.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-2025年06月技术栈版本基线</a>
+                            <a href="#" data-page="02-技术选型与组件/03-Dify第三方插件与依赖选型清单.md"
+                                onclick="loadPage('02-技术选型与组件/03-Dify第三方插件与依赖选型清单.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">03-Dify第三方插件与依赖选型清单</a>
+                            <a href="#" data-page="02-技术选型与组件/04-MinerU源码级PDF解析链路.md"
+                                onclick="loadPage('02-技术选型与组件/04-MinerU源码级PDF解析链路.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">04-MinerU源码级PDF解析链路</a>
+                            <a href="#" data-page="02-技术选型与组件/05-Dify1.5.0源码级ChatFlow与RAG执行链路.md"
+                                onclick="loadPage('02-技术选型与组件/05-Dify1.5.0源码级ChatFlow与RAG执行链路.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">05-Dify1.5.0源码级ChatFlow与RAG执行链路</a>
+                            <a href="#" data-page="02-技术选型与组件/06-模型与硬件性能基线.md"
+                                onclick="loadPage('02-技术选型与组件/06-模型与硬件性能基线.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">06-模型与硬件性能基线</a>
+                            <a href="#" data-page="02-技术选型与组件/07-Dify1.5.0全流程技术栈与模型清单.md"
+                                onclick="loadPage('02-技术选型与组件/07-Dify1.5.0全流程技术栈与模型清单.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">07-Dify1.5.0全流程技术栈与模型清单</a>
+                        </div>
+                    </div>
+
+                    <!-- 03-完整业务流程 -->
                     <div class="nav-item">
-                        <a href="#" onclick="loadPage('AgentHarness-实现梳理.md')"
+                        <a href="#" data-page="03-完整业务流程/01-政策解读Agent-RAG完整设计.md"
+                            onclick="loadPage('03-完整业务流程/01-政策解读Agent-RAG完整设计.md')"
+                            class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
+                            <i class="fas fa-brain mr-3"></i>
+                            <span>03-政策解读Agent-RAG完整设计</span>
+                        </a>
+                    </div>
+
+                    <!-- 04-关键步骤 -->
+                    <div class="nav-item mt-4">
+                        <a href="#" onclick="toggleMainMenu('steps')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-list-check mr-3"></i>
+                                <span>04-关键步骤（3 篇）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90"
+                                id="steps-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8 expanded" id="steps-submenu">
+                            <a href="#" data-page="04-关键步骤/01-知识库分级与建库方案.md"
+                                onclick="loadPage('04-关键步骤/01-知识库分级与建库方案.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">01-知识库分级与建库方案</a>
+                            <a href="#" data-page="04-关键步骤/02-政策文件PDF解析深度问题与解法.md"
+                                onclick="loadPage('04-关键步骤/02-政策文件PDF解析深度问题与解法.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-政策文件PDF解析深度问题与解法</a>
+                            <a href="#" data-page="04-关键步骤/03-FAQ敏感分级与角色召回速查.md"
+                                onclick="loadPage('04-关键步骤/03-FAQ敏感分级与角色召回速查.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">03-FAQ敏感分级与角色召回速查</a>
+                        </div>
+                    </div>
+
+                    <!-- 05-评测体系 -->
+                    <div class="nav-item mt-4">
+                        <a href="#" onclick="toggleMainMenu('eval')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-line mr-3"></i>
+                                <span>05-评测体系（2 篇）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90"
+                                id="eval-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8 expanded" id="eval-submenu">
+                            <a href="#" data-page="05-评测体系/01-Dify1.5.0召回测试与Langfuse接入实战.md"
+                                onclick="loadPage('05-评测体系/01-Dify1.5.0召回测试与Langfuse接入实战.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">01-Dify1.5.0召回测试与Langfuse接入实战</a>
+                            <a href="#" data-page="05-评测体系/02-AI平台可观测落地路线-P0P1P2.md"
+                                onclick="loadPage('05-评测体系/02-AI平台可观测落地路线-P0P1P2.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-AI平台可观测落地路线 P0P1P2</a>
+                        </div>
+                    </div>
+
+                    <!-- 06-踩过的坑 -->
+                    <div class="nav-item">
+                        <a href="#" data-page="06-踩过的坑/01-实战问题清单.md"
+                            onclick="loadPage('06-踩过的坑/01-实战问题清单.md')"
+                            class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
+                            <i class="fas fa-triangle-exclamation mr-3"></i>
+                            <span>06-实战问题清单</span>
+                        </a>
+                    </div>
+
+                    <!-- 07-持续集成与迭代 -->
+                    <div class="nav-item mt-4">
+                        <a href="#" onclick="toggleMainMenu('ci')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-rotate mr-3"></i>
+                                <span>07-持续集成与迭代（3 篇）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90"
+                                id="ci-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8 expanded" id="ci-submenu">
+                            <a href="#" data-page="07-持续集成与迭代/01-工程决策.md" onclick="loadPage('07-持续集成与迭代/01-工程决策.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">01-工程决策</a>
+                            <a href="#" data-page="07-持续集成与迭代/02-Agent版本路由与灰度发布方案评审.md"
+                                onclick="loadPage('07-持续集成与迭代/02-Agent版本路由与灰度发布方案评审.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-Agent版本路由与灰度发布方案评审</a>
+                            <a href="#" data-page="07-持续集成与迭代/03-CICD落地方案.md"
+                                onclick="loadPage('07-持续集成与迭代/03-CICD落地方案.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">03-CICD落地方案</a>
+                        </div>
+                    </div>
+
+                    <!-- 附录 -->
+                    <div class="nav-item mt-4">
+                        <a href="#" onclick="toggleMainMenu('appendix')"
+                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
+                            <div class="flex items-center">
+                                <i class="fas fa-bookmark mr-3"></i>
+                                <span>附录（4 篇）</span>
+                            </div>
+                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90"
+                                id="appendix-chevron"></i>
+                        </a>
+                        <div class="submenu ml-8" id="appendix-submenu">
+                            <a href="#" data-page="附录/01-Dify1.5.0数据库表结构全览.md"
+                                onclick="loadPage('附录/01-Dify1.5.0数据库表结构全览.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">01-Dify1.5.0数据库表结构全览</a>
+                            <a href="#" data-page="附录/02-一页速记卡.md"
+                                onclick="loadPage('附录/02-一页速记卡.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-一页速记卡</a>
+                            <a href="#" data-page="附录/03-面试准备.md"
+                                onclick="loadPage('附录/03-面试准备.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">03-面试准备</a>
+                            <a href="#" data-page="附录/04-面试边界地图.md"
+                                onclick="loadPage('附录/04-面试边界地图.md')"
+                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">04-面试边界地图</a>
+                        </div>
+                    </div>
+
+                    <!-- 个人技术储备 -->
+                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">个人技术储备</div>
+
+                    <div class="nav-item">
+                        <a href="#" data-page="../个人储备/AgentHarness-实现梳理.md"
+                            onclick="loadPage('../个人储备/AgentHarness-实现梳理.md')"
                             class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
                             <i class="fas fa-diagram-project mr-3"></i>
                             <span>AgentHarness-实现梳理</span>
                         </a>
                     </div>
 
-                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4">设计与实战</div>
-
                     <div class="nav-item">
-                        <a href="#" onclick="toggleMainMenu('design')"
-                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
-                            <div class="flex items-center">
-                                <i class="fas fa-sitemap mr-3"></i>
-                                <span>设计与实战（5 篇）</span>
-                            </div>
-                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90" id="design-chevron"></i>
+                        <a href="#" data-page="../个人储备/13-大模型能力是怎么炼出来的-训练机制与配置开关对照.md"
+                            onclick="loadPage('../个人储备/13-大模型能力是怎么炼出来的-训练机制与配置开关对照.md')"
+                            class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
+                            <i class="fas fa-microchip mr-3"></i>
+                            <span>13-大模型能力是怎么炼出来的</span>
                         </a>
-                        <div class="submenu ml-8 expanded" id="design-submenu">
-                            <a href="#" onclick="loadPage('01-定位与项目价值.md')"
-                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">01-定位与项目价值</a>
-                            <a href="#" onclick="loadPage('02-技术原型复盘.md')"
-                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-技术原型复盘</a>
-                            <a href="#" onclick="loadPage('02-2025年06月技术栈版本基线.md')"
-                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">02-2025年06月技术栈版本基线</a>
-                            <a href="#" onclick="loadPage('03-政策解读Agent-RAG完整设计.md')"
-                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">03-政策解读Agent-RAG完整设计</a>
-                            <a href="#" onclick="loadPage('04-实战问题清单.md')"
-                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">04-实战问题清单</a>
-                        </div>
                     </div>
 
                     <div class="nav-item">
-                        <a href="#" onclick="toggleMainMenu('decide')"
-                            class="flex items-center justify-between px-4 py-3 text-gray-700 hover:text-primary">
-                            <div class="flex items-center">
-                                <i class="fas fa-scale-balanced mr-3"></i>
-                                <span>决策与面试（2 篇）</span>
-                            </div>
-                            <i class="fas fa-chevron-right transition-transform duration-200 rotate-90" id="decide-chevron"></i>
+                        <a href="#" data-page="../个人储备/16-技术栈与模型全清单.md"
+                            onclick="loadPage('../个人储备/16-技术栈与模型全清单.md')"
+                            class="flex items-center px-4 py-3 text-gray-700 hover:text-primary">
+                            <i class="fas fa-cubes mr-3"></i>
+                            <span>16-技术栈与模型全清单</span>
                         </a>
-                        <div class="submenu ml-8 expanded" id="decide-submenu">
-                            <a href="#" onclick="loadPage('05-工程决策.md')"
-                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">05-工程决策</a>
-                            <a href="#" onclick="loadPage('06-面试准备.md')"
-                                class="block px-4 py-2 text-sm leading-5 text-gray-600 hover:text-primary">06-面试准备</a>
-                        </div>
                     </div>
                 </nav>
             </aside>
 
             <main class="flex-1 p-6 portal-container">
-                <iframe id="mainFrame" src="md-viewer.html?file=00-导航.md" class="w-full h-full border-0 rounded-lg shadow"></iframe>
+                <iframe id="mainFrame" src="md-viewer.html?file=00-导航.md"
+                    class="w-full h-full border-0 rounded-lg shadow"></iframe>
             </main>
         </div>
 
@@ -251,7 +393,8 @@
                 <div class="flex space-x-4">
                     <a href="../index.html" class="text-gray-600 hover:text-primary text-sm">工作台</a>
                     <a href="../02-现货贸易/index.html" class="text-gray-600 hover:text-primary text-sm">现货贸易</a>
-                    <a href="00-导航.md" class="text-gray-600 hover:text-primary text-sm">目录导航</a>
+                    <a href="#" onclick="loadPage('00-导航.md')"
+                        class="text-gray-600 hover:text-primary text-sm">目录导航</a>
                 </div>
             </div>
         </footer>
@@ -268,20 +411,42 @@
             }
         }
 
+        // 高亮当前页；若目标在折叠分组内则自动展开该分组
+        function setActive(page) {
+            document.querySelectorAll('aside a[data-page]').forEach(function (a) {
+                a.classList.remove('active');
+            });
+
+            const target = document.querySelector('aside a[data-page="' + page + '"]');
+            if (!target) return;
+
+            target.classList.add('active');
+
+            const submenu = target.closest('.submenu');
+            if (submenu && !submenu.classList.contains('expanded')) {
+                submenu.classList.add('expanded');
+                const menuId = submenu.id.replace('-submenu', '');
+                const chevron = document.getElementById(menuId + '-chevron');
+                if (chevron) chevron.classList.add('rotate-90');
+            }
+        }
+
         function loadPage(page) {
             const mainFrame = document.getElementById('mainFrame');
             if (mainFrame) {
-                // 检查是否为MD文件
                 if (page.endsWith('.md')) {
-                    // 使用md-viewer.html来渲染MD文件
                     mainFrame.src = `md-viewer.html?file=${encodeURIComponent(page)}`;
                 } else {
                     mainFrame.src = page;
                 }
             }
+            setActive(page);
         }
 
         document.addEventListener('DOMContentLoaded', function () {
+            // 初始高亮与 iframe 默认页保持一致
+            setActive('00-导航.md');
+
             // 汉堡菜单切换
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');

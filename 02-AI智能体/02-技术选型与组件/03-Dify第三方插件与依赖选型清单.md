@@ -1,8 +1,8 @@
 # 03 · Dify 第三方插件与依赖包选型清单（1.5.0 ↔ 1.20.0 源码实证）
 
-> **定位**：承接 [`02-2025年06月技术栈版本基线.md`](./02-2025年06月技术栈版本基线.md)，把 **Dify 1.5.0（选型期基线，2025-06-25）** 与 **Dify 1.20.0（演进终点，2026-11-18）** 两个版本的**第三方插件 + 依赖包**完整摊开——后端 Python 依赖、前端 Node 依赖、基础设施镜像、Marketplace 插件生态四张清单，并给出 1.5.0 → 1.20.0 的依赖管理架构变化。
+> **定位**：承接 [`02-技术选型与组件/02-2025年06月技术栈版本基线.md`](./02-技术选型与组件/02-2025年06月技术栈版本基线.md)，把 **Dify 1.5.0（选型期基线，2025-06-25）** 与 **Dify 1.20.0（较新版本 / 学习环境，2026-11-18）** 两个版本的**第三方插件 + 依赖包**完整摊开——后端 Python 依赖、前端 Node 依赖、基础设施镜像、Marketplace 插件生态四张清单，并给出 1.5.0 → 1.20.0 的依赖管理架构变化。
 > **数据来源**：GitHub tag 源码文件实拉（`api/pyproject.toml`、`web/package.json`、`docker/docker-compose.yaml`、Marketplace 插件页），采集时间 **2026-12-05**。所有版本号均为源码中**实际锁定的约束**，不是文档宣传值。
-> **一句话先说结论**：Dify 的依赖管理在 1.5.0 → 1.20.0 之间经历了一次**结构性重排**——向量库客户端、Trace SDK、Agent 运行时全部从核心依赖里**外置成独立插件包**，核心 `pyproject.toml` 从 ~80 个直接依赖瘦身到 ~60 个，且分了三档（Legacy / Stable / Emerging）管理。**这对"插件化、不改核心"路线的意义是：官方自己也在做依赖隔离，我们照抄这个思路即可。**
+> **一句话先说结论**：Dify 的依赖管理在 1.5.0 → 1.20.0 之间经历了一次**结构性重排**——向量库客户端、Trace SDK、Agent 运行时全部从核心依赖里**外置成独立插件包**，核心 `pyproject.toml` 从 ~80 个直接依赖瘦身到 ~60 个，且分了三档（Legacy / Stable / Emerging）管理。**这对"插件化、不改核心"路线的意义是：官方自己也在做依赖隔离，我们照抄这个思路即可。** *（环境口径：生产 = 1.5.0，1.20.0 = 学习环境；下表两版对比是版本演进事实，不表示生产已升级。）*
 
 ---
 
@@ -212,7 +212,7 @@
 
 ### 5.5 本项目相关插件版本线（选型期 → 现状）
 
-| 插件 | 2025.06（选型期） | 2026.12 | 备注 |
+| 插件 | 2025.06（选型期，生产 1.5.0） | 2026.12（学习环境，1.20.0） | 备注 |
 |---|---|---|---|
 | GPUStack Provider | **0.0.8** | **0.0.23** | 2025-01-09 上架（0.0.1）；0.0.18 起 embedding/rerank 支持视觉输入；0.0.19 起 LLM 超时可按模型配置 |
 | MinerU 工具插件 | —（2.0.x 时代插件未成型） | **0.7.0** | 插件随 MinerU 4.x 适配：自动探测 `/v1` 版本，兼容 1.x–4.x 自托管；`FILES_URL` 配置是官方 FAQ 头号坑 |
@@ -233,13 +233,15 @@
 ## 七、DSL 版本体系（工作流 YAML 的"方言"演进）
 
 > ⚠️ **先分清两套编号**：**Dify 应用版本**（1.5.0 / 1.20.0，产品发版号）与 **DSL 版本**（0.1.0 → 0.7.0，工作流 YAML 的格式版本号）是**两套独立体系**。DSL 版本跟 Dify 版本大体同步演进，但**不能互相推导**——必须看源码常量。
+>
+> ⚠️ **再分清一个概念**：DSL（Domain Specific Language，领域专用语言）是通用术语（SQL/正则/Terraform HCL 都算），但 **Dify 的工作流 DSL 是私有格式**——`kind: app` + 0.x 版本号 + graph nodes/edges 这套 schema 是 Dify 自定义的，与 Coze DSL、n8n JSON 工作流互不兼容。社区逆向工具（version-deltas.md 等）的存在说明格式开放可读，但**不是行业标准**。跨平台的标准是 MCP 与 OpenAPI。工作流 DSL 导出 = 事实上的平台锁定——这也是确定性规则外置中台的隐藏收益（迁平台时中台逻辑不陪葬）。
 
 ### 7.1 当前 DSL 版本（源码常量实证）
 
 | Dify 版本 | DSL 版本 | 常量位置 |
 |---|---|---|
 | **1.5.0（选型期基线）** | **`CURRENT_DSL_VERSION = "0.3.0"`** | `api/services/app_dsl_service.py`（内联常量） |
-| **1.20.0（演进终点）** | **`CURRENT_APP_DSL_VERSION = "0.7.0"`** | `api/constants/dsl_version.py`（独立常量文件） |
+| **1.20.0（学习环境版）** | **`CURRENT_APP_DSL_VERSION = "0.7.0"`** | `api/constants/dsl_version.py`（独立常量文件） |
 
 ### 7.2 DSL 版本全谱系（0.1.0 → 0.7.0）
 
@@ -252,7 +254,7 @@
 | **0.4.0** | v1.3.0~v1.5.x | **loop** · loop-start · loop-end（带退出条件的循环） | 多节点通用：`error_strategy`（错误处理策略）、`default_value`（默认值） |
 | **0.5.0** | v1.6.0~v1.9.x | knowledge-index（知识库索引）· datasource · datasource-empty | Knowledge Pipeline（1.9）落地的前置 |
 | **0.6.0** | v1.10.0+ | **human-input**（HITL 暂停等人工输入）· trigger-schedule · trigger-webhook · trigger-plugin | iteration：`is_parallel` / `parallel_nums`；LLM：`reasoning_format` / `structured_output`；`features.file_upload` 扩展子字段（allowed_file_types 等） |
-| **0.7.0** 🔴 | **v1.16 时代（2026-07，Agent 化）** ← **1.20.0 当前** | **agent 模式**（App mode 新增 `agent`）；前端 agent-v2 在运行 DSL 中写作 `data.type: agent, data.version: "2"` | assigner v2（新变量赋值节点，与旧 variable-assigner v1 **不是同一节点**）；Agent App 需要额外 package 结构 |
+| **0.7.0** 🔴 | **v1.16 时代（2026-07，Agent 化）** ← **1.20.0（学习环境版）** | **agent 模式**（App mode 新增 `agent`）；前端 agent-v2 在运行 DSL 中写作 `data.type: agent, data.version: "2"` | assigner v2（新变量赋值节点，与旧 variable-assigner v1 **不是同一节点**）；Agent App 需要额外 package 结构 |
 
 ### 7.3 版本兼容性判断逻辑（源码实证，`api/services/dsl_version.py`）
 
@@ -314,4 +316,4 @@ DSL 版本管 YAML 内容结构；**应用包（.ifpkg）format** 管打包传�
 
 ---
 
-*最后更新：2026-12-05。采集自 Dify GitHub tag 源码（1.5.0 / 1.20.0）与 Marketplace 实拉；版本号均为源码锁定值，未采用文档宣传值。与 `02-2025年06月技术栈版本基线.md` 配套：那份记"版本时间线"，这份记"依赖全景与选型结论"。*
+*最后更新：2026-12-05。采集自 Dify GitHub tag 源码（1.5.0 / 1.20.0）与 Marketplace 实拉；版本号均为源码锁定值，未采用文档宣传值。与 `02-技术选型与组件/02-2025年06月技术栈版本基线.md` 配套：那份记"版本时间线"，这份记"依赖全景与选型结论"。*

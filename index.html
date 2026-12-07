@@ -870,6 +870,7 @@
   .bank-card.pink::before { background: var(--pink); }
   .bank-card.green::before { background: var(--success); }
   .bank-card.orange::before { background: #FB923C; }
+  .bank-card.blue::before { background: #3B82F6; }
   .bank-top { display: flex; align-items: flex-start; justify-content: space-between; }
   .bank-icon {
     width: 40px; height: 40px; border-radius: 12px;
@@ -882,6 +883,17 @@
   .bank-icon.pink { background: rgba(244, 114, 182, 0.15); color: var(--pink); }
   .bank-icon.green { background: rgba(52, 211, 153, 0.15); color: var(--success); }
   .bank-icon.orange { background: rgba(251, 146, 60, 0.15); color: #FB923C; }
+  .bank-icon.blue { background: rgba(59, 130, 246, 0.15); color: #3B82F6; }
+  .resume-links { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .resume-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; padding: 5px 11px;
+    border-radius: 999px; background: var(--surface-2); color: var(--text-2);
+    border: 1px solid var(--border); cursor: pointer; transition: all .15s;
+    user-select: none;
+  }
+  .resume-chip:hover { background: var(--surface); border-color: var(--text-3); color: var(--text-3); }
+  .resume-chip svg { width: 13px; height: 13px; }
   .bank-count {
     font-size: 11px; color: var(--text-3);
     padding: 2px 8px;
@@ -1319,6 +1331,7 @@
   }
   .menu-doc-item:active { background: var(--surface-2); }
   .menu-doc-no { flex: none; color: var(--primary); font-weight: 700; }
+  .menu-doc-extra { flex: none; color: var(--text-3); font-weight: 700; font-size: 10px; letter-spacing: .04em; }
 
   /* ===== 面试复盘页 ===== */
   .review-item {
@@ -3452,7 +3465,8 @@ var ICONS = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
   'arrow-right': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
-  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
 };
 
 function getIcon(name) {
@@ -3611,8 +3625,8 @@ function countFiles(categories) {
   return n;
 }
 
-// 备战资料总数 = 02-现货贸易 全部文件（55：44 md + 10 html + 1 sh）+ 00-面试计划（25 md）= 81
-var TOTAL_PREP_FILES = 81;
+// 备战资料总数 = 02-现货贸易 全部文件（55：44 md + 10 html + 1 sh）+ 00-面试计划（26 md）= 82
+var TOTAL_PREP_FILES = 82;
 
 // 打开任意路径的本地资料（md 走内置阅读器）
 function openFile(path) {
@@ -3876,30 +3890,53 @@ var SPOT_GROUPS = [
 
 /* ===== AI 智能体页数据 ===== */
 var AI_AGENT_CORE = [
-  { title: '03-项目叙事-AI', desc: '主动收窄 / 三条物理约束 / RAG 排查树 / Agent 六机制',
-    icon: 'zap', color: 'purple', badge: '主线', path: '00-面试计划/03-项目叙事-AI.md' },
-  { title: '00-导航', desc: '业务设计层导览 + 平台定位与项目价值口径',
-    icon: 'search', color: 'cyan', badge: '总览', path: '02-AI智能体/00-导航.md' },
-  { title: '03-政策解读Agent-RAG完整设计', desc: '确定性交给代码、只把"翻译成人话"交给模型（电力政策解读 · Dify + 业务中台版）',
-    icon: 'layers', color: 'green', badge: '设计', path: '02-AI智能体/03-政策解读Agent-RAG完整设计.md' },
-  { title: '02-技术原型复盘', desc: '六路底座选型对比 + 插件化开发原则（不修改 Dify 核心代码）',
-    icon: 'target', color: 'warm', badge: '选型', path: '02-AI智能体/02-技术原型复盘.md' },
-  { title: '02-2025年06月技术栈版本基线', desc: '选型期技术栈现场 + Dify 1.5.0 能力边界：Dify 1.5.0 / MinerU 2.0.6 / vLLM 0.9.1 / Ollama v0.9.4 / GPUStack 0.6.2',
-    icon: 'clock', color: 'blue', badge: '版本+边界', path: '02-AI智能体/02-2025年06月技术栈版本基线.md' }
+ 
 ];
 
 var AI_AGENT_GROUPS = [
-  { title: '01 定位 → 06 面试准备 · 设计 / 决策 / 面试三件套', icon: 'layers', files: [
-    { name: '01-定位与项目价值', type: 'md', path: '02-AI智能体/01-定位与项目价值.md' },
-    { name: '02-技术原型复盘', type: 'md', path: '02-AI智能体/02-技术原型复盘.md' },
-    { name: '02-2025年06月技术栈版本基线', type: 'md', path: '02-AI智能体/02-2025年06月技术栈版本基线.md' },
-    { name: '03-政策解读Agent-RAG完整设计', type: 'md', path: '02-AI智能体/03-政策解读Agent-RAG完整设计.md' },
-    { name: '04-实战问题清单', type: 'md', path: '02-AI智能体/04-实战问题清单.md' },
-    { name: '05-工程决策', type: 'md', path: '02-AI智能体/05-工程决策.md' },
-    { name: '06-面试准备', type: 'md', path: '02-AI智能体/06-面试准备.md' }
+  { title: '01-项目背景（1 篇）', icon: 'lightbulb', files: [
+    { name: '01-定位与项目价值', type: 'md', path: '02-AI智能体/01-项目背景/01-定位与项目价值.md' }
   ] },
-  { title: 'AgentHarness-实现梳理', icon: 'diagram-project', files: [
-    { name: 'AgentHarness-实现梳理', type: 'md', path: '02-AI智能体/AgentHarness-实现梳理.md' }
+  { title: '02-技术选型与组件（8 篇）', icon: 'layers', files: [
+    { name: '01-技术原型复盘', type: 'md', path: '02-AI智能体/02-技术选型与组件/01-技术原型复盘.md' },
+    { name: '02-2025年06月技术栈版本基线', type: 'md', path: '02-AI智能体/02-技术选型与组件/02-2025年06月技术栈版本基线.md' },
+    { name: '03-Dify第三方插件与依赖选型清单', type: 'md', path: '02-AI智能体/02-技术选型与组件/03-Dify第三方插件与依赖选型清单.md' },
+    { name: '04-MinerU源码级PDF解析链路', type: 'md', path: '02-AI智能体/02-技术选型与组件/04-MinerU源码级PDF解析链路.md' },
+    { name: '05-Dify1.5.0源码级ChatFlow与RAG执行链路', type: 'md', path: '02-AI智能体/02-技术选型与组件/05-Dify1.5.0源码级ChatFlow与RAG执行链路.md' },
+    { name: '06-模型与硬件性能基线', type: 'md', path: '02-AI智能体/02-技术选型与组件/06-模型与硬件性能基线.md' },
+    { name: '07-Dify1.5.0全流程技术栈与模型清单', type: 'md', path: '02-AI智能体/02-技术选型与组件/07-Dify1.5.0全流程技术栈与模型清单.md' },
+    { name: '08-Dify1.5.0-Chatflow上下文管理机制', type: 'md', path: '02-AI智能体/02-技术选型与组件/08-Dify1.5.0-Chatflow上下文管理机制.md' }
+  ] },
+  { title: '03-完整业务流程（1 篇）', icon: 'layout', files: [
+    { name: '01-政策解读Agent-RAG完整设计', type: 'md', path: '02-AI智能体/03-完整业务流程/01-政策解读Agent-RAG完整设计.md' }
+  ] },
+  { title: '04-关键步骤（3 篇）', icon: 'list-check', files: [
+    { name: '01-知识库分级与建库方案', type: 'md', path: '02-AI智能体/04-关键步骤/01-知识库分级与建库方案.md' },
+    { name: '03-FAQ敏感分级与角色召回速查', type: 'md', path: '02-AI智能体/04-关键步骤/03-FAQ敏感分级与角色召回速查.md' }
+  ] },
+  { title: '05-评测体系（2 篇）', icon: 'trending-up', files: [
+    { name: '01-Dify1.5.0召回测试与Langfuse接入实战', type: 'md', path: '02-AI智能体/05-评测体系/01-Dify1.5.0召回测试与Langfuse接入实战.md' },
+    { name: '02-AI平台可观测落地路线-P0P1P2', type: 'md', path: '02-AI智能体/05-评测体系/02-AI平台可观测落地路线-P0P1P2.md' }
+  ] },
+  { title: '06-踩过的坑（1 篇）', icon: 'triangle-exclamation', files: [
+    { name: '01-实战问题清单', type: 'md', path: '02-AI智能体/06-踩过的坑/01-实战问题清单.md' },
+    { name: '02-政策文件PDF解析深度问题与解法', type: 'md', path: '02-AI智能体/06-踩过的坑/02-政策文件PDF解析深度问题与解法.md' },
+  ] },
+  { title: '07-持续集成与迭代（3 篇）', icon: 'rotate', files: [
+    { name: '01-工程决策', type: 'md', path: '02-AI智能体/07-持续集成与迭代/01-工程决策.md' },
+    { name: '02-Agent版本路由与灰度发布方案评审', type: 'md', path: '02-AI智能体/07-持续集成与迭代/02-Agent版本路由与灰度发布方案评审.md' },
+    { name: '03-CICD落地方案', type: 'md', path: '02-AI智能体/07-持续集成与迭代/03-CICD落地方案.md' }
+  ] },
+  { title: '附录（4 篇）', icon: 'bookmark', files: [
+    { name: '01-Dify1.5.0数据库表结构全览', type: 'md', path: '02-AI智能体/附录/01-Dify1.5.0数据库表结构全览.md' },
+    { name: '02-一页速记卡', type: 'md', path: '02-AI智能体/附录/02-一页速记卡.md' },
+    { name: '03-面试准备', type: 'md', path: '02-AI智能体/附录/03-面试准备.md' },
+    { name: '04-面试边界地图', type: 'md', path: '02-AI智能体/附录/04-面试边界地图.md' }
+  ] },
+  { title: '个人技术储备（3 篇）', icon: 'code', files: [
+    { name: 'AgentHarness-实现梳理', type: 'md', path: '个人储备/AgentHarness-实现梳理.md' },
+    { name: '13-大模型能力是怎么炼出来的-训练机制与配置开关对照', type: 'md', path: '个人储备/13-大模型能力是怎么炼出来的-训练机制与配置开关对照.md' },
+    { name: '16-技术栈与模型全清单', type: 'md', path: '个人储备/16-技术栈与模型全清单.md' }
   ] }
 ];
 
@@ -4161,12 +4198,14 @@ function renderPlanPage() {
 
 /* ===== 面试复盘页数据（简历分组：个人简历 / AI面试复盘 / 面试准备） ===== */
 var RESUME_DOCS = [
-  { title: '00-完整简历-招聘精修版', desc: '主简历定稿：口径、数字与亮点总纲', icon: 'file', color: 'cyan', badge: '主简历',
+  { title: '00-完整简历-招聘精修版', desc: '主简历定稿：口径、数字与亮点总纲（md · 内联阅读）', icon: 'file', color: 'cyan', badge: '主简历',
     path: '01-个人简历/00-完整简历-招聘精修版.md' },
-  { title: '01-简历-投递版A-技术经理', desc: '技术经理岗位投递版 HTML 简历', icon: 'file', color: 'purple', badge: '投递 A',
-    path: '01-个人简历/01-简历-投递版A-技术经理.html' },
-  { title: '02-简历-投递版B-Java架构师', desc: 'Java 架构师岗位投递版 HTML 简历', icon: 'file', color: 'warm', badge: '投递 B',
-    path: '01-个人简历/02-简历-投递版B-Java架构师.html' }
+  { title: '技术经理 · 工作13年', desc: '投递版 · 点击看 HTML 在线版，右下可存 PDF 打印版', icon: 'briefcase', color: 'purple', badge: '投递版',
+    path: '01-个人简历/张锋-技术经理-工作13年.html',
+    extra: { label: 'PDF 打印版', path: '01-个人简历/张锋-技术经理-工作13年.pdf' } },
+  { title: 'Java 架构师 · 工作13年', desc: '投递版 · 点击看 HTML 在线版，右下可存 PDF 打印版', icon: 'briefcase', color: 'warm', badge: '投递版',
+    path: '01-个人简历/张锋-Java架构师-工作13年.html',
+    extra: { label: 'PDF 打印版', path: '01-个人简历/张锋-Java架构师-工作13年.pdf' } }
 ];
 
 var REVIEW_DOCS = [
@@ -4220,6 +4259,11 @@ function renderReviewPage() {
     rHtml += '<div class="bank-info">';
     rHtml += '<div class="bank-title">' + escapeHtml(d.title) + '</div>';
     rHtml += '<div class="bank-desc">' + escapeHtml(d.desc) + '</div>';
+    if (d.extra) {
+      rHtml += '<div class="resume-links">';
+      rHtml += '<span class="resume-chip" onclick="event.stopPropagation(); openFriendly(\'' + d.extra.path.replace(/'/g, "\\'") + '\')">' + getIcon('download') + escapeHtml(d.extra.label) + '</span>';
+      rHtml += '</div>';
+    }
     rHtml += '</div></div>';
   }
   if ($('resumeGrid')) { $('resumeGrid').innerHTML = rHtml; }
@@ -4271,6 +4315,11 @@ function renderReviewPage() {
     mrHtml += '<div class="menu-doc-item" onclick="openFriendlyFromMenu(\'' + d.path.replace(/'/g, "\\'") + '\')">';
     mrHtml += '<span>' + escapeHtml(d.title) + '</span>';
     mrHtml += '</div>';
+    if (d.extra) {
+      mrHtml += '<div class="menu-doc-item" onclick="openFriendlyFromMenu(\'' + d.extra.path.replace(/'/g, "\\'") + '\')">';
+      mrHtml += '<span class="menu-doc-extra">PDF</span><span>' + escapeHtml(d.extra.label) + '</span>';
+      mrHtml += '</div>';
+    }
   }
   if ($('menuResumeDocs')) { $('menuResumeDocs').innerHTML = mrHtml; }
 
