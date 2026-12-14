@@ -484,6 +484,11 @@
   .doc-card:nth-child(2) .doc-no { background: rgba(129, 140, 248, 0.15); color: var(--secondary); }
   .doc-card:nth-child(3) .doc-no { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
   .doc-card:nth-child(4) .doc-no { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+  /* 超过 4 条的列表：循环前四色，避免第 5 条起序号没有底色 */
+  .doc-card:nth-child(4n+1) .doc-no { background: rgba(34, 211, 238, 0.15); color: var(--primary); }
+  .doc-card:nth-child(4n+2) .doc-no { background: rgba(129, 140, 248, 0.15); color: var(--secondary); }
+  .doc-card:nth-child(4n+3) .doc-no { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+  .doc-card:nth-child(4n+4) .doc-no { background: rgba(52, 211, 153, 0.15); color: var(--success); }
   .doc-body { flex: 1; min-width: 0; }
   .doc-title { font-size: 13.5px; font-weight: 700; }
   .doc-desc { font-size: 11.5px; color: var(--text-2); margin-top: 3px; line-height: 1.5; }
@@ -2274,6 +2279,21 @@
       <span>案例 · 场景</span>
     </div>
 
+    <div class="sidebar-nav-item" data-page="page-portfolio" onclick="switchTab('page-portfolio')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span>作品展示</span>
+    </div>
+
+    <div class="sidebar-nav-item" data-page="page-ecom" onclick="switchTab('page-ecom')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>内容电商</span>
+    </div>
+
+    <div class="sidebar-nav-item" data-page="page-reserve" onclick="switchTab('page-reserve')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>个人储备</span>
+    </div>
+
     <div class="sidebar-nav-item" data-page="page-me" onclick="switchTab('page-me')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span>我的</span>
@@ -2593,6 +2613,12 @@
         <span class="setting-value" id="resumeCount">-- 份</span>
       </div>
       <div class="bank-grid" id="resumeGrid"><!-- 由 JS 渲染 --></div>
+
+      <div class="section-header">
+        <div class="section-title"><span class="section-title-bar"></span>个人简历 · 00-面试复盘</div>
+        <span class="setting-value" id="resumeSubCount">-- 份</span>
+      </div>
+      <div class="doc-grid" id="resumeSubList"><!-- 由 JS 渲染 --></div>
 
       <div class="section-header">
         <div class="section-title"><span class="section-title-bar"></span>AI 面试复盘</div>
@@ -2951,6 +2977,64 @@
 
     </section>
 
+    <!-- ========== 页面：作品展示（05-作品展示） ========== -->
+    <section class="page" id="page-portfolio">
+      <div class="section-header" style="margin-top:0">
+        <div class="section-title"><span class="section-title-bar"></span>作品展示</div>
+        <span class="setting-value">Dify · Skills · 原型</span>
+      </div>
+      <div class="bank-grid" id="portfolioGrid">
+        <div class="bank-card cyan tap" onclick="window.open('05-作品展示/index.html','_blank')">
+          <div class="bank-top">
+            <div class="bank-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <span class="bank-count">入口</span>
+          </div>
+          <div class="bank-info">
+            <div class="bank-title">作品集总览</div>
+            <div class="bank-desc">Dify 政策解读 Agent · Skills HTML 作品 · B2B 门户原型 · 架构图 · 数据可视化</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-header">
+        <div class="section-title"><span class="section-title-bar"></span>目录入口</div>
+        <div class="section-more tap" onclick="window.open('05-作品展示/index.html','_blank')">
+          打开作品集
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 页面：内容电商（06-内容电商） ========== -->
+    <section class="page" id="page-ecom">
+      <div class="section-header" style="margin-top:0">
+        <div class="section-title"><span class="section-title-bar"></span>内容电商</div>
+        <span class="setting-value">1 份</span>
+      </div>
+      <div class="bank-grid" id="ecomGrid">
+        <div class="bank-card warm tap" onclick="openFriendly('06-内容电商/00-AI降本验证方案-抖音视频号.md')">
+          <div class="bank-top">
+            <div class="bank-icon warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+            <span class="bank-count">方案</span>
+          </div>
+          <div class="bank-info">
+            <div class="bank-title">AI 降本验证方案 · 抖音视频号</div>
+            <div class="bank-desc">AI 降本验证方案：抖音 + 视频号双平台内容电商降本路径与验证方案。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 页面：个人储备 ========== -->
+    <section class="page" id="page-reserve">
+      <div class="section-header" style="margin-top:0">
+        <div class="section-title"><span class="section-title-bar"></span>个人储备</div>
+        <span class="setting-value" id="reserveCount">-- 份</span>
+      </div>
+      <div class="bank-grid" id="reserveGrid">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </section>
+
     <!-- ========== 页面6：阅读器 ========== -->
     <section class="page" id="page-reader">
       <!-- 顶部工具栏 -->
@@ -3113,6 +3197,18 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
       <span>案例 · 场景</span>
     </div>
+    <div class="menu-item" data-page="page-portfolio" onclick="menuGo('page-portfolio')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span>作品展示</span>
+    </div>
+    <div class="menu-item" data-page="page-ecom" onclick="menuGo('page-ecom')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>内容电商</span>
+    </div>
+    <div class="menu-item" data-page="page-reserve" onclick="menuGo('page-reserve')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>个人储备</span>
+    </div>
     <div class="menu-item" data-page="page-spot-line" onclick="menuGo('page-spot-line')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
       <span>现货经验线</span>
@@ -3129,11 +3225,17 @@
     <div class="menu-group-label">简历 · 个人简历</div>
     <div id="menuResumeDocs"><!-- 由 JS 渲染 --></div>
 
+    <div class="menu-group-label">简历 · 00-面试复盘</div>
+    <div id="menuResumeSubDocs"><!-- 由 JS 渲染 --></div>
+
     <div class="menu-group-label">简历 · AI 面试复盘</div>
     <div id="menuReviewDocs"><!-- 由 JS 渲染 --></div>
 
     <div class="menu-group-label">简历 · 面试准备</div>
     <div id="menuPrepDocs"><!-- 由 JS 渲染 --></div>
+
+    <div class="menu-group-label">个人储备</div>
+    <div id="menuReserveDocs"><!-- 由 JS 渲染 --></div>
   </div>
 </aside>
 
@@ -3389,12 +3491,13 @@ var BANK_CATEGORIES = [
       { name: '16-五大中间件数据结构与算法全景', type: 'md', path: '03-技术真题/01-八股文与深度整理/16-五大中间件数据结构与算法全景.md' }
     ]
   },
-  { key: 'ai', title: 'Agent / RAG 面试题', desc: 'Agent 编排 / RAG 检索 / 追问链（锚定政策解读 Agent）', count: 4, icon: 'zap', color: 'purple',
+  { key: 'ai', title: 'Agent / RAG 面试题', desc: 'Agent 编排 / RAG 检索 / 追问链 / 大模型深度（锚定政策解读 Agent）', count: 5, icon: 'zap', color: 'purple',
     files: [
       { name: '17-Agent深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/17-Agent深度八股文.md' },
       { name: '18-RAG深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/18-RAG深度八股文.md' },
       { name: '19-Agent八股文追问链', type: 'md', path: '03-技术真题/01-八股文与深度整理/19-Agent八股文追问链.md' },
-      { name: '20-RAG八股文追问链', type: 'md', path: '03-技术真题/01-八股文与深度整理/20-RAG八股文追问链.md' }
+      { name: '20-RAG八股文追问链', type: 'md', path: '03-技术真题/01-八股文与深度整理/20-RAG八股文追问链.md' },
+      { name: '22-大模型深度八股文', type: 'md', path: '03-技术真题/01-八股文与深度整理/22-大模型深度八股文.md' }
     ]
   }
 ];
@@ -3518,6 +3621,9 @@ var pageTitles = {
   'page-bank': '技术真题',
   'page-ai': 'AI 经验线',
   'page-cases': '案例 · 场景',
+  'page-portfolio': '作品展示',
+  'page-ecom': '内容电商',
+  'page-reserve': '个人储备',
   'page-me': '我的'
 };
 
@@ -3822,7 +3928,9 @@ var MGMT_CORE = [
   { title: '16-团队管理与技术管理·五题复盘', desc: '管理类面试实战复盘：三病根 + 五题改写话术 + 协同三机制 / 资产四层（源自 00-面试计划/00-AI面试复盘/16）',
     icon: 'target', color: 'warm', badge: '复盘', path: '00-面试计划/00-AI面试复盘/16-团队管理与技术管理·五题复盘.md' },
   { title: '01-技术整改十一项与落地', desc: '背景问题 → 方案 → 效果：把「每次定制改代码」变成「配置与契约」（含目录导航）',
-    icon: 'tool', color: 'purple', badge: '整改', path: '02-现货贸易/02-技术/01-总览/01-技术整改十一项与落地.md' }
+    icon: 'tool', color: 'purple', badge: '整改', path: '02-现货贸易/02-技术/01-总览/01-技术整改十一项与落地.md' },
+  { title: '06-研发效能双引擎 · AI 代码平台与低代码落地方案', desc: 'AI 代码平台 + 低代码双引擎落地：研发效能提升路径与度量。',
+    icon: 'rocket', color: 'green', badge: '效能', path: '04-技术管理/06-研发效能双引擎-AI代码平台与低代码落地方案.md' }
 ];
 
 var SPOT_GROUPS = [
@@ -3842,6 +3950,9 @@ var SPOT_GROUPS = [
     { name: '03-合同中心处理逻辑与交收结算引擎', type: 'md', path: '02-现货贸易/02-技术/01-总览/03-合同中心处理逻辑与交收结算引擎.md' },
     { name: '04-技术选型决策手册', type: 'md', path: '02-现货贸易/02-技术/01-总览/04-技术选型决策手册.md' },
     { name: '05-Java高级开发实战手册', type: 'md', path: '02-现货贸易/02-技术/01-总览/05-Java高级开发实战手册.md' },
+    { name: '06-等保三级标准与落地对照', type: 'md', path: '02-现货贸易/02-技术/01-总览/06-等保三级标准与落地对照.md' },
+    { name: '07-信创标准与适配落地', type: 'md', path: '02-现货贸易/02-技术/01-总览/07-信创标准与适配落地.md' },
+    { name: '08-第三方中间件可观测手册', type: 'md', path: '02-现货贸易/02-技术/01-总览/08-第三方中间件可观测手册.md' },
     { name: '03-图-合同交收主链路管道图', type: 'html', path: '02-现货贸易/02-技术/01-总览/03-图-合同交收主链路管道图.html' },
     { name: '01-技术整改十一项与落地', type: 'md', path: '02-现货贸易/02-技术/01-总览/01-技术整改十一项与落地.md' }
   ] },
@@ -3899,7 +4010,7 @@ var AI_AGENT_GROUPS = [
   { title: '01-项目背景（1 篇）', icon: 'lightbulb', files: [
     { name: '01-定位与项目价值', type: 'md', path: '02-AI智能体/01-项目背景/01-定位与项目价值.md' }
   ] },
-  { title: '02-技术选型与组件（8 篇）', icon: 'layers', files: [
+  { title: '02-技术选型与组件（9 篇）', icon: 'layers', files: [
     { name: '01-技术原型复盘', type: 'md', path: '02-AI智能体/02-技术选型与组件/01-技术原型复盘.md' },
     { name: '02-2025年06月技术栈版本基线', type: 'md', path: '02-AI智能体/02-技术选型与组件/02-2025年06月技术栈版本基线.md' },
     { name: '03-Dify第三方插件与依赖选型清单', type: 'md', path: '02-AI智能体/02-技术选型与组件/03-Dify第三方插件与依赖选型清单.md' },
@@ -3907,18 +4018,21 @@ var AI_AGENT_GROUPS = [
     { name: '05-Dify1.5.0源码级ChatFlow与RAG执行链路', type: 'md', path: '02-AI智能体/02-技术选型与组件/05-Dify1.5.0源码级ChatFlow与RAG执行链路.md' },
     { name: '06-模型与硬件性能基线', type: 'md', path: '02-AI智能体/02-技术选型与组件/06-模型与硬件性能基线.md' },
     { name: '07-Dify1.5.0全流程技术栈与模型清单', type: 'md', path: '02-AI智能体/02-技术选型与组件/07-Dify1.5.0全流程技术栈与模型清单.md' },
-    { name: '08-Dify1.5.0-Chatflow上下文管理机制', type: 'md', path: '02-AI智能体/02-技术选型与组件/08-Dify1.5.0-Chatflow上下文管理机制.md' }
+    { name: '08-Dify1.5.0-Chatflow上下文管理机制', type: 'md', path: '02-AI智能体/02-技术选型与组件/08-Dify1.5.0-Chatflow上下文管理机制.md' },
+    { name: '09-模型部署企业化组件全景', type: 'md', path: '02-AI智能体/02-技术选型与组件/09-模型部署企业化组件全景.md' }
   ] },
   { title: '03-完整业务流程（1 篇）', icon: 'layout', files: [
     { name: '01-政策解读Agent-RAG完整设计', type: 'md', path: '02-AI智能体/03-完整业务流程/01-政策解读Agent-RAG完整设计.md' }
   ] },
   { title: '04-关键步骤（3 篇）', icon: 'list-check', files: [
     { name: '01-知识库分级与建库方案', type: 'md', path: '02-AI智能体/04-关键步骤/01-知识库分级与建库方案.md' },
-    { name: '03-FAQ敏感分级与角色召回速查', type: 'md', path: '02-AI智能体/04-关键步骤/03-FAQ敏感分级与角色召回速查.md' }
+    { name: '03-FAQ敏感分级与角色召回速查', type: 'md', path: '02-AI智能体/04-关键步骤/03-FAQ敏感分级与角色召回速查.md' },
+    { name: '04-流程与分块规则', type: 'md', path: '02-AI智能体/04-关键步骤/04-流程与分块规则.md' }
   ] },
-  { title: '05-评测体系（2 篇）', icon: 'trending-up', files: [
+  { title: '05-评测体系（3 篇）', icon: 'trending-up', files: [
     { name: '01-Dify1.5.0召回测试与Langfuse接入实战', type: 'md', path: '02-AI智能体/05-评测体系/01-Dify1.5.0召回测试与Langfuse接入实战.md' },
-    { name: '02-AI平台可观测落地路线-P0P1P2', type: 'md', path: '02-AI智能体/05-评测体系/02-AI平台可观测落地路线-P0P1P2.md' }
+    { name: '02-AI平台可观测落地路线-P0P1P2', type: 'md', path: '02-AI智能体/05-评测体系/02-AI平台可观测落地路线-P0P1P2.md' },
+    { name: '03-Agent与大模型回答评测技术栈与落地方案', type: 'md', path: '02-AI智能体/05-评测体系/03-Agent与大模型回答评测技术栈与落地方案.md' }
   ] },
   { title: '06-踩过的坑（1 篇）', icon: 'triangle-exclamation', files: [
     { name: '01-实战问题清单', type: 'md', path: '02-AI智能体/06-踩过的坑/01-实战问题清单.md' },
@@ -3935,10 +4049,17 @@ var AI_AGENT_GROUPS = [
     { name: '03-面试准备', type: 'md', path: '02-AI智能体/附录/03-面试准备.md' },
     { name: '04-面试边界地图', type: 'md', path: '02-AI智能体/附录/04-面试边界地图.md' }
   ] },
-  { title: '个人技术储备（3 篇）', icon: 'code', files: [
+  { title: '个人技术储备（10 篇）', icon: 'code', files: [
     { name: 'AgentHarness-实现梳理', type: 'md', path: '个人储备/AgentHarness-实现梳理.md' },
+    { name: 'AgentHarness三框架选型对比-OpenCode-pi-DeepSeekHarness', type: 'md', path: '个人储备/AgentHarness三框架选型对比-OpenCode-pi-DeepSeekHarness.md' },
+    { name: 'Agent开发岗-资料盘点与补强清单', type: 'md', path: '个人储备/Agent开发岗-资料盘点与补强清单.md' },
+    { name: 'MinerU源码修改-面试文档', type: 'md', path: '个人储备/MinerU源码修改-面试文档.md' },
+    { name: '企业级Agent工程-审查与补齐方案', type: 'md', path: '个人储备/企业级Agent工程-审查与补齐方案.md' },
+    { name: '全链路Agent流程面试文档', type: 'md', path: '个人储备/全链路Agent流程面试文档.md' },
+    { name: '全链路RAG流程面试文档', type: 'md', path: '个人储备/全链路RAG流程面试文档.md' },
     { name: '13-大模型能力是怎么炼出来的-训练机制与配置开关对照', type: 'md', path: '个人储备/13-大模型能力是怎么炼出来的-训练机制与配置开关对照.md' },
-    { name: '16-技术栈与模型全清单', type: 'md', path: '个人储备/16-技术栈与模型全清单.md' }
+    { name: '16-技术栈与模型全清单', type: 'md', path: '个人储备/16-技术栈与模型全清单.md' },
+    { name: '大模型应用开发全景图', type: 'html', path: '个人储备/大模型应用开发全景图.html' }
   ] }
 ];
 
@@ -4210,6 +4331,40 @@ var RESUME_DOCS = [
     extra: { label: 'PDF 打印版', path: '01-个人简历/张锋-Java架构师-工作13年.pdf' } }
 ];
 
+/* 个人简历/00-面试复盘 子目录（按岗位的准备件） */
+var RESUME_SUB_DOCS = [
+  { no: '16', title: 'MLOps 能力映射与 B2B 经验补位',
+    desc: '2026-12-05 · 吉客印 AI 平台架构师的补充分析件：MLOps 能力映射 + B2B 经验补位。',
+    path: '01-个人简历/00-面试复盘/16-MLOps能力映射与B2B经验补位.md' },
+  { no: '04', title: '汉洵软件 · 后端开发工程师',
+    desc: '2026-12-04 · 1-2 万 / 5-10 年：JD 拆解、匹配点与缺口补位口径。',
+    path: '01-个人简历/00-面试复盘/2026-12-04-汉洵软件-后端开发工程师.md' },
+  { no: '07', title: '吉客印 · AI 平台架构师',
+    desc: '2026-12-07 · 20-35K·13 薪：AI 中台 / MLOps / 性能成本三块职责作战手册。',
+    path: '01-个人简历/00-面试复盘/2026-12-07-吉客印-AI平台架构师.md' },
+  { no: '07', title: '吉客印 · AI 应用工程师（第二岗）',
+    desc: '2026-12-07 · 15-25K·13 薪：AI 应用工程师 / AI 架构师 JD 拆解与答题口径。',
+    path: '01-个人简历/00-面试复盘/2026-12-07-吉客印-AI应用工程师.md' },
+  { no: '08', title: 'Spring Cloud 组件 ⇄ 本系统架构映射',
+    desc: '2026-12-08 · 把已做过的事翻译成 Spring Cloud 术语，补牧原岗位的框架缺口。',
+    path: '01-个人简历/00-面试复盘/2026-12-08-SpringCloud组件映射-对照本系统架构.md' },
+  { no: '08', title: '牧原 · Java 开发组长',
+    desc: '2026-12-08 · JD 匹配、缺口补位与面试重点（面试时间待定）。',
+    path: '01-个人简历/00-面试复盘/2026-12-08-牧原Java开发组长·面试重点.md' },
+  { no: '10', title: '中科曙光 · 高级 Java 开发',
+    desc: '2026-12-10 · 万宝外包 · JD 匹配与缺口补位（面试暂定 12-10）。',
+    path: '01-个人简历/00-面试复盘/2026-12-10-中科曙光高级Java开发·JD匹配与缺口补位.md' },
+  { no: '09', title: '河南聚量 · JD 大模型知识定向整理',
+    desc: '2026-12-09 · 河南聚量 Java架构师/技术经理：大模型知识定向整理（面试用）。',
+    path: '01-个人简历/00-面试复盘/2026-12-09-河南聚量-JD大模型知识定向整理.md' },
+  { no: '09', title: '河南聚量 · Java 架构师技术经理 · 面试重点',
+    desc: '2026-12-09 · 河南聚量 Java架构师/技术经理：职责匹配 / 高危追问 / 薪资锚点。',
+    path: '01-个人简历/00-面试复盘/2026-12-09-河南聚量-Java架构师技术经理-面试重点.md' },
+  { no: '15', title: '迪维勒普 · 技术总监 · 面试准备',
+    desc: '2026-12-15 · 郑州迪维勒普 技术总监：JD 截图存档 + 面试准备。',
+    path: '01-个人简历/00-面试复盘/2026-12-15-迪维勒普-技术总监-面试准备.md' }
+];
+
 var REVIEW_DOCS = [
   { no: '16', title: '团队管理与技术管理：五题复盘', tag: '管理', tagClass: 'prep',
     date: '2026-11-29', latest: true,
@@ -4234,7 +4389,19 @@ var REVIEW_DOCS = [
   { no: '12', title: '外部系统超时 · 熔断降级与人工闭环', tag: '稳定性', tagClass: 'mock',
     date: '2026-11-26',
     desc: '四层防护到人工闭环：统一 SDK → 异步状态机 → 可靠送达 → 日终对账，绝不静默丢单。',
-    path: '00-面试计划/00-AI面试复盘/12-外部系统超时与熔断降级人工闭环.md' }
+    path: '00-面试计划/00-AI面试复盘/12-外部系统超时与熔断降级人工闭环.md' },
+  { no: '17', title: '缓存穿透 / 击穿 / 雪崩', tag: '缓存', tagClass: 'bank',
+    date: '2026-11-30',
+    desc: '穿透 = 查不存在的数据，击穿 = 热点 key 过期，雪崩 = 大量 key 同时失效；三道防线 + 布隆过滤器 + 互斥锁 + 随机过期。',
+    path: '00-面试计划/00-AI面试复盘/17-缓存穿透击穿雪崩.md' },
+  { no: '18', title: '推动引入 WGCLOUD · 从被动发现到主动发现', tag: '稳定性', tagClass: 'mock',
+    date: '2026-12-01',
+    desc: '从告警驱动到主动巡检：WGCLOUD 部署路径 + 指标采集 + 告警分级 + 巡检自动化闭环。',
+    path: '00-面试计划/00-AI面试复盘/18-推动引入WGCLOUD·从被动发现到主动发现.md' },
+  { no: '19', title: '智能剪辑数字员工 · 架构设计题', tag: '架构', tagClass: 'prep',
+    date: '2026-12-10',
+    desc: '数字员工架构设计：需求拆解 + 模块划分 + 技术选型 + 数据流 + 部署拓扑。',
+    path: '00-面试计划/00-AI面试复盘/19-智能剪辑数字员工-架构设计题.md' }
 ];
 
 var PREP_DOCS = [
@@ -4244,6 +4411,30 @@ var PREP_DOCS = [
     path: '00-面试计划/00-主线索引.md' },
   { title: '10-面试训练手册', desc: '模拟面试流程与表达校准', icon: 'mic', color: 'purple', badge: '训练',
     path: '00-面试计划/10-面试训练手册.md' }
+];
+
+/* 个人储备文档（个人储备/ 目录） */
+var RESERVE_DOCS = [
+  { title: 'AgentHarness-实现梳理', desc: 'AgentHarness 实现梳理与架构分析', icon: 'code', color: 'cyan', badge: 'Agent',
+    path: '个人储备/AgentHarness-实现梳理.md' },
+  { title: 'AgentHarness三框架选型对比', desc: 'OpenCode / pi / DeepSeekHarness 三框架选型对比', icon: 'layers', color: 'purple', badge: '选型',
+    path: '个人储备/AgentHarness三框架选型对比-OpenCode-pi-DeepSeekHarness.md' },
+  { title: 'Agent开发岗-资料盘点与补强清单', desc: 'Agent 开发岗资料盘点与补强清单', icon: 'target', color: 'warm', badge: '补强',
+    path: '个人储备/Agent开发岗-资料盘点与补强清单.md' },
+  { title: 'MinerU源码修改-面试文档', desc: 'MinerU 源码修改面试文档', icon: 'file', color: 'green', badge: 'MinerU',
+    path: '个人储备/MinerU源码修改-面试文档.md' },
+  { title: '企业级Agent工程-审查与补齐方案', desc: '企业级 Agent 工程审查与补齐方案', icon: 'tool', color: 'orange', badge: '工程',
+    path: '个人储备/企业级Agent工程-审查与补齐方案.md' },
+  { title: '全链路Agent流程面试文档', desc: '全链路 Agent 流程面试文档', icon: 'zap', color: 'pink', badge: 'Agent',
+    path: '个人储备/全链路Agent流程面试文档.md' },
+  { title: '全链路RAG流程面试文档', desc: '全链路 RAG 流程面试文档', icon: 'database', color: 'cyan', badge: 'RAG',
+    path: '个人储备/全链路RAG流程面试文档.md' },
+  { title: '13-大模型能力是怎么炼出来的', desc: '训练机制与配置开关对照', icon: 'rocket', color: 'warm', badge: '大模型',
+    path: '个人储备/13-大模型能力是怎么炼出来的-训练机制与配置开关对照.md' },
+  { title: '16-技术栈与模型全清单', desc: '技术栈与模型全清单', icon: 'server', color: 'green', badge: '清单',
+    path: '个人储备/16-技术栈与模型全清单.md' },
+  { title: '大模型应用开发全景图', desc: '大模型应用开发全景图（HTML 交互版）', icon: 'layout', color: 'purple', badge: '全景',
+    path: '个人储备/大模型应用开发全景图.html' }
 ];
 
 function renderReviewPage() {
@@ -4270,6 +4461,22 @@ function renderReviewPage() {
   }
   if ($('resumeGrid')) { $('resumeGrid').innerHTML = rHtml; }
   if ($('resumeCount')) { $('resumeCount').textContent = RESUME_DOCS.length + ' 份'; }
+
+  // 个人简历/00-面试复盘 子目录列表
+  var rsHtml = '';
+  for (i = 0; i < RESUME_SUB_DOCS.length; i++) {
+    d = RESUME_SUB_DOCS[i];
+    rsHtml += '<div class="doc-card tap" onclick="openFriendly(\'' + d.path.replace(/'/g, "\\'") + '\')">';
+    rsHtml += '<div class="doc-no">' + escapeHtml(d.no) + '</div>';
+    rsHtml += '<div class="doc-body">';
+    rsHtml += '<div class="doc-title">' + escapeHtml(d.title) + '</div>';
+    rsHtml += '<div class="doc-desc">' + escapeHtml(d.desc) + '</div>';
+    rsHtml += '</div>';
+    rsHtml += '<div class="doc-arrow">' + getIcon('chevron-right') + '</div>';
+    rsHtml += '</div>';
+  }
+  if ($('resumeSubList')) { $('resumeSubList').innerHTML = rsHtml; }
+  if ($('resumeSubCount')) { $('resumeSubCount').textContent = RESUME_SUB_DOCS.length + ' 份'; }
 
   for (i = 0; i < REVIEW_DOCS.length; i++) {
     d = REVIEW_DOCS[i];
@@ -4325,6 +4532,15 @@ function renderReviewPage() {
   }
   if ($('menuResumeDocs')) { $('menuResumeDocs').innerHTML = mrHtml; }
 
+  var mrsHtml = '';
+  for (i = 0; i < RESUME_SUB_DOCS.length; i++) {
+    d = RESUME_SUB_DOCS[i];
+    mrsHtml += '<div class="menu-doc-item" onclick="openFriendlyFromMenu(\'' + d.path.replace(/'/g, "\\'") + '\')">';
+    mrsHtml += '<span class="menu-doc-no">' + escapeHtml(d.no) + '</span><span>' + escapeHtml(d.title) + '</span>';
+    mrsHtml += '</div>';
+  }
+  if ($('menuResumeSubDocs')) { $('menuResumeSubDocs').innerHTML = mrsHtml; }
+
   var mpHtml = '';
   for (i = 0; i < PREP_DOCS.length; i++) {
     d = PREP_DOCS[i];
@@ -4333,6 +4549,34 @@ function renderReviewPage() {
     mpHtml += '</div>';
   }
   if ($('menuPrepDocs')) { $('menuPrepDocs').innerHTML = mpHtml; }
+}
+
+function renderReservePage() {
+  var html = '', i, d;
+  for (i = 0; i < RESERVE_DOCS.length; i++) {
+    d = RESERVE_DOCS[i];
+    html += '<div class="bank-card ' + d.color + ' tap" onclick="openFriendly(\'' + d.path.replace(/'/g, "\\'") + '\')">';
+    html += '<div class="bank-top">';
+    html += '<div class="bank-icon ' + d.color + '">' + getIcon(d.icon) + '</div>';
+    html += '<span class="bank-count">' + escapeHtml(d.badge) + '</span>';
+    html += '</div>';
+    html += '<div class="bank-info">';
+    html += '<div class="bank-title">' + escapeHtml(d.title) + '</div>';
+    html += '<div class="bank-desc">' + escapeHtml(d.desc) + '</div>';
+    html += '</div></div>';
+  }
+  if ($('reserveGrid')) { $('reserveGrid').innerHTML = html; }
+  if ($('reserveCount')) { $('reserveCount').textContent = RESERVE_DOCS.length + ' 份'; }
+
+  // 移动端完整菜单里的个人储备直达列表
+  var mHtml = '';
+  for (i = 0; i < RESERVE_DOCS.length; i++) {
+    d = RESERVE_DOCS[i];
+    mHtml += '<div class="menu-doc-item" onclick="openFriendlyFromMenu(\'' + d.path.replace(/'/g, "\\'") + '\')">';
+    mHtml += '<span>' + escapeHtml(d.title) + '</span>';
+    mHtml += '</div>';
+  }
+  if ($('menuReserveDocs')) { $('menuReserveDocs').innerHTML = mHtml; }
 }
 
 /* ===== 移动端完整菜单 ===== */
@@ -4859,6 +5103,18 @@ function renderMarkdown(md) {
     }
   }
 
+  // 图片：md 里的相对路径按文档所在目录重写，否则子目录里的 ./xxx.jpg 会 404
+  var imgs = content.querySelectorAll('img');
+  if (imgs.length) {
+    var mdDir = readerCurrentPath.split('/').slice(0, -1).join('/');
+    for (var m = 0; m < imgs.length; m++) {
+      var src = imgs[m].getAttribute('src') || '';
+      if (!src || /^(https?:|data:|blob:)/i.test(src)) continue;
+      imgs[m].setAttribute('src', normalizeRelPath((mdDir ? mdDir + '/' : '') + safeDecode(src.split('#')[0])));
+      imgs[m].setAttribute('loading', 'lazy');
+    }
+  }
+
   // 代码块：右上角加复制按钮
   mdCodeTexts = [];
   var pres = content.querySelectorAll('pre');
@@ -5242,6 +5498,7 @@ function init() {
   renderDraftPage();
   renderPlanPage();
   renderReviewPage();
+  renderReservePage();
   renderAiPage();
   renderSpotLinePage();
   renderCaseScenePage();

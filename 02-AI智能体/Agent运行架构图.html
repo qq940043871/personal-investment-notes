@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单智能体的运行与控制 · Agent Runtime 架构图</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #EEF1F5;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+    color: #243043;
+    -webkit-font-smoothing: antialiased;
+    padding: 26px 20px 40px;
+  }
+
+  /* 画布：设计宽度 1740px，导出 2× 得 3720px */
+  .sheet {
+    width: 1740px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(24, 39, 65, .10), 0 2px 6px rgba(24, 39, 65, .06);
+    padding: 26px 28px 22px;
+  }
+
+  /* ---------- 头部 ---------- */
+  .hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid #E7EBF1; }
+  .hd h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: .5px; color: #1B2739; }
+  .hd h1 em { font-style: normal; color: #C0504D; }
+  .hd .sub { margin-top: 8px; font-size: 13px; color: #5B6878; letter-spacing: .2px; line-height: 1.7; }
+  .hd .sub b { color: #2C6FBE; font-weight: 700; }
+  .hd .sub i { font-style: normal; color: #98A3B2; padding: 0 5px; }
+
+  .legend { flex: 0 0 auto; border: 1px solid #E1E6ED; border-radius: 10px; background: #FAFBFD; padding: 10px 14px; }
+  .legend .lg-title { font-size: 11px; font-weight: 700; color: #8B96A5; letter-spacing: 1px; margin-bottom: 7px; }
+  .legend .lg-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+  .legend .lg-row span.k { font-size: 11.5px; color: #5B6878; }
+  .lang { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 4px; letter-spacing: .4px; }
+  .lang.core { background: #C0504D; }
+  .lang.gw   { background: #7C5CBF; }
+  .lang.ext  { background: #6B7280; }
+  .lang.gov  { background: #C2803A; }
+  .line-sample { display: inline-block; width: 30px; height: 0; border-top: 2px solid #7C8CA0; }
+  .line-sample.dash { border-top-style: dashed; }
+
+  /* ---------- 层带 ---------- */
+  .stack { padding-top: 18px; }
+  .band { display: flex; border: 1.6px solid var(--line); background: var(--bg); border-radius: 14px; padding: 13px 16px 13px 0; position: relative; }
+  .rail { flex: 0 0 54px; display: flex; align-items: center; justify-content: center; }
+  .rail i { font-style: normal; writing-mode: vertical-rl; font-size: 19px; font-weight: 800; color: #fff; background: var(--rail); border-radius: 8px; padding: 16px 8px; letter-spacing: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.14); text-align: center; }
+  .rail i.small { font-size: 13px; letter-spacing: 2px; padding: 12px 7px; }
+  .bd { flex: 1; min-width: 0; }
+  .bd-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .bd-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--rail); letter-spacing: .3px; }
+  .bd-head p { margin: 0; font-size: 12px; color: #6B7787; }
+  .bd-head .pin { margin-left: auto; font-size: 11px; color: #8B96A5; border: 1px dashed var(--line); border-radius: 6px; padding: 3px 9px; background: #fff; }
+
+  /* ---------- 网格与卡片 ---------- */
+  .row { display: grid; gap: 12px; }
+  .c2 { grid-template-columns: repeat(2, 1fr); }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .c5 { grid-template-columns: repeat(5, 1fr); }
+  .c6 { grid-template-columns: repeat(6, 1fr); }
+  .c7 { grid-template-columns: 1.25fr 1.05fr .95fr 1.15fr 1.05fr .95fr 1.1fr; }
+  .c4b { grid-template-columns: 1.15fr 1.35fr 1.15fr 1.25fr; }
+  .c-22 { grid-template-columns: 1fr 1.02fr; }
+  .gap-lg { margin-top: 14px; }
+
+  .card { position: relative; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 15px 12px 13px; text-align: center; }
+  .card h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: #22303F; line-height: 1.4; }
+  .card .tech { margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--c); }
+  .card .desc { margin-top: 8px; font-size: 12.5px; color: #4A5568; line-height: 1.8; }
+  .card .badge { position: absolute; left: 7px; top: 7px; font-size: 10px; font-weight: 700; color: #fff; background: #2C5F8A; padding: 2px 6px; border-radius: 4px; letter-spacing: .3px; }
+  .card.has-tag { padding-top: 27px; }
+  .card .mini { margin-top: 7px; font-size: 11.5px; color: #6B7787; line-height: 1.7; }
+  .card.left { text-align: left; }
+
+  /* ⚠️ 卡片配色类 —— 必须定义，否则 border/background 静默失效 */
+  .c-amber  { --c:#D8A94A; --cbg:#FEFAF0; }
+  .c-blue   { --c:#4A88CE; --cbg:#F3F8FE; }
+  .c-purple { --c:#8871C9; --cbg:#F8F5FE; }
+  .c-coral  { --c:#D16B65; --cbg:#FEF7F6; }
+  .c-teal   { --c:#2E9E8F; --cbg:#F1FAF8; }
+  .c-gold   { --c:#C2803A; --cbg:#FDF8F0; }
+  .c-sky    { --c:#4AA3D8; --cbg:#F2F9FD; }
+  .c-red    { --c:#C0504D; --cbg:#FDF3F2; }
+  .c-grey   { --c:#9AA3AF; --cbg:#F7F8FA; }
+
+  /* 通栏数据条 */
+  .bar { margin-top: 12px; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 13px 18px; display: flex; align-items: center; gap: 20px; }
+  .bar h3 { margin: 0; font-size: 15px; font-weight: 800; color: #9E3B36; white-space: nowrap; letter-spacing: .3px; }
+  .bar p { margin: 0; font-size: 12.5px; color: #4A5568; line-height: 1.7; }
+
+  /* 层间流向条 */
+  .flows { padding: 9px 0 9px 54px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; position: relative; }
+  .flows::before { content: "⇅"; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 17px; color: #AEB9C7; line-height: 1; }
+  .flows .cap { font-size: 11px; font-weight: 700; color: #98A3B2; letter-spacing: .8px; margin-right: 2px; }
+  .fl { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #3C4959; background: #fff; border: 1.4px solid var(--c); border-radius: 999px; padding: 3px 11px; }
+  .fl.dash { border-style: dashed; }
+  .fl b { color: var(--c); font-weight: 800; font-size: 12.5px; }
+
+  /* 层内分区 */
+  .zones { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0; align-items: stretch; }
+  .zone { display: flex; flex-direction: column; padding: 0 14px 0 0; }
+  .zone + .zone { border-left: 2px dashed #B9DCD5; padding-left: 14px; }
+  .zone:last-child { padding-right: 0; }
+  .zone h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: #2E7F74; letter-spacing: .3px; }
+  .zone .box { flex: 1; border: 1.4px dashed #A9D8CF; background: #F6FCFB; border-radius: 8px; padding: 10px 13px; font-size: 12px; color: #4A5568; line-height: 1.8; display: flex; align-items: center; }
+  .zone .box b { color: #2E7F74; font-weight: 700; }
+
+  .floating { text-align: center; margin: 9px 0; }
+  .floating span { display: inline-block; font-size: 11.5px; color: #9E3B36; background: #fff; border: 1px solid #E2B9B3; border-radius: 999px; padding: 3px 12px; }
+
+  /* 概念定义区 */
+  .concepts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 22px; margin-top: 4px; }
+  .concepts div { font-size: 12px; color: #56626F; line-height: 1.8; }
+  .concepts b { color: #1B2739; font-weight: 800; }
+  .concepts em { font-style: normal; color: #C0504D; font-weight: 700; }
+
+  /* 页脚注 */
+  .notes { margin-top: 20px; border-top: 2px solid #E7EBF1; padding-top: 14px; }
+  .notes p { margin: 0 0 8px; font-size: 12px; color: #56626F; line-height: 1.85; }
+  .notes p:last-child { margin-bottom: 0; }
+  .notes b { color: #1B2739; font-weight: 800; }
+  .notes i { font-style: normal; color: #98A3B2; padding: 0 4px; }
+  .notes .cap { font-size: 11px; font-weight: 700; color: #98A3B2; letter-spacing: 1px; margin-bottom: 8px; }
+
+  @media (max-width: 1800px) { body { padding: 16px 12px 32px; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ================= 头部 ================= -->
+  <div class="hd">
+    <div>
+      <h1>单智能体的运行与控制 · <em>Agent Runtime 架构</em></h1>
+      <div class="sub">
+        四个平面：<b>接入面</b> <i>→</i> <b>执行面</b> <i>→</i> <b>能力面 / 模型面</b> <i>│</i> <b>控制面</b>横切治理
+        <i>·</i> 状态机驱动 + ReAct 循环 <i>·</i> 画布 1740px
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lg-title">图 例</div>
+      <div class="lg-row"><span class="lang core">核心</span><span class="k">执行引擎与状态持有（有状态）</span></div>
+      <div class="lg-row"><span class="lang gw">入口</span><span class="k">统一接入 / 模型网关</span></div>
+      <div class="lg-row"><span class="lang ext">外部</span><span class="k">第三方工具与外部系统</span></div>
+      <div class="lg-row"><span class="lang gov">治理</span><span class="k">Harness 约束 / 观测 / 审计</span></div>
+      <div class="lg-row"><span class="line-sample"></span><span class="k">同步调用</span><span class="line-sample dash"></span><span class="k">异步 / 回写 / 上报</span></div>
+    </div>
+  </div>
+
+  <div class="stack">
+
+    <!-- ================= 一 · 接入层 ================= -->
+    <div class="band b1" style="--rail:#6B7280;--line:#CFD4DB;--bg:#F5F6F8;">
+      <div class="rail"><i>一</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>接入层</h2>
+          <p>会话入口 · 统一鉴权与限流 · 不做任何智能体逻辑</p>
+          <span class="pin">多端复用同一 Runtime</span>
+        </div>
+        <div class="row c4">
+          <div class="card c-grey has-tag">
+            <span class="lang ext">外部</span>
+            <h3>终端接入</h3>
+            <div class="tech">Web / APP / 业务系统 / 内部 OA</div>
+            <div class="desc">会话 ID 透传<br>多轮上下文挂载</div>
+          </div>
+          <div class="card c-grey has-tag">
+            <span class="lang gw">入口</span>
+            <h3>API 网关</h3>
+            <div class="tech">鉴权 / 限流 / 路由 / TLS</div>
+            <div class="desc">租户与配额识别<br>请求合法性前置拦截</div>
+          </div>
+          <div class="card c-grey has-tag">
+            <span class="lang gw">入口</span>
+            <h3>会话与任务投递</h3>
+            <div class="tech">同步请求 + 异步任务</div>
+            <div class="desc">长任务转异步<br>结果回调 / 流式返回</div>
+          </div>
+          <div class="card c-grey has-tag">
+            <span class="lang gov">治理</span>
+            <h3>身份与租户映射</h3>
+            <div class="tech">用户态 → Agent 态</div>
+            <div class="desc">权限上下文注入<br>数据可见域裁剪</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">入口</span>
+      <span class="fl" style="--c:#6B7280">终端 <b>→</b> 网关（鉴权 · 限流 · 路由）</span>
+      <span class="fl" style="--c:#6B7280">网关 <b>→</b> Runtime（携带会话 ID 与权限上下文）</span>
+      <span class="fl dash" style="--c:#6B7280">Runtime <b>⇠</b> 流式 Token / 最终结果回推</span>
+    </div>
+
+    <!-- ================= 二 · 执行面（Agent Runtime 集群） ================= -->
+    <div class="band b4" style="--rail:#C0504D;--line:#EBC0BE;--bg:#FEF7F6;">
+      <div class="rail"><i class="small">二·执行面</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>Agent Runtime 集群 · 智能体执行引擎</h2>
+          <p>唯一的有状态层：驱动状态机、反复调用模型 / 工具 / 存储</p>
+          <span class="pin">Harness 治理边界：自主性受控 · 步数 / 成本 / 权限上限</span>
+        </div>
+
+        <div class="row c4b">
+          <div class="card c-red has-tag">
+            <span class="lang core">核心</span>
+            <h3>状态机执行引擎</h3>
+            <div class="tech">Runtime 主循环</div>
+            <div class="desc">循环调度 · 分支判断<br>终止校验 · 重试兜底</div>
+          </div>
+          <div class="card c-red has-tag">
+            <span class="lang core">核心</span>
+            <h3>状态管理器</h3>
+            <div class="tech">Agent-State</div>
+            <div class="desc">读写 Agent-State<br>会话快照 · 断点续跑</div>
+          </div>
+          <div class="card c-red has-tag">
+            <span class="lang core">核心</span>
+            <h3>上下文组装器</h3>
+            <div class="tech">Prompt 装配</div>
+            <div class="desc">状态 · 记忆 · 目标<br>消息上下文按预算拼装</div>
+          </div>
+          <div class="card c-red has-tag">
+            <span class="lang core">核心</span>
+            <h3>工具调度器</h3>
+            <div class="tech">Tool Calling</div>
+            <div class="desc">工具参数校验 · 调用编排<br>结果回填（可并行）</div>
+          </div>
+        </div>
+
+        <div class="bar c-coral">
+          <h3>ReAct 循环</h3>
+          <p>观察（Observation）→ 思考（Thought）→ 行动（Action：调模型 / 调工具）→ 再观察；每轮结束做终止判断，达到步数、成本或置信阈值即收敛并落快照。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">调度</span>
+      <span class="fl" style="--c:#C0504D">状态管理器 <b>⇄</b> 状态数据库（快照 / 续跑点）</span>
+      <span class="fl" style="--c:#C0504D">工具调度器 <b>→</b> 工具平面（参数校验后执行）</span>
+      <span class="fl" style="--c:#C0504D">上下文组装器 <b>→</b> 向量库（RAG 召回注入）</span>
+      <span class="fl dash" style="--c:#2E9E8F">全链路事件 <b>⇢</b> 审计日志库 / 观测平台</span>
+    </div>
+
+    <!-- ================= 三 · 能力面（工具平面 + 存储层） ================= -->
+    <div class="band b5" style="--rail:#2E9E8F;--line:#BFE3DC;--bg:#F1FAF8;">
+      <div class="rail"><i class="small">三·能力面</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>工具平面 + 存储层</h2>
+          <p>Runtime 的“手脚”与“记忆” · 工具可达数百个，存储分三类</p>
+          <span class="pin">工具描述即接口契约（Schema 化）</span>
+        </div>
+
+        <div class="zones">
+          <div class="zone">
+            <h4>工具平面（Tool Plane）</h4>
+            <div class="box">
+              <div>
+                <b>SaaS 工具 / 插件 / 工单</b> · 标准 SaaS 动作直连<br>
+                <b>业务 API / ERP / CRM / OA</b> · 企业内部系统能力<br>
+                <b>自定义工具 / 插件</b> · 本地脚本、私有服务、MCP 工具
+              </div>
+            </div>
+          </div>
+          <div class="zone">
+            <h4>存储层（State / Memory / Audit）</h4>
+            <div class="row c3">
+              <div class="card c-teal">
+                <h3>向量库</h3>
+                <div class="tech">RAG 检索</div>
+                <div class="desc">切片 · 召回 · 重排</div>
+              </div>
+              <div class="card c-teal">
+                <h3>状态数据库</h3>
+                <div class="tech">Redis / Postgres / MQ</div>
+                <div class="desc">会话快照 · 任务队列</div>
+              </div>
+              <div class="card c-teal">
+                <h3>审计日志库</h3>
+                <div class="tech">全量留痕</div>
+                <div class="desc">输入 / 决策 / 调用 / 输出</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">推理</span>
+      <span class="fl" style="--c:#B8860B">Runtime <b>→</b> 模型网关（路由 · 缓存 · 配额）</span>
+      <span class="fl" style="--c:#B8860B">模型网关 <b>→</b> 大模型后端集群（统一 OpenAI 协议收口）</span>
+      <span class="fl dash" style="--c:#B8860B">后端 <b>⇢</b> 回传 Token 用量 / 时延，用于成本核算</span>
+    </div>
+
+    <!-- ================= 四 · 模型面 ================= -->
+    <div class="band b2" style="--rail:#B8860B;--line:#E4CB84;--bg:#FEFAF0;">
+      <div class="rail"><i>四</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>模型面 · 网关 + 后端集群</h2>
+          <p>LLM 是纯无状态推理算子，不自驱循环 —— 循环归 Runtime</p>
+          <span class="pin">同一请求可跨模型降级重试</span>
+        </div>
+        <div class="row c-22">
+          <div class="card c-amber has-tag">
+            <span class="lang gw">入口</span>
+            <h3>模型网关</h3>
+            <div class="tech">统一模型出入口</div>
+            <div class="desc">模型路由（按任务 / 成本 / 时延选型）· 上下文缓存（前缀复用）· 配额与成本管控（按租户 / 智能体计量）· 失败降级与重试</div>
+          </div>
+          <div class="row c2">
+            <div class="card c-amber has-tag">
+              <span class="lang ext">外部</span>
+              <h3>私有部署大模型</h3>
+              <div class="tech">私有推理服务</div>
+              <div class="desc">数据不出域 · 可微调<br>vLLM / 自建推理集群</div>
+            </div>
+            <div class="card c-amber has-tag">
+              <span class="lang ext">外部</span>
+              <h3>公有 LLM API</h3>
+              <div class="tech">第三方推理端点</div>
+              <div class="desc">能力上限高 · 弹性好<br>需脱敏与出域管控</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">控制</span>
+      <span class="fl" style="--c:#7C5CBF">控制面 <b>↓</b> 下发 DSL / 编排版本 / 配额策略</span>
+      <span class="fl" style="--c:#7C5CBF">控制面 <b>⇢</b> 发布 / 灰度 / 回滚 至 Runtime 集群</span>
+      <span class="fl dash" style="--c:#7C5CBF">观测平台 <b>⇠</b> 采集 Trace · Token · 成功率 · 耗时</span>
+    </div>
+
+    <!-- ================= 五 · 控制面 ================= -->
+    <div class="band b3" style="--rail:#7C5CBF;--line:#C6B6E6;--bg:#F8F5FE;">
+      <div class="rail"><i class="small">五·控制面</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>控制面（开发与运维）</h2>
+          <p>编排 · DSL · 观测 · 审计权限 —— 横切所有平面，不承载在线流量</p>
+          <span class="pin">Studio 产出流程，Runtime 执行流程</span>
+        </div>
+        <div class="row c4">
+          <div class="card c-purple has-tag">
+            <span class="lang gov">治理</span>
+            <h3>Agent 编排工作台</h3>
+            <div class="tech">Studio</div>
+            <div class="desc">LangGraph 等框架 + 自研编排平台；把智能体逻辑转成可执行状态图，自动拆解子任务链（可达数十步）</div>
+          </div>
+          <div class="card c-purple has-tag">
+            <span class="lang gov">治理</span>
+            <h3>Agent 专用语言库 DSL</h3>
+            <div class="tech">可执行契约</div>
+            <div class="desc">状态机图定义 · 提示词模板 · 工具描述（Schema）；版本化后由 Runtime 解释执行</div>
+          </div>
+          <div class="card c-purple has-tag">
+            <span class="lang gov">治理</span>
+            <h3>观测平台</h3>
+            <div class="tech">Trace / 指标</div>
+            <div class="desc">Trace 全链路 · Token 计量 · 成功率 · 耗时；定位哪一步慢、哪一步错</div>
+          </div>
+          <div class="card c-purple has-tag">
+            <span class="lang gov">治理</span>
+            <h3>审计 &amp; 权限中心</h3>
+            <div class="tech">合规闭环</div>
+            <div class="desc">会话日志 · 审批流 · 人工介入（Human-in-the-loop）· 工具授权白名单</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= 页脚注 ================= -->
+  <div class="notes">
+    <div class="cap">六 个 关 键 概 念（图 中 角 色 定 位）</div>
+    <div class="concepts">
+      <div><b>Studio（编排框架）</b>：编排工具，结合 <em>DSL</em> 把智能体逻辑转为可执行状态图流程，自动拆解可执行子任务链。</div>
+      <div><b>Runtime（执行引擎）</b>：驱动状态机跑起来 —— <em>ReAct 循环 / 终止判断 / 状态持有</em>，反复调用模型、工具、存储。</div>
+      <div><b>LLM（推理算子）</b>：<em>纯无状态</em>，一次输入一次输出，<em>不自驱循环</em>；循环与记忆都在 Runtime。</div>
+      <div><b>工具链</b>：接入本地或远端第三方工具，数量可达数百个；靠工具描述（Schema）统一纳管。</div>
+      <div><b>智能体协同</b>：支持开发协作智能体上百个，主智能体可把子任务分派给专职智能体。</div>
+      <div><b>Harness（治理框架）</b>：作为 Runtime 的治理层，对智能体自主性给予<em>约束与行为边界</em>（步数 / 成本 / 权限 / 终止条件）。</div>
+    </div>
+    <p style="margin-top:12px"><b>① 一句话链路：</b>终端 → 网关（鉴权限流）→ Runtime 组装上下文 → 模型网关 → LLM 推理 → 工具调度器执行工具 / 向量库召回 → 结果回填状态机 → 终止判断 → 流式输出，全过程写状态快照与审计日志。</p>
+    <p><b>② 分层职责：</b>接入层只做鉴权与路由<i>│</i>执行面是唯一有状态层<i>│</i>能力面提供工具与记忆<i>│</i>模型面无状态、可水平替换<i>│</i>控制面只做编排、发布、观测与合规。</p>
+  </div>
+
+</div>
+</body>
+</html>

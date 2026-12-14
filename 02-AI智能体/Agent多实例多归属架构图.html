@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能体通信的多实例 · 多归属 · 多连接</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #EEF1F5;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+    color: #243043;
+    -webkit-font-smoothing: antialiased;
+    padding: 26px 20px 40px;
+  }
+
+  .sheet {
+    width: 1740px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(24, 39, 65, .10), 0 2px 6px rgba(24, 39, 65, .06);
+    padding: 26px 28px 22px;
+  }
+
+  /* ---------- 头部 ---------- */
+  .hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid #E7EBF1; }
+  .hd h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: .5px; color: #1B2739; }
+  .hd h1 em { font-style: normal; color: #C0504D; }
+  .hd .sub { margin-top: 8px; font-size: 13px; color: #5B6878; letter-spacing: .2px; line-height: 1.7; }
+  .hd .sub b { color: #2C6FBE; font-weight: 700; }
+  .hd .sub i { font-style: normal; color: #98A3B2; padding: 0 5px; }
+
+  .legend { flex: 0 0 auto; border: 1px solid #E1E6ED; border-radius: 10px; background: #FAFBFD; padding: 10px 14px; }
+  .legend .lg-title { font-size: 11px; font-weight: 700; color: #8B96A5; letter-spacing: 1px; margin-bottom: 7px; }
+  .legend .lg-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+  .legend .lg-row span.k { font-size: 11.5px; color: #5B6878; }
+  .lang { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 4px; letter-spacing: .4px; }
+  .lang.ent  { background: #2E9E8F; }
+  .lang.inst { background: #4A88CE; }
+  .lang.task { background: #7C5CBF; }
+  .lang.idn  { background: #C2803A; }
+  .line-sample { display: inline-block; width: 30px; height: 0; border-top: 2px solid #7C8CA0; }
+  .line-sample.dash { border-top-style: dashed; }
+
+  /* ---------- 层带 ---------- */
+  .stack { padding-top: 18px; }
+  .band { display: flex; border: 1.6px solid var(--line); background: var(--bg); border-radius: 14px; padding: 13px 16px 13px 0; position: relative; }
+  .rail { flex: 0 0 54px; display: flex; align-items: center; justify-content: center; }
+  .rail i { font-style: normal; writing-mode: vertical-rl; font-size: 19px; font-weight: 800; color: #fff; background: var(--rail); border-radius: 8px; padding: 16px 8px; letter-spacing: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.14); text-align: center; }
+  .rail i.small { font-size: 13px; letter-spacing: 2px; padding: 12px 7px; }
+  .bd { flex: 1; min-width: 0; }
+  .bd-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .bd-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--rail); letter-spacing: .3px; }
+  .bd-head p { margin: 0; font-size: 12px; color: #6B7787; }
+  .bd-head .pin { margin-left: auto; font-size: 11px; color: #8B96A5; border: 1px dashed var(--line); border-radius: 6px; padding: 3px 9px; background: #fff; }
+
+  /* ---------- 网格与卡片 ---------- */
+  .row { display: grid; gap: 12px; }
+  .c2 { grid-template-columns: repeat(2, 1fr); }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .c-22 { grid-template-columns: 1.55fr 1fr; }
+  .gap-lg { margin-top: 14px; }
+
+  .card { position: relative; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 15px 13px 13px; text-align: center; }
+  .card h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: #22303F; line-height: 1.4; }
+  .card .tech { margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--c); }
+  .card .desc { margin-top: 8px; font-size: 12.5px; color: #4A5568; line-height: 1.85; }
+  .card.has-tag { padding-top: 27px; }
+  .card .mini { margin-top: 7px; font-size: 11.5px; color: #6B7787; line-height: 1.7; }
+  .card.left { text-align: left; }
+  .card ul { margin: 8px 0 0; padding-left: 16px; text-align: left; }
+  .card ul li { font-size: 12px; color: #4A5568; line-height: 1.9; }
+  .card ul li b { color: #9E3B36; font-weight: 700; }
+
+  /* 卡片配色类 —— 必须定义，否则 border/background 静默失效 */
+  .c-amber  { --c:#D8A94A; --cbg:#FEFAF0; }
+  .c-blue   { --c:#4A88CE; --cbg:#F3F8FE; }
+  .c-purple { --c:#8871C9; --cbg:#F8F5FE; }
+  .c-coral  { --c:#D16B65; --cbg:#FEF7F6; }
+  .c-teal   { --c:#2E9E8F; --cbg:#F1FAF8; }
+  .c-gold   { --c:#C2803A; --cbg:#FDF8F0; }
+  .c-sky    { --c:#4AA3D8; --cbg:#F2F9FD; }
+  .c-red    { --c:#C0504D; --cbg:#FDF3F2; }
+  .c-grey   { --c:#9AA3AF; --cbg:#F7F8FA; }
+
+  /* 属性胶囊 */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: center; }
+  .chips span { font-size: 11.5px; color: #2E7F74; background: #fff; border: 1px solid #CDE7E2; border-radius: 999px; padding: 3px 10px; }
+
+  /* 标识链 */
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; justify-content: center; }
+  .chain span.k { font-size: 12px; font-weight: 700; color: #9E3B36; background: #fff; border: 1.4px solid #E2B9B3; border-radius: 999px; padding: 4px 12px; }
+  .chain span.a { color: #C0504D; font-weight: 800; font-size: 14px; }
+
+  /* 通栏数据条 */
+  .bar { margin-top: 12px; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 13px 18px; display: flex; align-items: center; gap: 20px; }
+  .bar h3 { margin: 0; font-size: 15px; font-weight: 800; color: #9E3B36; white-space: nowrap; letter-spacing: .3px; }
+  .bar p { margin: 0; font-size: 12.5px; color: #4A5568; line-height: 1.7; }
+
+  /* 层间流向条 */
+  .flows { padding: 9px 0 9px 54px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; position: relative; }
+  .flows::before { content: "⇅"; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 17px; color: #AEB9C7; line-height: 1; }
+  .flows .cap { font-size: 11px; font-weight: 700; color: #98A3B2; letter-spacing: .8px; margin-right: 2px; }
+  .fl { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #3C4959; background: #fff; border: 1.4px solid var(--c); border-radius: 999px; padding: 3px 11px; }
+  .fl.dash { border-style: dashed; }
+  .fl b { color: var(--c); font-weight: 800; font-size: 12.5px; }
+
+  /* 带箭头的卡片行 */
+  .pipe { display: grid; gap: 34px; align-items: stretch; }
+  .pipe > .step { position: relative; }
+  .pipe > .step:not(:last-child)::after {
+    content: "→"; position: absolute; right: -27px; top: 50%; transform: translateY(-50%);
+    font-size: 22px; font-weight: 800; color: #6B7787; line-height: 1;
+  }
+
+  /* 任务与子路径 */
+  .subpath { position: relative; border: 1.5px solid #A99BD6; background: #fff; border-radius: 9px; padding: 10px 12px; }
+  .subpath .tag { font-size: 10.5px; font-weight: 800; color: #6B4FB0; letter-spacing: .3px; }
+  .subpath .nm { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: #22303F; }
+  .subpath .to { margin-top: 5px; font-size: 11.5px; color: #6B7787; }
+  .subpath .to b { color: #4A88CE; }
+
+  /* 实施阶段卡 */
+  .phase { position: relative; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 32px 12px 12px; text-align: left; }
+  .phase .no { position: absolute; left: 8px; top: 8px; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--c); border-radius: 4px; padding: 2px 7px; letter-spacing: .4px; }
+  .phase h3 { margin: 0; font-size: 13px; font-weight: 800; color: #22303F; line-height: 1.4; }
+  .phase .goal { margin-top: 5px; font-size: 11.5px; color: #4A5568; line-height: 1.75; }
+  .phase .out { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #C9D6E6; font-size: 11.5px; color: #5B6878; line-height: 1.7; }
+  .phase .out b { color: #2C6FBE; }
+
+  /* 风险卡 */
+  .risk { border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 12px 13px; text-align: left; }
+  .risk h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: #9E3B36; line-height: 1.4; }
+  .risk .sig { margin-top: 5px; font-size: 11.5px; color: #7E6B69; line-height: 1.7; }
+  .risk .sig b { color: #C0504D; font-weight: 800; }
+  .risk .fix { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #EBC0BE; font-size: 11.5px; color: #4A5568; line-height: 1.75; }
+  .risk .fix b { color: #1B2739; font-weight: 800; }
+
+  /* 页脚注 */
+  .concepts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 22px; margin-top: 4px; }
+  .concepts div { font-size: 12px; color: #56626F; line-height: 1.8; }
+  .concepts b { color: #1B2739; font-weight: 800; }
+  .concepts em { font-style: normal; color: #C0504D; font-weight: 700; }
+
+  .notes { margin-top: 20px; border-top: 2px solid #E7EBF1; padding-top: 14px; }
+  .notes p { margin: 0 0 8px; font-size: 12px; color: #56626F; line-height: 1.85; }
+  .notes p:last-child { margin-bottom: 0; }
+  .notes b { color: #1B2739; font-weight: 800; }
+  .notes i { font-style: normal; color: #98A3B2; padding: 0 4px; }
+  .notes .cap { font-size: 11px; font-weight: 700; color: #98A3B2; letter-spacing: 1px; margin-bottom: 8px; }
+
+  @media (max-width: 1800px) { body { padding: 16px 12px 32px; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ================= 头部 ================= -->
+  <div class="hd">
+    <div>
+      <h1>智能体通信的 <em>多实例 · 多归属 · 多连接</em></h1>
+      <div class="sub">
+        逻辑实体 <i>→</i> 运行实例 <i>→</i> Task <i>→</i> 并行子路径 <i>│</i> 四层标识：<b>ContextID → ContractID → TaskID → MessageID</b>
+        <i>·</i> 落地 5 阶段 <i>·</i> 6 类风险与对策 <i>·</i> 画布 1740px
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lg-title">图 例</div>
+      <div class="lg-row"><span class="lang ent">实体</span><span class="k">Agent Card 描述的逻辑实体</span></div>
+      <div class="lg-row"><span class="lang inst">实例</span><span class="k">带会话状态的运行副本</span></div>
+      <div class="lg-row"><span class="lang task">任务</span><span class="k">Task / 并行子路径</span></div>
+      <div class="lg-row"><span class="lang idn">标识</span><span class="k">四层标识与派生关系</span></div>
+      <div class="lg-row"><span class="line-sample"></span><span class="k">派生 / 调用</span><span class="line-sample dash"></span><span class="k">并行 / 跨实例</span></div>
+    </div>
+  </div>
+
+  <div class="stack">
+
+    <!-- ================= 一 · 逻辑实体 ================= -->
+    <div class="band" style="--rail:#2E9E8F;--line:#BFE3DC;--bg:#F1FAF8;">
+      <div class="rail"><i class="small">一·实体</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>智能体逻辑实体（非运行的程序）</h2>
+          <p>由 Agent Card 定义的「设计图」，描述智能体能干什么</p>
+          <span class="pin">只做服务发现，不参与 A2A 通信</span>
+        </div>
+        <div class="row c-22">
+          <div class="card c-teal left">
+            <h3>Agent Card 描述的 Agent</h3>
+            <div class="tech">能力声明 · 元数据 · 身份 · 工具 · IO · 版本 · A2A 服务端点</div>
+            <div class="chips">
+              <span>能力声明</span><span>元数据</span><span>身份 / DID</span><span>工具清单</span>
+              <span>输入输出 Schema</span><span>版本号</span><span>A2A 服务端点</span>
+            </div>
+            <div class="mini">逻辑实体是「可被注册与检索的声明」，它本身不产生会话状态，也不直接收发消息；真正跑起来的是它派生出的运行实例。</div>
+          </div>
+          <div class="card c-teal left">
+            <h3>实例化规则</h3>
+            <div class="tech">一个实体，多个副本</div>
+            <ul>
+              <li>可同时产生<b>多个运行实例</b>：服务不同用户 / 不同进程</li>
+              <li>同一 Card 版本 → 多实例共享能力契约</li>
+              <li>实例扩缩容、迁移不改变逻辑身份</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">实例化</span>
+      <span class="fl" style="--c:#2E9E8F">逻辑实体 <b>→</b> 按用户 / 租户 / 负载派生实例</span>
+      <span class="fl" style="--c:#4A88CE">实例 <b>→</b> 注册表登记（注册最小粒度）</span>
+    </div>
+
+    <!-- ================= 二 · 运行实例 ================= -->
+    <div class="band" style="--rail:#4A88CE;--line:#A9C9EA;--bg:#F3F8FE;">
+      <div class="rail"><i class="small">二·实例</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>智能体运行实例（带会话状态的运行副本）</h2>
+          <p>独立进程 / 容器 / 虚拟机 / 服务实体 · 有独立会话与临时资源</p>
+          <span class="pin">A2A 通信与注册的最小粒度</span>
+        </div>
+        <div class="row c3">
+          <div class="card c-blue has-tag left">
+            <span class="lang inst">实例</span>
+            <h3>Agent_A · 实例 1</h3>
+            <div class="tech">会话：用户甲</div>
+            <ul>
+              <li>独立上下文 / 记忆 / 状态</li>
+              <li>临时资源：沙箱、工作目录、缓存</li>
+              <li>可动态迁移 / 扩缩容</li>
+            </ul>
+          </div>
+          <div class="card c-blue has-tag left">
+            <span class="lang inst">实例</span>
+            <h3>Agent_B · 实例 2</h3>
+            <div class="tech">会话：用户乙</div>
+            <ul>
+              <li>与实例 1 隔离的会话状态</li>
+              <li>独立配额与预算口径</li>
+              <li>实例内可串行或并行跑多 Task</li>
+            </ul>
+          </div>
+          <div class="card c-blue has-tag left">
+            <span class="lang inst">实例</span>
+            <h3>Agent_N · 实例 N</h3>
+            <div class="tech">按负载弹性扩展</div>
+            <ul>
+              <li>同一逻辑实体的第 N 个副本</li>
+              <li>注册表按实例下发接入点</li>
+              <li>故障摘除不影响其他实例</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">下发</span>
+      <span class="fl" style="--c:#4A88CE">实例内发起 <b>→</b> 串行 / 并行多个 Task</span>
+      <span class="fl dash" style="--c:#7C5CBF">Task 完成 <b>⇢</b> Message / Parts / Artifact 回传</span>
+    </div>
+
+    <!-- ================= 三 · Task 与并行子路径 ================= -->
+    <div class="band" style="--rail:#7C5CBF;--line:#C6B6E6;--bg:#F8F5FE;">
+      <div class="rail"><i class="small">三·任务</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>Task · 临时任务会话与并行子路径</h2>
+          <p>Task（session）内含 Message / Part；单 Task 可发起多条并行路径，调用多处工具链与外部实例</p>
+          <span class="pin">Task 是调度与计费的基本单位</span>
+        </div>
+
+        <div class="row c2 gap-lg">
+          <div class="card c-purple has-tag left">
+            <span class="lang task">Task</span>
+            <h3>智能体任务_T · 完成报表分析</h3>
+            <div class="tech">Message → Parts · Artifact</div>
+            <div class="mini">输入：数据范围 + 口径 → 产出：报表 Artifact + 分析结论；过程中可并发多条子路径。</div>
+            <div class="tech" style="margin-top:7px">调度：实例内并行 · 超时与预算由 ContractID 下发</div>
+          </div>
+          <div class="card c-purple has-tag left">
+            <span class="lang task">Task</span>
+            <h3>智能体任务_K · 完成数据校验</h3>
+            <div class="tech">Message → Parts · Artifact</div>
+            <div class="mini">输入：待校验数据 + 规则集 → 产出：校验报告 Artifact；与任务_T 在同一实例内并行。</div>
+            <div class="tech" style="margin-top:7px">调度：3 条子路径 · 依赖任务_T 中间结果 · 可断点续跑</div>
+          </div>
+        </div>
+
+        <div class="row c3 gap-lg">
+          <div class="subpath">
+            <div class="tag">并行子路径 1</div>
+            <div class="nm">调用本地数据库查询工具链</div>
+            <div class="to">落在 <b>Agent-Inst-A</b> · 需要内网数据权限</div>
+          </div>
+          <div class="subpath">
+            <div class="tag">并行子路径 2</div>
+            <div class="nm">调用数据分析</div>
+            <div class="to">落在 <b>Agent-Inst-B</b> · 计算密集，独立预算</div>
+          </div>
+          <div class="subpath">
+            <div class="tag">并行子路径 3</div>
+            <div class="nm">调用合规校验</div>
+            <div class="to">落在 <b>Agent-Inst-B</b> · 需签名证据留存</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">标识</span>
+      <span class="fl" style="--c:#C2803A">ContextID <b>→</b> 多个 Contract <b>→</b> 多个 Task <b>→</b> N 个 Message</span>
+      <span class="fl" style="--c:#C2803A">每一层都可独立核验 / 计费 / 续跑</span>
+    </div>
+
+    <!-- ================= 四 · 四层标识 ================= -->
+    <div class="band" style="--rail:#B8860B;--line:#E4CB84;--bg:#FEFAF0;">
+      <div class="rail"><i class="small">四·标识</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>四层标识：从会话到消息原子</h2>
+          <p>上层可派生多个下层，每层都是独立的核验 / 计费 / 失败处理边界</p>
+          <span class="pin">自顶而下：分组 → 契约 → 任务 → 消息</span>
+        </div>
+
+        <div class="row c4 pipe" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="card c-gold has-tag left step">
+            <span class="lang idn">L1</span>
+            <h3>ContextID · 会话分组层</h3>
+            <div class="tech">顶层边界</div>
+            <div class="mini">支持会话订阅 / 权限 / 销毁；共享上下文、身份信任根、会话级 ACL、会话日志分组。</div>
+            <div class="tech" style="margin-top:7px">↓ 可派生并行 / 串行多 Contract</div>
+          </div>
+          <div class="card c-gold has-tag left step">
+            <span class="lang idn">L2</span>
+            <h3>ContractID · 契约约束层</h3>
+            <div class="tech">一次合作的规则集</div>
+            <div class="mini">独立核验 / 存证 / 仲裁 / 预算管控；IO-Schema、SLA、预算、权责、校验规则、签名证据、结算规则。</div>
+            <div class="tech" style="margin-top:7px">↓ 可派生多 Task（重试 / 分片 / 子任务）</div>
+          </div>
+          <div class="card c-gold has-tag left step">
+            <span class="lang idn">L3</span>
+            <h3>TaskID · 任务实例层</h3>
+            <div class="tech">可独立调度</div>
+            <div class="mini">独立查询 / 取消 / 订阅 / 断点续跑 / 任务移交；Task 状态机、Artifact 制品、任务事件流、任务级超时。</div>
+            <div class="tech" style="margin-top:7px">↓ 可派生 N 个 Message</div>
+          </div>
+          <div class="card c-gold has-tag left step">
+            <span class="lang idn">L4</span>
+            <h3>MessageID · 消息原子层</h3>
+            <div class="tech">最小传输单元</div>
+            <div class="mini">用户消息 / 事件通知 / 输入请求 / 流式分片；按 Message 做幂等、重放与顺序保障。</div>
+            <div class="tech" style="margin-top:7px">↓ 组装为 Parts → Artifact</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 五 · 落地实施路径 ================= -->
+    <div class="band" style="--rail:#2C6FBE;--line:#A9C9EA;--bg:#F3F8FE;">
+      <div class="rail"><i class="small">五·路径</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>落地实施路径：从 ID 规范到多实例规模</h2>
+          <p>自下而上建：先底座（Message / Task），再契约（Contract），后会话（Context），最后上规模</p>
+          <span class="pin">每阶段都有可验收的产物，不做“大而全”的一次性工程</span>
+        </div>
+
+        <div class="row pipe" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="phase step" style="--c:#2C6FBE;--cbg:#FFFFFF;">
+            <span class="no">阶段 0</span>
+            <h3>立规范</h3>
+            <div class="goal">定四层 ID 的编码规则与生命周期（谁创建 / 何时失效 / 如何回收），明确 1 Context : N Contract : N Task : N Message 的派生约束。</div>
+            <div class="out"><b>产出</b>：ID Schema · 状态机定义 · 样例报文<br><b>验收</b>：任一调用可反查到所属 Context</div>
+          </div>
+          <div class="phase step" style="--c:#2C6FBE;--cbg:#FFFFFF;">
+            <span class="no">阶段 1</span>
+            <h3>打底座</h3>
+            <div class="goal">先落 Message 与 Task：消息总线 + 幂等键 + 流式分片重组；Task 状态机 + Artifact 对象存储。</div>
+            <div class="out"><b>产出</b>：单 Task 端到端跑通<br><b>验收</b>：断点续跑与消息回放通过</div>
+          </div>
+          <div class="phase step" style="--c:#2C6FBE;--cbg:#FFFFFF;">
+            <span class="no">阶段 2</span>
+            <h3>接契约</h3>
+            <div class="goal">Contract 元数据（IO-Schema / SLA / 预算 / 结算规则）；签名与存证；预算拆分到 Contract 级。</div>
+            <div class="out"><b>产出</b>：一次调用可出结算单<br><b>验收</b>：跨实例验签一致、预算可归集</div>
+          </div>
+          <div class="phase step" style="--c:#2C6FBE;--cbg:#FFFFFF;">
+            <span class="no">阶段 3</span>
+            <h3>建会话</h3>
+            <div class="goal">Context 分组、ACL、信任根传递、会话日志；对接注册表与语义发现。</div>
+            <div class="out"><b>产出</b>：跨实例共享上下文<br><b>验收</b>：权限不越界、日志按会话归集</div>
+          </div>
+          <div class="phase step" style="--c:#2C6FBE;--cbg:#FFFFFF;">
+            <span class="no">阶段 4</span>
+            <h3>上规模</h3>
+            <div class="goal">实例注册 / 心跳 / 健康剔除；就近路由与容量调度；灰度发布与连接数压测。</div>
+            <div class="out"><b>产出</b>：多实例多归属稳定运行<br><b>验收</b>：扩缩容不改身份、故障自动摘除</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 六 · 风险与对策 ================= -->
+    <div class="band" style="--rail:#C0504D;--line:#EBC0BE;--bg:#FEF7F6;">
+      <div class="rail"><i class="small">六·风险</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>6 类高风险点与对策（每条都配一个可观测信号）</h2>
+          <p>风险不是“可能出问题”，而是“出现什么信号时该做什么”</p>
+          <span class="pin">先建信号，再谈治理</span>
+        </div>
+
+        <div class="row c3">
+          <div class="risk" style="--c:#D16B65;--cbg:#FFFFFF;">
+            <h3>① 四层 ID 混用 / 语义膨胀</h3>
+            <div class="sig"><b>信号</b>：TaskID 被当会话 ID 用、账单与日志对不上号</div>
+            <div class="fix"><b>对策</b>：四层独立生成，前缀带层级与版本；只允许上层引用下层，禁止跨层复用与回填。</div>
+          </div>
+          <div class="risk" style="--c:#D16B65;--cbg:#FFFFFF;">
+            <h3>② 预算与结算失真</h3>
+            <div class="sig"><b>信号</b>：只能按会话出账、子路径花费无法归集</div>
+            <div class="fix"><b>对策</b>：预算写在 Contract 并随调用透传；子路径独立计量，结束后回卷到 Contract 结算。</div>
+          </div>
+          <div class="risk" style="--c:#D16B65;--cbg:#FFFFFF;">
+            <h3>③ 注册风暴 / 心跳放大</h3>
+            <div class="sig"><b>信号</b>：心跳 QPS 随实例数线性上涨、注册写延迟抖动</div>
+            <div class="fix"><b>对策</b>：租约替代高频心跳 + 变更增量推送 + 按能力标签分片，注册与发现读写分离。</div>
+          </div>
+          <div class="risk" style="--c:#D16B65;--cbg:#FFFFFF;">
+            <h3>④ 状态脑裂 / 重复执行</h3>
+            <div class="sig"><b>信号</b>：同一 Task 被两个实例执行、快照版本冲突</div>
+            <div class="fix"><b>对策</b>：Task 单写者租约（owner lease）+ 快照版本号 + 幂等键去重，迁移前先释放租约。</div>
+          </div>
+          <div class="risk" style="--c:#D16B65;--cbg:#FFFFFF;">
+            <h3>⑤ 并行失败扩散</h3>
+            <div class="sig"><b>信号</b>：一条子路径超时拖垮整个 Task、部分成功无法交代</div>
+            <div class="fix"><b>对策</b>：子路径独立超时 / 重试 + Saga 补偿；部分成功显式建模为 Task 的中间状态。</div>
+          </div>
+          <div class="risk" style="--c:#D16B65;--cbg:#FFFFFF;">
+            <h3>⑥ 审计缺口 / 消息重放</h3>
+            <div class="sig"><b>信号</b>：跨实例验签失败、同一 MessageID 重复消费</div>
+            <div class="fix"><b>对策</b>：签名证据集中存证 + 可信时间戳 + 重放窗口；审计日志按 Contract 归档，可按 Task 回放。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= 页脚注 ================= -->
+  <div class="notes">
+    <div class="cap">六 个 关 键 认 知</div>
+    <div class="concepts">
+      <div><b>三层抽象分工</b>：逻辑实体管“声明与发现”，运行实例管“会话与执行”，Task 管“一次任务会话”，层次不能混。</div>
+      <div><b>注册粒度选实例</b>：注册表登记运行实例而非逻辑实体，才能做健康剔除、就近路由与容量调度。</div>
+      <div><b>四层标识各管一段</b>：Context 管权限与共享，Contract 管权责与结算，Task 管调度与续跑，Message 管幂等与重放。</div>
+      <div><b>并行发生在 Task 内</b>：一个 Task 可并发多条子路径跨实例、跨工具链执行，需按子路径独立超时与失败回滚。</div>
+      <div><b>身份稳定、位置易变</b>：DID/逻辑身份长期不变，实例 IP、POP、连接随时变化，路由必须实时。</div>
+      <div><b>成本随连接数增长</b>：多实例多归属放大连接数与心跳量，注册中心需分片与增量推送，否则先崩在目录上。</div>
+    </div>
+    <p style="margin-top:12px"><b>① 一次调用的完整路径：</b>ContextID 建立会话（权限 / 信任根）→ 派生 ContractID（SLA / 预算 / 结算）→ 派生 TaskID（调度 / 超时）→ Task 内并发 3 条子路径分别调用工具链与外部实例 → MessageID 流式回传 → Artifact 归档 → 按 Contract 结算。</p>
+    <p><b>② 实施取舍：</b>阶段 0-2 是“必须先做”，否则多实例一上线就出现计费与排障失控；阶段 3-4 可以晚做，但注册粒度必须在阶段 4 之前从“按身份”改成“按实例”。先做规模、后补 ID 体系，返工成本最高。</p>
+    <p><b>③ 架构结论：</b>身份链 <b>DID → 逻辑 Agent → 多实例 → 多归属（接入点 IP）→ 多连接（POP）</b>；身份稳定、实例与接入点易变，注册表必须按实例下发路由。多连接 / 多归属在语义上属<b>应用层原生能力</b>，可下沉网络层承载；传统互联网的同类能力只能在网络层实现，应用无从参与决策。</p>
+  </div>
+
+</div>
+</body>
+</html>

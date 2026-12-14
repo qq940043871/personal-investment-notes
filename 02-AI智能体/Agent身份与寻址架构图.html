@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能体的身份标识与注册 / 发现 / 寻址</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #EEF1F5;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+    color: #243043;
+    -webkit-font-smoothing: antialiased;
+    padding: 26px 20px 40px;
+  }
+
+  .sheet {
+    width: 1740px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(24, 39, 65, .10), 0 2px 6px rgba(24, 39, 65, .06);
+    padding: 26px 28px 22px;
+  }
+
+  /* ---------- 头部 ---------- */
+  .hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid #E7EBF1; }
+  .hd h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: .5px; color: #1B2739; }
+  .hd h1 em { font-style: normal; color: #C0504D; }
+  .hd .sub { margin-top: 8px; font-size: 13px; color: #5B6878; letter-spacing: .2px; line-height: 1.7; }
+  .hd .sub b { color: #2C6FBE; font-weight: 700; }
+  .hd .sub i { font-style: normal; color: #98A3B2; padding: 0 5px; }
+
+  .legend { flex: 0 0 auto; border: 1px solid #E1E6ED; border-radius: 10px; background: #FAFBFD; padding: 10px 14px; }
+  .legend .lg-title { font-size: 11px; font-weight: 700; color: #8B96A5; letter-spacing: 1px; margin-bottom: 7px; }
+  .legend .lg-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+  .legend .lg-row span.k { font-size: 11.5px; color: #5B6878; }
+  .lang { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 4px; letter-spacing: .4px; }
+  .lang.id    { background: #C0504D; }
+  .lang.addr  { background: #7C5CBF; }
+  .lang.proto { background: #2E9E8F; }
+  .lang.store { background: #4A88CE; }
+  .line-sample { display: inline-block; width: 30px; height: 0; border-top: 2px solid #7C8CA0; }
+  .line-sample.dash { border-top-style: dashed; }
+
+  /* ---------- 层带 ---------- */
+  .stack { padding-top: 18px; }
+  .band { display: flex; border: 1.6px solid var(--line); background: var(--bg); border-radius: 14px; padding: 13px 16px 13px 0; position: relative; }
+  .rail { flex: 0 0 54px; display: flex; align-items: center; justify-content: center; }
+  .rail i { font-style: normal; writing-mode: vertical-rl; font-size: 19px; font-weight: 800; color: #fff; background: var(--rail); border-radius: 8px; padding: 16px 8px; letter-spacing: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.14); text-align: center; }
+  .rail i.small { font-size: 13px; letter-spacing: 2px; padding: 12px 7px; }
+  .bd { flex: 1; min-width: 0; }
+  .bd-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .bd-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--rail); letter-spacing: .3px; }
+  .bd-head p { margin: 0; font-size: 12px; color: #6B7787; }
+  .bd-head .pin { margin-left: auto; font-size: 11px; color: #8B96A5; border: 1px dashed var(--line); border-radius: 6px; padding: 3px 9px; background: #fff; }
+
+  /* ---------- 网格与卡片 ---------- */
+  .row { display: grid; gap: 12px; }
+  .c2 { grid-template-columns: repeat(2, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .c5 { grid-template-columns: repeat(5, 1fr); }
+  .c-5p { grid-template-columns: 1fr .92fr 1.2fr 1.15fr 1.1fr; }
+  .gap-lg { margin-top: 14px; }
+
+  .card { position: relative; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 15px 12px 13px; text-align: center; }
+  .card h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: #22303F; line-height: 1.4; }
+  .card .tech { margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--c); }
+  .card .desc { margin-top: 8px; font-size: 12.5px; color: #4A5568; line-height: 1.8; }
+  .card .badge { position: absolute; left: 7px; top: 7px; font-size: 10px; font-weight: 700; color: #fff; background: #2C5F8A; padding: 2px 6px; border-radius: 4px; letter-spacing: .3px; }
+  .card.has-tag { padding-top: 27px; }
+  .card .mini { margin-top: 7px; font-size: 11.5px; color: #6B7787; line-height: 1.7; }
+  .card.left { text-align: left; }
+  .card ul { margin: 8px 0 0; padding-left: 16px; text-align: left; }
+  .card ul li { font-size: 12px; color: #4A5568; line-height: 1.9; }
+  .card ul li b { color: #9E3B36; font-weight: 700; }
+
+  /* 卡片配色类 —— 必须定义，否则 border/background 静默失效 */
+  .c-amber  { --c:#D8A94A; --cbg:#FEFAF0; }
+  .c-blue   { --c:#4A88CE; --cbg:#F3F8FE; }
+  .c-purple { --c:#8871C9; --cbg:#F8F5FE; }
+  .c-coral  { --c:#D16B65; --cbg:#FEF7F6; }
+  .c-teal   { --c:#2E9E8F; --cbg:#F1FAF8; }
+  .c-gold   { --c:#C2803A; --cbg:#FDF8F0; }
+  .c-sky    { --c:#4AA3D8; --cbg:#F2F9FD; }
+  .c-red    { --c:#C0504D; --cbg:#FDF3F2; }
+  .c-grey   { --c:#9AA3AF; --cbg:#F7F8FA; }
+
+  /* 通栏数据条 */
+  .bar { margin-top: 12px; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 13px 18px; display: flex; align-items: center; gap: 20px; }
+  .bar h3 { margin: 0; font-size: 15px; font-weight: 800; color: #9E3B36; white-space: nowrap; letter-spacing: .3px; }
+  .bar p { margin: 0; font-size: 12.5px; color: #4A5568; line-height: 1.7; }
+
+  /* 层间流向条 */
+  .flows { padding: 9px 0 9px 54px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; position: relative; }
+  .flows::before { content: "⇅"; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 17px; color: #AEB9C7; line-height: 1; }
+  .flows .cap { font-size: 11px; font-weight: 700; color: #98A3B2; letter-spacing: .8px; margin-right: 2px; }
+  .fl { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: #3C4959; background: #fff; border: 1.4px solid var(--c); border-radius: 999px; padding: 3px 11px; }
+  .fl.dash { border-style: dashed; }
+  .fl b { color: var(--c); font-weight: 800; font-size: 12.5px; }
+
+  /* 横向流程管道（带箭头） */
+  .pipe { display: grid; grid-template-columns: 1fr .86fr 1.22fr 1.14fr 1.18fr; gap: 36px; align-items: stretch; }
+  .step { position: relative; border: 1.6px solid var(--c); background: var(--cbg); border-radius: 10px; padding: 32px 12px 12px; text-align: center; }
+  .step .no { position: absolute; left: 8px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .step h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: #22303F; line-height: 1.4; }
+  .step .tech { margin-top: 5px; font-size: 11px; font-weight: 700; color: var(--c); }
+  .step .desc { margin-top: 7px; font-size: 11.5px; color: #4A5568; line-height: 1.75; }
+  .step:not(:last-child)::after {
+    content: "→"; position: absolute; right: -29px; top: 50%; transform: translateY(-50%);
+    font-size: 19px; font-weight: 700; color: #8C94A6; line-height: 1;
+  }
+
+  /* 交互区（A2A / MCP） */
+  .zones2 { display: grid; grid-template-columns: 1.42fr 1fr; gap: 0; align-items: stretch; }
+  .zone { display: flex; flex-direction: column; padding: 0 16px 0 0; }
+  .zone + .zone { border-left: 2px dashed #BFE3DC; padding-left: 16px; padding-right: 0; }
+  .zone h4 { margin: 0 0 9px; font-size: 12.5px; font-weight: 800; color: #2E7F74; letter-spacing: .3px; }
+
+  .engage { display: grid; grid-template-columns: 1fr 172px 1fr; gap: 10px; align-items: center; }
+  .agent { border: 1.6px solid #2E9E8F; background: #fff; border-radius: 10px; padding: 10px 12px; }
+  .agent .nm { font-size: 13px; font-weight: 800; color: #2E7F74; }
+  .agent .meta { margin-top: 3px; font-size: 11px; color: #6B7787; }
+  .agent .line { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #CDE7E2; font-size: 11.5px; color: #4A5568; line-height: 1.85; }
+  .agent .line b { color: #2E7F74; font-weight: 700; }
+  .a2a { text-align: center; }
+  .a2a .chip { display: inline-block; font-size: 11.5px; font-weight: 800; color: #1F7A6C; background: #E7F7F4; border: 1.4px solid #2E9E8F; border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+  .a2a .cap { margin-top: 6px; font-size: 10.5px; color: #7A8797; line-height: 1.7; }
+  .a2a .arrow { font-size: 17px; color: #2E9E8F; line-height: 1.2; }
+
+  .mcp { display: grid; grid-template-rows: 1fr auto 1fr; gap: 8px; align-items: center; }
+  .mcp .node { border: 1.6px solid #2E9E8F; background: #fff; border-radius: 9px; padding: 9px 12px; text-align: center; }
+  .mcp .node b { display: block; font-size: 12.5px; color: #1F7A6C; }
+  .mcp .node span { font-size: 11px; color: #6B7787; }
+  .mcp .mid { text-align: center; font-size: 11.5px; color: #1F7A6C; background: #E7F7F4; border: 1.4px dashed #2E9E8F; border-radius: 999px; padding: 4px 10px; }
+  .mcp .mid em { font-style: normal; font-weight: 800; }
+
+  /* 概念定义区 */
+  .concepts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 22px; margin-top: 4px; }
+  .concepts div { font-size: 12px; color: #56626F; line-height: 1.8; }
+  .concepts b { color: #1B2739; font-weight: 800; }
+  .concepts em { font-style: normal; color: #C0504D; font-weight: 700; }
+
+  /* 页脚注 */
+  .notes { margin-top: 20px; border-top: 2px solid #E7EBF1; padding-top: 14px; }
+  .notes p { margin: 0 0 8px; font-size: 12px; color: #56626F; line-height: 1.85; }
+  .notes p:last-child { margin-bottom: 0; }
+  .notes b { color: #1B2739; font-weight: 800; }
+  .notes i { font-style: normal; color: #98A3B2; padding: 0 4px; }
+  .notes .cap { font-size: 11px; font-weight: 700; color: #98A3B2; letter-spacing: 1px; margin-bottom: 8px; }
+
+  @media (max-width: 1800px) { body { padding: 16px 12px 32px; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ================= 头部 ================= -->
+  <div class="hd">
+    <div>
+      <h1>智能体的身份标识与 <em>注册 / 发现 / 寻址</em></h1>
+      <div class="sub">
+        <b>Agent Card</b> 四组元数据 <i>·</i> 扩展 DNS 的中心化解析（自顶而下 5 步）<i>·</i> A2A 协作 / MCP 工具调用
+        <i>·</i> 数字签名互信认证 <i>·</i> 画布 1740px
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lg-title">图 例</div>
+      <div class="lg-row"><span class="lang id">身份</span><span class="k">Agent Card 身份与能力声明</span></div>
+      <div class="lg-row"><span class="lang addr">寻址</span><span class="k">DNS / 注册表 / 语义检索</span></div>
+      <div class="lg-row"><span class="lang proto">协议</span><span class="k">A2A 协作 / MCP 工具调用</span></div>
+      <div class="lg-row"><span class="lang store">存储</span><span class="k">注册元数据与索引</span></div>
+      <div class="lg-row"><span class="line-sample"></span><span class="k">主链路</span><span class="line-sample dash"></span><span class="k">异步 / 心跳 / 回写</span></div>
+    </div>
+  </div>
+
+  <div class="stack">
+
+    <!-- ================= 一 · Agent Card ================= -->
+    <div class="band b1" style="--rail:#C0504D;--line:#EBC0BE;--bg:#FEF7F6;">
+      <div class="rail"><i class="small">一·身份</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>Agent Card · 智能体的「身份证」</h2>
+          <p>四组元数据回答三件事：我是谁 · 我能做什么 · 怎么找到我 / 怎么调我</p>
+          <span class="pin">随智能体发布自动生成 · 版本化</span>
+        </div>
+        <div class="row c4">
+          <div class="card c-red has-tag left">
+            <span class="lang id">身份</span>
+            <h3>基础身份标识</h3>
+            <div class="tech">我是谁</div>
+            <ul>
+              <li><b>全局唯一标识</b>：URI / SID 指纹</li>
+              <li>人类可读名称：业务显示别名</li>
+              <li>自然语言描述：<b>语义寻址被索引字段</b></li>
+              <li>版本号 · 类型（功能）· 归属主体</li>
+              <li>运行状态 · 生命周期</li>
+              <li><b>身份凭证 / 公钥</b></li>
+            </ul>
+          </div>
+          <div class="card c-red has-tag left">
+            <span class="lang id">能力</span>
+            <h3>语义理解能力模块</h3>
+            <div class="tech">我能做什么（能力面）</div>
+            <ul>
+              <li>理解自然语言的能力范围与约束条件</li>
+              <li>能力标签：供向量检索命中的关键词</li>
+              <li>输入 / 输出形态：文本 · 结构化 · 多模态</li>
+              <li>边界声明：不做什么、需人工确认的场景</li>
+            </ul>
+          </div>
+          <div class="card c-red has-tag left">
+            <span class="lang id">契约</span>
+            <h3>A2A 交互契约模块</h3>
+            <div class="tech">怎么跟我协作</div>
+            <ul>
+              <li><b>交互协议</b>：消息格式 / 端点 / 流式约定</li>
+              <li><b>权限模型</b>：Agent 间调用的授权模式</li>
+              <li><b>QoS 约束</b>：时延 / 确定性 / 可靠性</li>
+              <li>并发与配额：可承接的任务量上限</li>
+            </ul>
+          </div>
+          <div class="card c-red has-tag left">
+            <span class="lang id">寻址</span>
+            <h3>网络接入 / 寻址模块</h3>
+            <div class="tech">怎么找到我</div>
+            <ul>
+              <li>端口 · 网关 · 实例 ID</li>
+              <li>协议 · 访问策略（内网 / 公网 / 白名单）</li>
+              <li>健康检查端点 · 心跳上报</li>
+              <li>就近接入与故障转移序号</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bar c-coral">
+          <h3>扩展元数据</h3>
+          <p><b>注册：</b>注册节点 · 注册时间 · 更新时间　│　<b>安全：</b>安全等级 · 数据脱敏策略 · 可被谁发现　│　<b>发现：</b>全局语义检索 / 仅内网可见</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">发布</span>
+      <span class="fl" style="--c:#C0504D">Agent Card <b>→</b> 注册表（一次注册，多处可发现）</span>
+      <span class="fl" style="--c:#C0504D">Card 变更（能力 / 版本 / 端点）<b>→</b> 自动更新注册记录</span>
+      <span class="fl dash" style="--c:#4A88CE">心跳 <b>⇢</b> 状态与存活刷新（T+30s）</span>
+    </div>
+
+    <!-- ================= 二 · 注册 / 发现 / 寻址流程 ================= -->
+    <div class="band b2" style="--rail:#7C5CBF;--line:#C6B6E6;--bg:#F8F5FE;">
+      <div class="rail"><i class="small">二·寻址</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>扩展 DNS 的中心化智能体解析体系</h2>
+          <p>自顶而下 5 步：域名固定 → DNS 给网关 → 能力语义上送 → 语义检索 → 候选 Card 列表</p>
+          <span class="pin">域名稳定 · 实例动态 · 调用方无需预知 Agent 地址</span>
+        </div>
+
+        <div class="pipe">
+          <div class="step c-purple" style="--c:#8871C9;--cbg:#FFFFFF;">
+            <span class="no">1</span>
+            <h3>客户发起解析</h3>
+            <div class="tech">固定域名</div>
+            <div class="desc">请求 DNS 解析统一注册网关域名 <b>registry.agent.svc</b></div>
+          </div>
+          <div class="step c-purple" style="--c:#8871C9;--cbg:#FFFFFF;">
+            <span class="no">2</span>
+            <h3>DNS 应答</h3>
+            <div class="tech">网关 IP / VIP</div>
+            <div class="desc">返回语义注册表网关服务器 IP，支持就近接入</div>
+          </div>
+          <div class="step c-purple" style="--c:#8871C9;--cbg:#FFFFFF;">
+            <span class="no">3</span>
+            <h3>能力需求报文</h3>
+            <div class="tech">IP 包净荷 = 语义诉求</div>
+            <div class="desc">自然语言能力描述 + 租户 / 权限标签 + QoS 约束</div>
+          </div>
+          <div class="step c-purple" style="--c:#8871C9;--cbg:#FFFFFF;">
+            <span class="no">4</span>
+            <h3>语义检索与过滤</h3>
+            <div class="tech">注册网关</div>
+            <div class="desc">向量召回 + 能力匹配 + 可见性过滤（全局 / 内网）+ 健康状态剔除</div>
+          </div>
+          <div class="step c-purple" style="--c:#8871C9;--cbg:#FFFFFF;">
+            <span class="no">5</span>
+            <h3>候选 Card 列表</h3>
+            <div class="tech">ID / 能力标签 / IP / SID / 位置</div>
+            <div class="desc">调用方择优（能力 · 时延 · 成本）后按 A2A 建连</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">注册</span>
+      <span class="fl" style="--c:#7C5CBF">Agent <b>→</b> 注册 API（Card + 公钥 + 端点）</span>
+      <span class="fl dash" style="--c:#7C5CBF">状态变化 / 下线 <b>⇢</b> 注册表更新与摘除</span>
+      <span class="cap">发现</span>
+      <span class="fl" style="--c:#7C5CBF">调用方 <b>→</b> 语义查询 API <b>→</b> 候选列表</span>
+    </div>
+
+    <!-- ================= 三 · 交互面（A2A / MCP） ================= -->
+    <div class="band b3" style="--rail:#2E9E8F;--line:#BFE3DC;--bg:#F1FAF8;">
+      <div class="rail"><i class="small">三·交互</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>交互面：A2A 协作 + MCP 工具调用</h2>
+          <p>找到之后怎么协作：同级 Agent 走 A2A，向下用工具走 MCP</p>
+          <span class="pin">两条协议分职：横向协作 vs 纵向取用</span>
+        </div>
+
+        <div class="zones2">
+          <div class="zone">
+            <h4>A2A · 智能体间协作（横向）</h4>
+            <div class="engage">
+              <div class="agent">
+                <div class="nm">Agent_A（发起方）</div>
+                <div class="meta">本地 Agent Card · 能力标签 · 公钥</div>
+                <div class="line">
+                  <b>Task 状态机</b>：Submitted → Working → Done<br>
+                  <b>结构化 Message</b>：任务意图 / 上下文引用<br>
+                  <b>Part 报文</b>：文本块 · 结构化块 · 文件块
+                </div>
+              </div>
+              <div class="a2a">
+                <div class="arrow">⇄</div>
+                <div class="chip">A2A 协议</div>
+                <div class="cap">任务委派 · 进度回传<br>结果交付 · 权限校验<br>超时与重试</div>
+              </div>
+              <div class="agent">
+                <div class="nm">Agent_B（被调方）</div>
+                <div class="meta">本地 Agent Card · 能力标签 · 公钥</div>
+                <div class="line">
+                  <b>Task 状态机</b>：受理 → 执行 → 交付<br>
+                  <b>结构化 Message</b>：接受 / 拒绝 / 追问<br>
+                  <b>Part 报文</b>：按契约分片回传
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone">
+            <h4>MCP · 工具与上下文（纵向）</h4>
+            <div class="mcp">
+              <div class="node"><b>Agent Runtime</b><span>需要外部能力 / 数据时发起调用</span></div>
+              <div class="mid">↓ <em>MCP 模型上下文协议</em> ↓</div>
+              <div class="node"><b>API 与企业应用</b><span>工具服务 · 内部系统 · 数据源</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar c-teal">
+          <h3>互信认证</h3>
+          <p>来访与被访智能体均需<b>数字签名互信认证</b>：Card 公钥验签 → 证书链校验 → 权限令牌（Scope）下发 → 会话级审计留痕；跨域调用一律经注册网关代理，不允许直连内网实例。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flows">
+      <span class="cap">落库</span>
+      <span class="fl" style="--c:#4A88CE">注册 API <b>→</b> 注册表数据库（元数据 / 能力标签 / 心跳）</span>
+      <span class="fl" style="--c:#4A88CE">Card 语义字段 <b>→</b> 向量索引（供发现检索）</span>
+      <span class="fl dash" style="--c:#4A88CE">调用记录 <b>⇢</b> 审计日志（谁调了谁 / 授权依据）</span>
+    </div>
+
+    <!-- ================= 四 · 注册中心实现 ================= -->
+    <div class="band b4" style="--rail:#4A88CE;--line:#A9C9EA;--bg:#F3F8FE;">
+      <div class="rail"><i class="small">四·支撑</i></div>
+      <div class="bd">
+        <div class="bd-head">
+          <h2>注册中心 · 服务端实现</h2>
+          <p>控制面组件：存 Card、算语义、管心跳、出授权</p>
+          <span class="pin">可水平扩展 · 读多写少 · 强一致仅用于注册</span>
+        </div>
+        <div class="row c4">
+          <div class="card c-blue has-tag left">
+            <span class="lang store">存储</span>
+            <h3>注册表数据库</h3>
+            <div class="tech">Agent 元数据主库</div>
+            <ul>
+              <li>Card 全量字段（含版本历史）</li>
+              <li>能力标签 · 归属主体 · 安全等级</li>
+              <li>端点 · 心跳时间 · 运行状态</li>
+            </ul>
+          </div>
+          <div class="card c-blue has-tag left">
+            <span class="lang addr">寻址</span>
+            <h3>语义索引</h3>
+            <div class="tech">向量库 + 关键词倒排</div>
+            <ul>
+              <li>Card 自然语言描述向量化</li>
+              <li>混合检索：向量召回 + 标签过滤</li>
+              <li>增量更新：Card 变更即重建索引</li>
+            </ul>
+          </div>
+          <div class="card c-blue has-tag left">
+            <span class="lang addr">寻址</span>
+            <h3>注册 / 查询 API 服务器</h3>
+            <div class="tech">无状态网关</div>
+            <ul>
+              <li>注册 · 注销 · 心跳 · 查询 四类接口</li>
+              <li>鉴权（mTLS / Token）与限流</li>
+              <li>多租户隔离与可见性判定</li>
+            </ul>
+          </div>
+          <div class="card c-blue has-tag left">
+            <span class="lang proto">治理</span>
+            <h3>健康检查与淘汰</h3>
+            <div class="tech">保证候选可用</div>
+            <ul>
+              <li>心跳超时 → 标记不健康 → 摘除</li>
+              <li>发布灰度：新旧版本 Card 并存</li>
+              <li>调用成功率回流，动态调权排序</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= 页脚注 ================= -->
+  <div class="notes">
+    <div class="cap">四 个 关 键 认 知（为 什 么 这 样 分 层）</div>
+    <div class="concepts">
+      <div><b>身份与地址解耦</b>：Agent 用 <em>URI/SID 稳定标识</em>，实例 IP 由注册表动态解析 —— 扩缩容、换机房不改调用方。</div>
+      <div><b>能力可被“语义检索”</b>：Card 的自然语言描述就是索引字段，调用方用<b>需求语义</b>找 Agent，而不是靠硬编码名单。</div>
+      <div><b>A2A 与 MCP 分工</b>：A2A 解决<em>横向同级协作</em>（任务委派 / 结果交付），MCP 解决<em>纵向能力取用</em>（工具 / 数据）。</div>
+      <div><b>发现范围即安全边界</b>：全局检索 / 仅内网可见是 Card 的元数据，注册表据此过滤，越权发现比越权调用更早被拦住。</div>
+      <div><b>互信靠签名而非网络位置</b>：来访与被访双向验签 + 权限令牌，跨域统一走网关代理，不假设内网可信。</div>
+      <div><b>心跳决定可用性</b>：注册不是一次性动作，状态、版本、端点变化都要回写；候选列表必须剔除不健康实例。</div>
+    </div>
+    <p style="margin-top:12px"><b>① 一次典型调用：</b>调用方解析固定域名 → DNS 给注册网关 → 上送能力语义 → 注册网关向量召回并过滤可见性 → 返回候选 Card → 择优后按 A2A 建连（双向验签）→ 被调方经 MCP 调企业 API → 结果按 Part 回传 → 全程审计。</p>
+    <p><b>② 落地顺序建议：</b>先有 Card 规范与注册 API（可先用静态配置表）<i>→</i>再补语义索引与发现<i>→</i>再做签名互信与权限令牌<i>→</i>最后接 DNS 与多租户可见性，避免一上来就做“大而全的注册中心”。</p>
+  </div>
+
+</div>
+</body>
+</html>
